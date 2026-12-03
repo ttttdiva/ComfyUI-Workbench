@@ -1,0 +1,941 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "builtin_key": "romantic-bedroom-scene",
+      "name": "ロマンチックな寝室",
+      "description": "選ぶだけで寝室の親密な絵になる実用Preset",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "intimate bedroom scene, rumpled sheets, warm bedside lighting, looking at viewer",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "hotel-night-scene",
+      "name": "夜のホテル",
+      "description": "ラブホテルの夜を一気に出す",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "love hotel night, neon interior, large bed, mirrored wall, intimate atmosphere",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "shower-steam-scene",
+      "name": "湯気のシャワー",
+      "description": "浴室の濡れと湯気",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "steamy shower, wet skin, water droplets, glass stall, looking at viewer",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "afterglow-bed-scene",
+      "name": "ベッドの事後",
+      "description": "事後の余韻",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "afterglow on a rumpled bed, flushed skin, sleepy eyes, dim bedside lamp",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "office-night-scene",
+      "name": "深夜オフィス",
+      "description": "残業後の密会",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "office after hours, city lights through windows, desk, loosened blouse, intimate tension",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "onsen-yukata-scene",
+      "name": "温泉と浴衣",
+      "description": "温泉旅行の夜",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "onsen trip night, loosely worn yukata, steam, wooden interior, warm lantern light",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "sofa-teasing-scene",
+      "name": "ソファで戯れる",
+      "description": "居間の戯れ",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "teasing on a living room sofa at night, TV glow, close body language, looking at viewer",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "morning-light-cover",
+      "name": "朝日とシーツ",
+      "description": "朝の隠れヌード",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "morning light through curtains, nude covered by a sheet, sleepy afterglow, rumpled bed",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "balcony-night-scene",
+      "name": "夜のバルコニー",
+      "description": "街を見下ろす夜",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "night balcony, city skyline, wind in hair, intimate quiet, cool moonlight",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "love-hotel-mirror-scene",
+      "name": "ホテルの鏡",
+      "description": "鏡越しの親密さ",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "love hotel mirror, reflected body, red lighting, sitting on the bed edge",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "bath-towel-scene",
+      "name": "タオルの浴室",
+      "description": "上がり湯の余韻",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "bathroom after a bath, towel wrap, wet hair, fogged mirror, warm light",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "candlelit-intimacy",
+      "name": "蝋燭の親密さ",
+      "description": "蝋燭だけの部屋",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "candlelit intimate scene, deep shadows, warm skin, quiet bedroom",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "rain-window-bedroom",
+      "name": "雨の窓辺",
+      "description": "雨音の寝室",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "bedroom, rain on the window, dim interior, intimate mood, looking outside then back",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "fantasy-chamber-scene",
+      "name": "幻想の寝室",
+      "description": "ファンタジーの密会",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "fantasy stone chamber, canopy bed, torchlight, intimate atmosphere, adult",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "threesome-suite-scene",
+      "name": "スイートの三人",
+      "description": "三人の部屋",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "three adults, hotel suite, close bodies on a large bed, intimate arrangement, warm lamps",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "living-room-play",
+      "name": "居間の悪戯",
+      "description": "夜のリビング",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "playful living room at night, sofa, low table, teasing pose, indoor lamps",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "desk-afterhours",
+      "name": "デスクのあと",
+      "description": "残業デスク",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "sitting on an office desk after hours, loosened clothes, city night window",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "wet-shirt-bathroom",
+      "name": "濡シャツ浴室",
+      "description": "白いシャツが張り付く",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "wet white shirt clinging in a bathroom, steam, tiles, looking at viewer",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "lingerie-bed-scene",
+      "name": "ベッドのランジェリー",
+      "description": "ランジェリーとシーツ",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "lingerie on a bed, rumpled sheets, warm lamp, inviting pose",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "spooning-dawn",
+      "name": "夜明けの添い寝",
+      "description": "朝の密着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults spooning at dawn, pale blue light, rumpled sheets, sleepy faces",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "wall-pin-hallway",
+      "name": "廊下の壁際",
+      "description": "玄関先の密着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults, one pinned to a hallway wall, dim apartment light, close faces",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "lap-sit-sofa",
+      "name": "ソファの膝上",
+      "description": "膝の上で密着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults on a sofa, one sitting in the other's lap, night living room, intimate",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "kneeling-bed-edge",
+      "name": "ベッド縁に跪く",
+      "description": "ベッドサイド",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "adult kneeling at the edge of a bed, partner sitting, intimate bedroom, warm light",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "towel-onsen-deck",
+      "name": "温泉縁のタオル",
+      "description": "露天の上がり",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "onsen deck at night, small towel, steam, lanterns, wet skin",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "city-hotel-window",
+      "name": "夜景ホテル",
+      "description": "窓辺のシルエット",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "hotel window, night cityscape, silhouette and rim light, intimate",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "silk-sheets-night",
+      "name": "シルクシーツの夜",
+      "description": "高級寝室",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "silk sheets at night, penthouse bedroom, skyline, sensual pose",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "steamy-glass-shower",
+      "name": "曇りガラスのシャワー",
+      "description": "ガラスに手",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "steamy glass shower, hand on glass, water running, blurred body",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "office-window-night",
+      "name": "窓際オフィス",
+      "description": "夜景を背に",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "standing at an office window at night, city lights, loosened collar",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "classroom-empty-evening",
+      "name": "夕方の無人教室",
+      "description": "夜間に残った無人教室",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "empty classroom in the evening, moonlight on desks, adult atmosphere, quiet tension",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "penthouse-lounge",
+      "name": "ペントハウスラウンジ",
+      "description": "高い部屋の夜",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "penthouse lounge, skyline, low sofa, cocktail table, intimate night",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "camping-tent-intimacy",
+      "name": "テントの中の親密さ",
+      "description": "ランタンの密着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults, tent interior, lantern glow, close bodies in a sleeping bag, intimate",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "snow-cabin-fireplace",
+      "name": "雪小屋の暖炉",
+      "description": "冬の密会",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "snow cabin, fireplace light, blanket, intimate warmth",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "pool-night-adult",
+      "name": "夜のプール",
+      "description": "水面反射",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "night pool, wet swimsuit, water reflections, warm outdoor lamps",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "kitchen-counter-tease",
+      "name": "キッチンカウンター",
+      "description": "夜の台所",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "sitting on a kitchen counter at night, oversized shirt, teasing",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "dressing-mirror-scene",
+      "name": "姿見の前",
+      "description": "着替えの途中",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "dressing room mirror, half-dressed, looking at her reflection and the viewer",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "futon-inn-night",
+      "name": "旅館の布団",
+      "description": "畳の夜",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "Japanese inn futon at night, yukata loosened, paper lantern, tatami",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "castle-bed-fantasy",
+      "name": "城のベッド",
+      "description": "ファンタジー夜",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "castle bedroom, heavy drapes, candlelight, intimate fantasy scene",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "spa-afterglow",
+      "name": "スパのあと",
+      "description": "オイルとタオル",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "spa room aftercare, towel, relaxed afterglow, dim warm lights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "elevator-caught",
+      "name": "エレベーターで捕まる",
+      "description": "鏡壁の密着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults close in an elevator, mirrored walls, surprised intimate moment",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "rooftop-wind",
+      "name": "屋上の風",
+      "description": "夜風とコート",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "rooftop at night, wind, open coat, city glow, intimate quiet",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "library-afterhours-kiss",
+      "name": "閉館後の書架",
+      "description": "本の間のキス",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults, library after hours, close faces between bookshelves, warm lamp",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "bar-after-close",
+      "name": "閉店後のバー",
+      "description": "ボトルと低照明",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "bar after close, bottles, low light, sitting on a stool, intimate",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "greenhouse-night-scene",
+      "name": "夜の温室",
+      "description": "ガラスと植物",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "greenhouse at night, plants, glass panes, moonlight, intimate",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "hot-tub-steam",
+      "name": "ホットタブの湯気",
+      "description": "屋上の湯",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "rooftop hot tub, steam, night city, wet shoulders",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "morning-kitchen-shirt",
+      "name": "朝のキッチンシャツ",
+      "description": "寝起きの部屋着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "morning kitchen, oversized shirt, bare legs, sunlight, sleepy smile",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "late-night-tv-glow",
+      "name": "深夜テレビの光",
+      "description": "青白いリビング",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "late-night TV glow, sofa, blanket slipping, intimate living room",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "rain-kiss-entrance",
+      "name": "玄関の雨キス",
+      "description": "濡れたコート",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "two adults, apartment entrance, rain-soaked clothes, close kiss, dim hall light",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "festival-yukata-night",
+      "name": "祭りの浴衣の夜",
+      "description": "提灯の帰り道",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "summer festival night, yukata slightly loose, lantern glow, quiet side street",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "winter-coat-open-street",
+      "name": "冬コートの夜道",
+      "description": "開いたコート",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "winter night street, open coat over indoor clothes, breath in cold air",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "beach-night-blanket",
+      "name": "夜の浜辺と毛布",
+      "description": "砂と月",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "moonlit beach, blanket, wet sand, intimate night",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "onsen-indoor-soak",
+      "name": "内湯に浸かる",
+      "description": "湯船の大人",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "indoor onsen soak, water to the shoulders, steam, wooden bath",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "love-hotel-round-bed",
+      "name": "円形ベッド",
+      "description": "テーマホテル",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "themed love hotel, round bed, dramatic colored lighting, lingerie",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "office-sofa-afterhours",
+      "name": "オフィスソファ",
+      "description": "応接の夜",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "office lounge sofa after hours, loosened outfit, city night",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "shower-from-behind",
+      "name": "シャワーを背に",
+      "description": "水の筋",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "shower from behind, water running down the back, steam, tiles",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "bed-sheet-tug",
+      "name": "シーツをたぐる",
+      "description": "朝のベッド",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "tugging a bedsheet over her body, morning light, intimate bedroom",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "warm-bedside-light",
+      "name": "暖かいベッドサイド光",
+      "description": "寝室ランプを重ねる",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "warm bedside lamp lighting, pool of light on sheets",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "viewer-pov-stack",
+      "name": "見る人視点を重ねる",
+      "description": "一人称に寄せる",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "viewer point of view, looking at the subject",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "filmic-grade",
+      "name": "フィルム調",
+      "description": "映画的な色を重ねる",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "filmic color grading, subtle grain, cinematic contrast",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "sharp-illustration-stack",
+      "name": "シャープイラスト",
+      "description": "線をはっきり",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "sharp illustration, clean lineart, crisp edges",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "neon-hotel-light",
+      "name": "ネオンホテル光",
+      "description": "マゼンタとシアン",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "neon hotel lighting, magenta and cyan glow",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "moonlight-curtain-stack",
+      "name": "カーテンの月明かり",
+      "description": "冷たい夜光",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "moonlight through curtains, cool highlights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "bathroom-fluo-stack",
+      "name": "浴室蛍光灯",
+      "description": "冷たく湿った光",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "bathroom fluorescent lighting, wet specular highlights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "rim-drama-light",
+      "name": "ドラマチックなリム",
+      "description": "輪郭を光らせる",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "dramatic rim light along the body",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "close-face-cam",
+      "name": "顔のクローズカメラ",
+      "description": "表情を寄せる",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "tight face close-up camera",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "bed-level-cam",
+      "name": "ベッド水平カメラ",
+      "description": "シーツの高さ",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "camera at bed level across the sheets",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "over-shoulder-cam",
+      "name": "肩越しカメラ",
+      "description": "相手視点に近い",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "over-the-shoulder camera",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "dutch-tilt-stack",
+      "name": "ダッチ傾き",
+      "description": "画面を傾ける",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "dutch angle, tilted camera",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "looking-at-viewer-stack",
+      "name": "視線を重ねる",
+      "description": "アイコンタクト",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "looking at viewer, direct eye contact",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "sweat-sheen-stack",
+      "name": "汗の光沢を重ねる",
+      "description": "濡れと熱",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "sweat sheen, glistening skin",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "wet-skin-stack",
+      "name": "濡れた肌を重ねる",
+      "description": "水滴",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "wet skin, water droplets",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "lace-detail-stack",
+      "name": "レース詳細",
+      "description": "生地を足す",
+      "category": "fabric",
+      "stackable": true,
+      "prompt": "intricate lace texture, detailed fabric",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "silk-highlight-stack",
+      "name": "シルク光沢",
+      "description": "布のハイライト",
+      "category": "fabric",
+      "stackable": true,
+      "prompt": "silk sheen, fabric highlights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "steam-atmosphere-stack",
+      "name": "湯気を重ねる",
+      "description": "浴室・温泉",
+      "category": "atmosphere",
+      "stackable": true,
+      "prompt": "steam in the air, hazy atmosphere",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "film-grain-stack",
+      "name": "グレインを重ねる",
+      "description": "粒子",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "subtle film grain",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "depth-bokeh-stack",
+      "name": "ボケを重ねる",
+      "description": "浅い被写界",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "shallow depth of field, background bokeh",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "anatomy-clean-stack",
+      "name": "解剖を整える",
+      "description": "手足の破綻を抑える",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "correct anatomy, natural hands, five fingers",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "adult-anatomy-guard",
+      "name": "大人の体型を固定",
+      "description": "未成年を排除する方向",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "adult body, mature proportions",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "afterglow-flush-stack",
+      "name": "事後の紅潮",
+      "description": "余韻の赤み",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "afterglow flush, relaxed sleepy expression",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "heavy-blush-stack",
+      "name": "強い赤面",
+      "description": "頬の熱",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "heavy blush, flushed ears",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "implied-nude-cover",
+      "name": "隠したヌード",
+      "description": "シーツや腕で隠す",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "implied nudity, strategic covering",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "rumpled-sheets-stack",
+      "name": "乱れたシーツ",
+      "description": "ベッドの生活感",
+      "category": "atmosphere",
+      "stackable": true,
+      "prompt": "rumpled sheets, lived-in bed",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "candle-cluster-light",
+      "name": "複数蝋燭",
+      "description": "点光源を足す",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "cluster of candles, multiple warm highlights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "sunset-amber-stack",
+      "name": "夕暮れ琥珀",
+      "description": "長い影",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "amber sunset lighting, long shadows",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "night-city-bokeh",
+      "name": "夜の街ボケ",
+      "description": "窓の外",
+      "category": "atmosphere",
+      "stackable": true,
+      "prompt": "night city lights bokeh outside a window",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "onsen-steam-stack",
+      "name": "温泉の霧",
+      "description": "和の湯気",
+      "category": "atmosphere",
+      "stackable": true,
+      "prompt": "onsen steam, wooden interior haze",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "office-fluorescent-stack",
+      "name": "オフィス蛍光灯",
+      "description": "夜の事務光",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "office fluorescent lighting mixed with city glow",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "taut-fabric-cling",
+      "name": "張り付く生地",
+      "description": "濡れ服",
+      "category": "fabric",
+      "stackable": true,
+      "prompt": "fabric clinging tightly to the body",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "nape-focus-stack",
+      "name": "うなじ焦点",
+      "description": "首筋",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "focus on the nape of the neck",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "collarbone-highlight-stack",
+      "name": "鎖骨ハイライト",
+      "description": "上半身の艶",
+      "category": "anatomy",
+      "stackable": true,
+      "prompt": "highlighted collarbone, bare shoulders",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "cinematic-contrast",
+      "name": "映画的コントラスト",
+      "description": "明暗を強く",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "cinematic contrast, deep shadows",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "painterly-soft-stack",
+      "name": "柔らかい絵画調",
+      "description": "ブラシ感",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "painterly soft finish",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "analog-film-stack",
+      "name": "アナログフィルム調",
+      "description": "古い発色",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "analog film look, muted highlights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "high-detail-skin",
+      "name": "肌の高詳細",
+      "description": "質感を足す",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "highly detailed skin texture",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "eye-highlight-stack",
+      "name": "瞳のハイライト",
+      "description": "キャッチライト",
+      "category": "quality",
+      "stackable": true,
+      "prompt": "detailed eyes, strong catchlights",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "tasteful-nsfw-mood",
+      "name": "抑制した成人ムード",
+      "description": "下品にしすぎない",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "tasteful adult mood, intimate, not vulgar",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "from-below-torso-stack",
+      "name": "下から胴",
+      "description": "ローアングル補助",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "from below, focused on the torso",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "partner-pov-stack",
+      "name": "相手視点",
+      "description": "密着POV",
+      "category": "camera",
+      "stackable": true,
+      "prompt": "partner point of view, close intimate angle",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "red-hotel-light",
+      "name": "赤いホテル照明",
+      "description": "ラブホテル赤",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "red love-hotel lighting",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "fireplace-warm-stack",
+      "name": "暖炉の光",
+      "description": "橙の揺れ",
+      "category": "lighting",
+      "stackable": true,
+      "prompt": "fireplace lighting, orange flicker on skin",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text"
+    },
+    {
+      "builtin_key": "pose-missionary-pack",
+      "name": "正常位パック",
+      "description": "正常位と密着",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "missionary, vaginal, face to face, folded legs, blush, sweat, on bed",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text, child, loli, shota"
+    },
+    {
+      "builtin_key": "pose-doggystyle-pack",
+      "name": "後背位パック",
+      "description": "後背位と揺れ",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "doggystyle, sex from behind, all fours, grabbing hips, sweat",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text, child, loli, shota"
+    },
+    {
+      "builtin_key": "pose-cowgirl-pack",
+      "name": "騎乗位パック",
+      "description": "騎乗位と揺れ",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "cowgirl position, girl on top, straddling, bouncing, vaginal",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text, child, loli, shota"
+    },
+    {
+      "builtin_key": "fluids-creampie-pack",
+      "name": "中出しパック",
+      "description": "体液を足す",
+      "category": "nsfw",
+      "stackable": true,
+      "prompt": "creampie, cum, cumdrip, pussy juice, sweat",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text, child, loli, shota"
+    },
+    {
+      "builtin_key": "oral-fellatio-pack",
+      "name": "フェラパック",
+      "description": "口淫の束",
+      "category": "nsfw-scene",
+      "stackable": false,
+      "prompt": "fellatio, oral, looking up, saliva, hand on penis",
+      "negative": "lowres, worst quality, bad anatomy, extra fingers, text, child, loli, shota"
+    }
+  ]
+}

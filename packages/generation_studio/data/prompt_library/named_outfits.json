@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "role": "outfit",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "kotonoha-aoi-canonical",
+      "label": "琴葉葵_通常服",
+      "category": "named",
+      "prompt": "long sleeves",
+      "provides": [
+        "named",
+        "kotonoha-aoi",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "meika-hime-canonical",
+      "label": "鳴花ヒメ_通常服",
+      "category": "named",
+      "prompt": "white shirt, sleeveless shirt, red skirt",
+      "provides": [
+        "named",
+        "meika-hime",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "meika-mikoto-canonical",
+      "label": "鳴花ミコト_通常服",
+      "category": "named",
+      "prompt": "white shirt, sleeveless shirt",
+      "provides": [
+        "named",
+        "meika-mikoto",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "sato-sasara-canonical",
+      "label": "さとうささら_通常服",
+      "category": "named",
+      "prompt": "white dress",
+      "provides": [
+        "named",
+        "sato-sasara",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "suzuki-tsudumi-canonical",
+      "label": "すずきつづみ_通常服",
+      "category": "named",
+      "prompt": "white shorts, short shorts, white shirt, collared shirt, blue belt, neck ribbon, puffy short sleeves",
+      "provides": [
+        "named",
+        "suzuki-tsudumi",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "futaba-minato-canonical",
+      "label": "双葉湊音_通常服",
+      "category": "named",
+      "prompt": "sleeveless dress, white dress, collared dress, neck ribbon, brooch",
+      "provides": [
+        "named",
+        "futaba-minato",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "kafu-canonical",
+      "label": "可不_通常服",
+      "category": "named",
+      "prompt": "white jacket, hooded jacket, hood down, long sleeves",
+      "provides": [
+        "named",
+        "kafu",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "natsuki-karin-canonical",
+      "label": "夏色花梨_通常服",
+      "category": "named",
+      "prompt": "school uniform, white shirt, pleated skirt, long sleeves, purple bowtie",
+      "provides": [
+        "named",
+        "natsuki-karin",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "tsukuyomi-ai-canonical",
+      "label": "月読アイ_通常服",
+      "category": "named",
+      "prompt": "pink dress, sleeveless dress, sleeves past fingers, detached sleeves, long sleeves",
+      "provides": [
+        "named",
+        "tsukuyomi-ai",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "ia-canonical",
+      "label": "IA_通常服",
+      "category": "named",
+      "prompt": "bare shoulders",
+      "provides": [
+        "named",
+        "ia",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "zundamon-canonical",
+      "label": "ずんだもん_通常服",
+      "category": "named",
+      "prompt": "white shirt",
+      "provides": [
+        "named",
+        "zundamon",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "tohoku-kiritan-canonical",
+      "label": "東北きりたん_通常服",
+      "category": "named",
+      "prompt": "white kimono, long sleeves",
+      "provides": [
+        "named",
+        "tohoku-kiritan",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "kaai-yuki-canonical",
+      "label": "歌愛ユキ_通常服",
+      "category": "named",
+      "prompt": "white shirt, red dress, pinafore dress, collared shirt, puffy short sleeves, red bag, randoseru",
+      "provides": [
+        "named",
+        "kaai-yuki",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "otomachi-una-canonical",
+      "label": "音街ウナ_通常服",
+      "category": "named",
+      "prompt": "hat",
+      "provides": [
+        "named",
+        "otomachi-una",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "shikoku-metan-canonical",
+      "label": "四国めたん_通常服",
+      "category": "named",
+      "prompt": "maid headdress, frilled headdress, white headdress, maid, gothic lolita, white blouse, high collar, puff sleeves, long sleeves, frilled sleeves, red bow, neck ribbon, black dress, white apron, layered skirt, frills, lace trim, black and white clothes",
+      "provides": [
+        "named",
+        "shikoku-metan",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "kyomachi-seika-canonical",
+      "label": "京町セイカ_通常服",
+      "category": "named",
+      "prompt": "white shirt, red necktie, long sleeves",
+      "provides": [
+        "named",
+        "kyomachi-seika",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "meimei-himari-canonical",
+      "label": "冥鳴ひまり_通常服",
+      "category": "named",
+      "prompt": "black choker, white blouse, puff sleeves, short sleeves, frilled collar, black jumper dress, high-waist dress, frilled dress, white frills, black lace gloves, fishnet gloves, tassel ornament, gothic lolita, black and white clothes",
+      "provides": [
+        "named",
+        "meimei-himari",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "ouka-miko-canonical",
+      "label": "櫻歌ミコ_通常服",
+      "category": "named",
+      "prompt": "pink hood, animal hood, wolf hood, floppy animal ears, black choker, white blouse, puff sleeves, short sleeves, frilled sleeves, pink capelet, pink tunic, white ribbon, pom pom ornament, scalloped trim, white frills, pink and white clothes",
+      "provides": [
+        "named",
+        "ouka-miko",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "tsumunose-kotone-canonical",
+      "label": "紡乃世詞音_通常服",
+      "category": "named",
+      "prompt": "black choker, white jacket, yellow jacket, two-tone jacket, open jacket, long sleeves, off-shoulder shirt, white shirt, yellow trim, black belt, high-waist skirt, white skirt, gold buttons",
+      "provides": [
+        "named",
+        "tsumunose-kotone",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "miyamai-moca-canonical",
+      "label": "宮舞モカ_通常服",
+      "category": "named",
+      "prompt": "beige blazer, school uniform, white collared shirt, dark teal sweater vest, orange bowtie, plaid skirt, black choker, gold choker ornament",
+      "provides": [
+        "named",
+        "miyamai-moca",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "sayo-canonical",
+      "label": "小夜_通常服",
+      "category": "named",
+      "prompt": "black dress, pinafore dress, white shirt, black jacket, open jacket, neck ribbon, long sleeves, pink ribbon, beret, black hat",
+      "provides": [
+        "named",
+        "sayo",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "ayasumi-shuo-canonical",
+      "label": "彩澄しゅお_通常服",
+      "category": "named",
+      "prompt": "sailor collar, pink sailor collar, pink neckerchief, white dress, long sleeves, puffy sleeves, double-breasted dress, gold buttons, pink trim",
+      "provides": [
+        "named",
+        "ayasumi-shuo",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "chugoku-usagi-canonical",
+      "label": "中国うさぎ_通常服",
+      "category": "named",
+      "prompt": "white kimono, white haori, red hakama, miko, shrine maiden, long sleeves, wide sleeves, red sash, traditional clothes",
+      "provides": [
+        "named",
+        "chugoku-usagi",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "arial-canonical",
+      "label": "アリアル_通常服",
+      "category": "named",
+      "prompt": "white jacket, grey shirt, collared shirt, sleeveless shirt, long sleeves, hood down",
+      "provides": [
+        "named",
+        "arial",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "mirial-canonical",
+      "label": "ミリアル_通常服",
+      "category": "named",
+      "prompt": "black coat, hooded coat, hood down, long sleeves, white trim, collared shirt, grey shirt, sleeveless shirt, black shorts, micro shorts",
+      "provides": [
+        "named",
+        "mirial",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "fee-canonical",
+      "label": "フィー_通常服",
+      "category": "named",
+      "prompt": "white jacket, oversized jacket, open jacket, blue inner shirt, blue necktie, sleeveless shirt, bare shoulders, detached sleeves, black accents, blue accents, futuristic clothes",
+      "provides": [
+        "named",
+        "fee",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    },
+    {
+      "slug": "kizuna-akari-tsubomi-canonical",
+      "label": "紲星あかり(蕾)_通常服",
+      "category": "named",
+      "prompt": "white shirt, red headwear, long sleeves, neck ribbon, beret",
+      "provides": [
+        "named",
+        "kizuna-akari-tsubomi",
+        "canonical-outfit"
+      ],
+      "quality_score": 0.9
+    }
+  ]
+}

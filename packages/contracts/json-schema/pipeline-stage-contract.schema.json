@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-stage-contract.schema.json",
+  "title": "Pipeline Stage Contract",
+  "description": "Semantic stage boundary; never a raw workflow graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage_id",
+    "stage_index",
+    "stage_type",
+    "adapter",
+    "workflow_definition_version",
+    "inputs",
+    "outputs",
+    "bindings",
+    "constraints",
+    "capability_requirements",
+    "retry_policy",
+    "optional",
+    "required"
+  ],
+  "properties": {
+    "stage_id": {
+      "type": "string",
+      "pattern": "^stg_[A-Za-z0-9_-]{8,160}$"
+    },
+    "stage_index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "stage_type": {
+      "enum": [
+        "composition",
+        "identity_replace",
+        "img2img",
+        "inpaint",
+        "repair",
+        "upscale",
+        "external_handoff",
+        "custom"
+      ]
+    },
+    "adapter": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,119}$"
+    },
+    "workflow_definition_version": {
+      "type": "string",
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "inputs": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {
+        "pattern": "^(?!.*(?:secret|token|password|credential|raw_graph|raw_json|absolute_path|filesystem_path))[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "not": {
+              "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\|file:)"
+            }
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "https://generation-studio.local/contracts/pipeline-identity-binding.schema.json"
+          },
+          {
+            "$ref": "#/properties/graphBinding"
+          }
+        ]
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^(?!.*(?:secret|token|password|credential|raw_graph|raw_json|absolute_path|filesystem_path))[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "not": {
+              "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\|file:)"
+            }
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "capability_requirements": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.-]{0,79}$"
+      }
+    },
+    "retry_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "backoff_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "quarantine_after": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "optional": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "graphBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transform_version", "expected_template_hash"],
+      "properties": {
+        "transform_version": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._/-]{1,119}$"
+        },
+        "expected_template_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "not": {
+        "properties": {
+          "optional": {
+            "const": true
+          },
+          "required": {
+            "const": true
+          }
+        },
+        "required": [
+          "optional",
+          "required"
+        ]
+      }
+    }
+  ]
+}

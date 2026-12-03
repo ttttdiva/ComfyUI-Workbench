@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-identity-source.schema.json",
+  "title": "Pipeline Identity Source Intent",
+  "description": "Browser-owned identity source intent. Checksums, scope, readiness, and backing Assets are resolved by the server.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_type", "source_id", "mode"],
+  "properties": {
+    "source_type": {
+      "const": "identity_version"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "mode": {
+      "enum": ["keep", "change"]
+    }
+  }
+}

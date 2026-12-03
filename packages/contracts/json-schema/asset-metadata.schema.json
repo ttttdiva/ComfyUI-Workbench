@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/asset-metadata.schema.json",
+  "title": "Asset Metadata",
+  "description": "Public metadata has relative storage keys only; it never contains a host path, token, cookie, or credential.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]*$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "storageKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*[\\\\])(?!.*\\.\\.)[A-Za-z0-9._/~+-]+$"
+    },
+    "provenance": {
+      "$ref": "provenance.schema.json"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowDefinitionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 165,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^evt_[A-Za-z0-9_-]{8,160}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "asset_id",
+    "workspace_id",
+    "project_id",
+    "kind",
+    "mime_type",
+    "checksum",
+    "byte_size",
+    "content_url",
+    "storage_key",
+    "state",
+    "provenance",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "asset_id": {
+      "$ref": "#/$defs/assetId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/projectId"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "audio",
+        "document",
+        "intermediate",
+        "control",
+        "reference"
+      ]
+    },
+    "label": {
+      "description": "Human-facing Library name; management metadata only and never a generation prompt input.",
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "mime_type": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*$"
+    },
+    "checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "byte_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "content_url": {
+      "description": "Server-issued, scope-protected relative media route. It never contains a signed token or filesystem path.",
+      "type": "string",
+      "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$",
+      "maxLength": 192
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "codec": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "storage_key": {
+      "$ref": "#/$defs/storageKey",
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*[\\\\])(?!.*\\.\\.)[A-Za-z0-9._/~+-]+$"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "uploading",
+        "ready",
+        "quarantined",
+        "trashed"
+      ]
+    },
+    "thumbnail_key": {
+      "$ref": "#/$defs/storageKey",
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*[\\\\])(?!.*\\.\\.)[A-Za-z0-9._/~+-]+$"
+    },
+    "poster_key": {
+      "$ref": "#/$defs/storageKey",
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*[\\\\])(?!.*\\.\\.)[A-Za-z0-9._/~+-]+$"
+    },
+    "provenance": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "provenance.schema.json"
+      }
+    },
+    "source_asset_id": {
+      "$ref": "#/$defs/assetId"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

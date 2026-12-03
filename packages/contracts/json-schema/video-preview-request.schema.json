@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-preview-request.schema.json",
+  "title": "Video Preview Request",
+  "description": "Preview is generated from a typed plan checksum.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "idempotency_key"
+  ],
+  "properties": {
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "expected_plan_checksum": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

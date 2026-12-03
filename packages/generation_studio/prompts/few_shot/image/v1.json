@@ -1,0 +1,7 @@
+[
+  {
+    "intent": "portrait",
+    "positive": "editorial portrait with clear subject, balanced framing, and soft key light",
+    "negative": "low quality, watermark, text"
+  }
+]

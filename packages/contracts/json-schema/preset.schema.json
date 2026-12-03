@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schemas/preset.v1.json",
+  "title": "Generation Studio Preset",
+  "description": "User-owned semantic prompt/image/generation settings layer. Asset references are opaque CAS ids.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "description": { "type": "string", "maxLength": 500 },
+    "prompt": {},
+    "image_settings": { "$ref": "#/$defs/jsonObject" },
+    "generation_settings": { "$ref": "#/$defs/jsonObject" },
+    "attachments": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/attachment" }
+    },
+    "model_id": { "type": ["string", "null"], "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{1,159}$" },
+    "model_family": { "type": ["string", "null"], "maxLength": 160 },
+    "metadata": { "$ref": "#/$defs/jsonObject" }
+  },
+  "$defs": {
+    "jsonObject": { "type": "object", "maxProperties": 128 },
+    "attachment": {
+      "type": "object",
+      "additionalProperties": true,
+      "anyOf": [
+        { "required": ["asset_id"] },
+        { "required": ["output_version_id"] },
+        { "required": ["checksum"] }
+      ],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^ast_[A-Za-z0-9_-]{8,160}$" },
+        "output_version_id": { "type": "string", "pattern": "^outv_[A-Za-z0-9_-]{8,160}$" },
+        "checksum": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "role": { "type": ["string", "null"], "maxLength": 80 },
+        "label": { "type": ["string", "null"], "maxLength": 160 },
+        "kind": { "type": ["string", "null"], "maxLength": 32 },
+        "weight": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    },
+    "patch": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "name": { "type": ["string", "null"], "maxLength": 160 },
+        "description": { "type": ["string", "null"], "maxLength": 500 },
+        "prompt": {},
+        "image_settings": { "$ref": "#/$defs/jsonObject" },
+        "generation_settings": { "$ref": "#/$defs/jsonObject" },
+        "attachments": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "array", "items": { "$ref": "#/$defs/attachment" } },
+            { "type": "object", "properties": { "add": { "type": "array", "items": { "$ref": "#/$defs/attachment" } }, "remove": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false }
+          ]
+        },
+        "model_id": { "type": ["string", "null"], "maxLength": 160 },
+        "model_family": { "type": ["string", "null"], "maxLength": 160 },
+        "metadata": { "$ref": "#/$defs/jsonObject" }
+      }
+    }
+  }
+}

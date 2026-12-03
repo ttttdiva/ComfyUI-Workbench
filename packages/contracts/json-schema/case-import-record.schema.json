@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/case-import-record.schema.json",
+  "title": "Case Import Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "import_id",
+    "receipt_id",
+    "bundle_id",
+    "source_entry_id",
+    "asset_id",
+    "checksum",
+    "workspace_id",
+    "project_id",
+    "principal_id",
+    "byte_size",
+    "status",
+    "created_at",
+    "rolled_back_at"
+  ],
+  "properties": {
+    "import_id": {
+      "type": "string",
+      "pattern": "^cimp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^crec_[A-Za-z0-9_-]{8,160}$"
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^bun_[A-Za-z0-9_-]{8,160}$"
+    },
+    "source_entry_id": {
+      "type": "string",
+      "pattern": "^cbe_[A-Za-z0-9_-]{8,160}$"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principal_id": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "byte_size": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483648
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "imported",
+        "rolled_back"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rolled_back_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

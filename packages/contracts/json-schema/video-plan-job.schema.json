@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-plan-job.schema.json",
+  "title": "Video Plan Job",
+  "description": "Durable natural-language prompt planning job. Fake provider evidence is not real runtime verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_job_id",
+    "workspace_id",
+    "project_id",
+    "purpose",
+    "mode",
+    "provider_id",
+    "model_id",
+    "status",
+    "video_plan_id",
+    "error_code",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "video_job_id": {
+      "type": "string",
+      "pattern": "^vjob_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "purpose": {
+      "const": "video_prompt"
+    },
+    "mode": {
+      "const": "natural"
+    },
+    "provider_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "video_plan_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^vpl_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/generation-prompt-pin.schema.json",
+  "title": "GenerationPromptPin",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "revision_id", "revision_checksum", "media", "canonical_prompt", "compiled_prompt", "compiled_negative_prompt", "compiled_prompt_checksum", "settings", "settings_checksum", "references", "references_checksum"],
+  "properties": {
+    "source": { "type": "string", "enum": ["assistant_revision", "h3_revision"] },
+    "artifact_id": { "type": ["string", "null"], "maxLength": 176 },
+    "revision_id": { "type": "string", "minLength": 1, "maxLength": 176 },
+    "revision_checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "media": { "type": "string", "enum": ["image", "video", "h3"] },
+    "canonical_prompt": {
+      "oneOf": [
+        { "$ref": "image-creative-prompt.schema.json" },
+        { "$ref": "video-creative-prompt.schema.json" },
+        { "$ref": "prompt-revision.schema.json#/$defs/h3BaseContent" },
+        { "$ref": "prompt-revision.schema.json#/$defs/h3ReferenceContent" }
+      ]
+    },
+    "compiled_prompt": { "type": "string", "minLength": 1, "maxLength": 100000 },
+    "compiled_negative_prompt": { "type": "string", "maxLength": 100000 },
+    "compiled_prompt_checksum": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "settings": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": { "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,79}$" },
+      "additionalProperties": true
+    },
+    "settings_checksum": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "references": { "type": "array", "maxItems": 64, "items": { "$ref": "generation-reference-pin.schema.json" } },
+    "references_checksum": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "pinned_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

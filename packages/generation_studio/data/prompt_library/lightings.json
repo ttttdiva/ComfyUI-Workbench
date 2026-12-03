@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "role": "lighting",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "candle-light",
+      "label": "蝋燭の光",
+      "category": "warm",
+      "prompt": "warm candle light, flickering highlights"
+    },
+    {
+      "slug": "neon-hotel",
+      "label": "ホテルのネオン",
+      "category": "neon",
+      "prompt": "neon hotel lighting, magenta and cyan"
+    },
+    {
+      "slug": "moonlight-through-curtain",
+      "label": "カーテン越しの月明かり",
+      "category": "night",
+      "prompt": "moonlight through thin curtains, cool highlights"
+    },
+    {
+      "slug": "bathroom-fluorescent",
+      "label": "浴室の蛍光灯",
+      "category": "cool",
+      "prompt": "bathroom fluorescent lighting, slightly green-cool"
+    },
+    {
+      "slug": "sunset-amber",
+      "label": "夕暮れの琥珀光",
+      "category": "warm",
+      "prompt": "amber sunset lighting, long shadows"
+    },
+    {
+      "slug": "rim-light-edge",
+      "label": "輪郭のリムライト",
+      "category": "drama",
+      "prompt": "strong rim light along the body edge"
+    },
+    {
+      "slug": "dramatic-chiaroscuro",
+      "label": "劇的な明暗",
+      "category": "drama",
+      "prompt": "dramatic chiaroscuro, deep shadows"
+    },
+    {
+      "slug": "bedside-lamp",
+      "label": "ベッドサイドランプ",
+      "category": "warm",
+      "prompt": "warm bedside lamp, pool of light on sheets"
+    },
+    {
+      "slug": "paper-lantern",
+      "label": "紙提灯の光",
+      "category": "warm",
+      "prompt": "paper lantern glow, soft orange"
+    },
+    {
+      "slug": "neon-pink-blue",
+      "label": "ピンクと青のネオン",
+      "category": "neon",
+      "prompt": "pink and blue neon mix, wet reflections"
+    },
+    {
+      "slug": "rain-glass-glow",
+      "label": "雨のガラスの光",
+      "category": "night",
+      "prompt": "light glowing through rain-speckled glass"
+    },
+    {
+      "slug": "fluorescent-office-night",
+      "label": "夜間オフィス蛍光灯",
+      "category": "cool",
+      "prompt": "office fluorescent lights at night, mixed with city glow"
+    },
+    {
+      "slug": "onsen-steam-glow",
+      "label": "温泉の湯気光",
+      "category": "warm",
+      "prompt": "warm glow through onsen steam"
+    },
+    {
+      "slug": "shower-downlight",
+      "label": "シャワーのダウンライト",
+      "category": "cool",
+      "prompt": "overhead shower downlight, wet speculars"
+    },
+    {
+      "slug": "fireplace-warm",
+      "label": "暖炉の光",
+      "category": "warm",
+      "prompt": "fireplace lighting, orange flicker on skin"
+    },
+    {
+      "slug": "fairy-string-lights",
+      "label": "小さな電飾",
+      "category": "warm",
+      "prompt": "small string lights, dotted bokeh"
+    },
+    {
+      "slug": "red-love-hotel",
+      "label": "赤いラブホテル照明",
+      "category": "neon",
+      "prompt": "red love-hotel lighting, saturated warm red"
+    },
+    {
+      "slug": "blue-night-tv",
+      "label": "テレビの青光",
+      "category": "cool",
+      "prompt": "blue TV light in a dark room"
+    },
+    {
+      "slug": "streetlamp-blinds",
+      "label": "ブラインド越しの街灯",
+      "category": "night",
+      "prompt": "streetlamp through blinds, striped light"
+    },
+    {
+      "slug": "dawn-pale-blue",
+      "label": "夜明けの青白い光",
+      "category": "cool",
+      "prompt": "pale blue dawn light"
+    },
+    {
+      "slug": "late-afternoon-slant",
+      "label": "午後遅くの斜光",
+      "category": "warm",
+      "prompt": "late afternoon slanted light"
+    },
+    {
+      "slug": "candle-cluster",
+      "label": "複数の蝋燭",
+      "category": "warm",
+      "prompt": "cluster of candles, multiple warm highlights"
+    },
+    {
+      "slug": "under-sheet-dim",
+      "label": "シーツの下の薄明",
+      "category": "dim",
+      "prompt": "dim light under a sheet, intimate darkness"
+    },
+    {
+      "slug": "bathroom-vanity-bulbs",
+      "label": "洗面台の電球",
+      "category": "warm",
+      "prompt": "bathroom vanity bulbs, bright on the face"
+    },
+    {
+      "slug": "club-magenta",
+      "label": "クラブのマゼンタ",
+      "category": "neon",
+      "prompt": "club magenta lighting, haze"
+    },
+    {
+      "slug": "forest-dapple",
+      "label": "森の木漏れ日",
+      "category": "nature",
+      "prompt": "dappled forest light on skin"
+    },
+    {
+      "slug": "lantern-festival",
+      "label": "祭りの提灯",
+      "category": "warm",
+      "prompt": "festival lantern lighting, colorful warm glow"
+    },
+    {
+      "slug": "computer-screen-glow",
+      "label": "画面の光",
+      "category": "cool",
+      "prompt": "computer screen glow on the face"
+    },
+    {
+      "slug": "hallway-dim",
+      "label": "廊下の薄明",
+      "category": "dim",
+      "prompt": "dim hallway lighting, one distant fixture"
+    },
+    {
+      "slug": "spotlight-single",
+      "label": "単一スポット",
+      "category": "drama",
+      "prompt": "single spotlight, surrounding falloff"
+    },
+    {
+      "slug": "bounce-fill-warm",
+      "label": "暖かいバウンス",
+      "category": "warm",
+      "prompt": "warm bounced fill light, gentle shadows"
+    },
+    {
+      "slug": "practical-lamp-only",
+      "label": "室内灯だけ",
+      "category": "dim",
+      "prompt": "only a practical lamp lighting the scene"
+    },
+    {
+      "slug": "wet-tile-specular",
+      "label": "濡れたタイルの反射光",
+      "category": "cool",
+      "prompt": "specular lighting off wet tiles"
+    },
+    {
+      "slug": "canopy-filtered",
+      "label": "天蓋越しの光",
+      "category": "warm",
+      "prompt": "light filtered through a canopy, mottled"
+    },
+    {
+      "slug": "neon-sign-spill",
+      "label": "ネオン看板の漏れ光",
+      "category": "neon",
+      "prompt": "neon sign spill through a window, colored"
+    },
+    {
+      "slug": "overcast-interior-lamp",
+      "label": "曇天の室内灯",
+      "category": "mixed",
+      "prompt": "overcast daylight mixed with a warm interior lamp"
+    }
+  ]
+}

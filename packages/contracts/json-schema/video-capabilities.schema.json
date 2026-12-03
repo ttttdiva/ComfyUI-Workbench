@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-capabilities.schema.json",
+  "title": "Video Capabilities Response",
+  "description": "Current-scope non-H3 video capabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "capabilities",
+    "server_time"
+  ],
+  "properties": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "project_id"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/video-capability.schema.json"
+      }
+    },
+    "server_time": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

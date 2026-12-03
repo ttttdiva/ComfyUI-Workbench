@@ -1,0 +1,26 @@
+{
+  "$id": "https://generation-studio.local/contracts/prompt-guide-revision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt Guide Immutable Revision",
+  "description": "Checksum-pinned semantic guide content and safe provenance. No path, secret, provider payload, or raw graph is represented.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["guide_revision_id", "guide_id", "profile_id", "workspace_id", "project_id", "revision", "parent_revision_id", "model_id", "generic_only", "content", "checksum", "provenance", "immutable", "created_at"],
+  "properties": {
+    "guide_revision_id": {"type": "string", "pattern": "^pgr_[A-Za-z0-9_-]{8,160}$"},
+    "guide_id": {"type": "string", "pattern": "^pgg_[A-Za-z0-9_-]{8,160}$"},
+    "profile_id": {"type": "string", "pattern": "^pkp_[A-Za-z0-9_-]{8,160}$"},
+    "workspace_id": {"type": "string", "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"},
+    "project_id": {"type": "string", "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "parent_revision_id": {"type": ["string", "null"], "pattern": "^pgr_[A-Za-z0-9_-]{8,160}$"},
+    "model_id": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$"},
+    "generic_only": {"type": "boolean"},
+    "content": {"type": "string", "minLength": 1, "maxLength": 64000},
+    "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "provenance": {"type": "object", "additionalProperties": true},
+    "immutable": {"const": true},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [{"if": {"properties": {"generic_only": {"const": true}}}, "then": {"properties": {"model_id": {"type": "null"}}}}, {"if": {"properties": {"generic_only": {"const": false}}}, "then": {"required": ["model_id"], "properties": {"model_id": {"type": "string"}}}}]
+}

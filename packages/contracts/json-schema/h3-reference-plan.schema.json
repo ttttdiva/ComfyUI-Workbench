@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-reference-plan.schema.json",
+  "title": "H3 Reference Internal Plan (JSON is an internal planning format; exact provider output is plain text)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "h3_plan_id",
+    "workspace_id",
+    "project_id",
+    "provider_id",
+    "model_id",
+    "h3_guide_revision_id",
+    "status",
+    "natural_request",
+    "asset_bindings",
+    "workflow_controls",
+    "plan_checksum",
+    "created_at",
+    "updated_at",
+    "kind",
+    "section_order",
+    "subject_definitions",
+    "summary",
+    "retention_analysis",
+    "detailed_description",
+    "overall_soundscape",
+    "non_diegetic_music"
+  ],
+  "properties": {
+    "h3_plan_id": {
+      "type": "string",
+      "pattern": "^h3p_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "h3_guide_revision_id": {
+      "type": "string",
+      "pattern": "^h3g_[A-Za-z0-9_-]{8,160}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "previewed",
+        "validated",
+        "applied"
+      ]
+    },
+    "natural_request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "asset_bindings": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/h3-asset-binding.schema.json"
+      },
+      "x-unique-by": [
+        "label"
+      ]
+    },
+    "workflow_controls": {
+      "$ref": "https://generation-studio.local/contracts/h3-workflow-controls.schema.json"
+    },
+    "plan_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "const": "h3_reference"
+    },
+    "section_order": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "subject_definitions"
+        },
+        {
+          "const": "summary"
+        },
+        {
+          "const": "retention_analysis"
+        },
+        {
+          "const": "detailed_description"
+        },
+        {
+          "const": "overall_soundscape"
+        },
+        {
+          "const": "non_diegetic_music"
+        }
+      ],
+      "items": false,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "subject_definitions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "description"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "^<(?:Subject|Picture|Video|Audio) [1-9][0-9]*>$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000,
+            "not": {
+              "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "retention_analysis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "detailed_description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "overall_soundscape": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "non_diegetic_music": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "prompt_pair": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/h3-prompt-pair.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "japanese_prompt": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 12000 },
+        { "type": "null" }
+      ]
+    },
+    "english_prompt": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 12000 },
+        { "type": "null" }
+      ]
+    },
+    "change_summary_ja": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+    },
+    "last_edit_instruction_ja": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 12000 },
+        { "type": "null" }
+      ]
+    },
+    "prompt_draft_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^pdr_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_draft_revision_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^prv_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_draft_revision_checksum": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_draft_linked": {
+      "type": "boolean"
+    }
+  }
+}

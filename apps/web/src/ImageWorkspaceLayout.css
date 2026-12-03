@@ -1,0 +1,294 @@
+/* 画像制作: 左に入力（モデル・プロンプト・参照・プロンプトツール）、中央に成果と履歴、右に設定、下段にサイズ・Seed・生成。 */
+@media (min-width: 720.01px) {
+ .media-create-workspace.create-dock[data-media="image"] {
+  --image-tools-width:minmax(160px,.65fr);
+  --image-left-width:minmax(220px,clamp(220px,var(--create-width),340px));
+  --image-right-width:minmax(220px,.85fr);
+  --image-stage-width:minmax(0,2.4fr);
+  --image-history-width:clamp(120px,var(--history-width),220px);
+  grid-template-columns:var(--image-tools-width) var(--image-left-width) var(--image-stage-width) var(--image-right-width);
+  grid-template-rows:minmax(0,1fr) auto auto auto;
+  grid-template-areas:"tools controls stage settings" "tools controls actions settings" "tools controls shelf settings" "bottom bottom bottom bottom";
+  gap:10px; padding:12px;
+ }
+ .create-dock[data-media="image"] > :is(.image-tools-sidebar,.image-settings-sidebar,.media-create-host,.media-create-stage-wrap,.workbench-shelf,.image-bottom-controls) {
+  border:1px solid var(--line); border-radius:var(--radius-lg,10px); background:var(--surface-1); min-width:0;
+ }
+ .image-tools-sidebar { grid-area:tools; }
+ .image-settings-sidebar { grid-area:settings; }
+ .image-tools-sidebar,.image-settings-sidebar { min-height:0; overflow:auto; padding:12px; }
+ .image-tools-sidebar h2,.image-settings-sidebar h2 { font-size:15px; margin:0 0 12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+ .image-tools-sidebar .prompt-workbench-composition { display:block!important; margin:0; padding:0; border:0; }
+ .image-tools-sidebar .prompt-workbench-composition > summary { font-size:13px; }
+ .image-tools-sidebar .prompt-workbench-roles,.image-tools-sidebar .prompt-workbench-presets { display:grid!important; }
+ /* 制作補助の狭い列ではroleを縦積みにする（label→slot→操作）。既存のrole/選択操作とDOM1個は維持し、文字を隠さない。 */
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-role { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-role > .prompt-workbench-role-label { grid-column:1; grid-row:1; white-space:normal; overflow-wrap:anywhere; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-role > .prompt-workbench-role-slots { grid-column:1; grid-row:2; flex-wrap:wrap; min-width:0; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-role > .prompt-workbench-quick-picks { grid-column:1; grid-row:3; flex-wrap:wrap; min-width:0; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-slot { flex-wrap:wrap; min-width:0; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-preset-picks { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-preset-picks > .prompt-workbench-role-label { white-space:normal; overflow-wrap:anywhere; }
+ .image-tools-sidebar .image-generation-composer.media-first .prompt-workbench-picker { min-width:0; width:100%; }
+ .image-layout-projection.panel-card,.image-layout-projection { padding:0; border:0; margin:0; background:transparent; box-shadow:none; min-width:0; }
+ .image-layout-projection .image-inspector-content { container-type:normal; }
+ .image-layout-projection .image-workbench-section { margin:0 0 12px; padding:0; border:0; }
+ .image-layout-projection .image-workbench-section h3 { margin:0 0 8px; font-size:13px; }
+ .image-layout-projection .image-workbench-section-body { padding:0; }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench-composition { display:block!important; margin:4px 0 0; padding:8px 0 0; border:0; border-top:1px solid var(--line); }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench-composition > summary { display:flex!important; align-items:center; min-height:40px; font-size:14px; font-weight:600; }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench,
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench-editor,
+ .image-generation-composer[data-split-layout="true"] .image-inspector-content > [data-image-section] { display:block!important; }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench-editor { display:flex!important; }
+ .image-generation-composer.media-first .image-lora-stack-row { height:auto; grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+ .image-generation-composer.media-first .image-lora-stack-row label { min-width:0; }
+ .image-generation-composer.media-first .image-lora-stack-row .checkbox-label { display:flex; align-items:center; gap:4px; }
+ .image-bottom-controls { grid-area:bottom; padding:10px 12px; }
+ .image-bottom-controls > div { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+ .image-bottom-controls .image-layout-projection { flex:1 1 auto; }
+ .image-bottom-controls .image-workbench-section-body { display:flex; flex-wrap:wrap; align-items:end; gap:10px; }
+ .image-bottom-controls .image-workbench-section-body > .image-generation-options { flex:1 1 130px; margin:0; }
+ .image-bottom-controls .image-save-options { max-width:250px; }
+ .image-bottom-controls .prompt-workbench-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:0; }
+ .image-bottom-controls .prompt-workbench-actions > .primary-button { width:auto; min-width:140px; border-radius:8px; min-height:44px; }
+ .create-dock[data-media="image"] > .workbench-shelf { grid-area:shelf; width:auto; max-height:180px; }
+ .create-dock[data-media="image"]:not([data-history-left="true"]) .workbench-thumbnails { display:flex; flex-direction:row; overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap; gap:8px; }
+ .create-dock[data-media="image"] .workbench-thumbnail { flex:0 0 82px; width:82px; height:82px; border-radius:8px; }
+ .create-dock[data-media="image"] .media-create-stage-wrap { background:var(--surface-0); }
+ .create-dock[data-media="image"] .media-stage { padding:14px; }
+ .create-dock[data-media="image"] .media-result-toolbar { border:0; }
+ .create-dock[data-media="image"][data-create-hidden="true"] { grid-template-columns:var(--image-tools-width) 0 var(--image-stage-width) var(--image-right-width); }
+ .create-dock[data-media="image"][data-create-hidden="true"] > .media-create-host { display:none; }
+}
+@media (min-width:720.01px) and (max-width:1199px) {
+ .media-create-workspace.create-dock[data-media="image"] { --image-tools-width:minmax(100px,.6fr); --image-left-width:minmax(160px,clamp(160px,var(--create-width),200px)); --image-right-width:minmax(140px,.7fr); --image-stage-width:minmax(160px,1.5fr); gap:6px; padding:6px; }
+ .image-tools-sidebar,.image-settings-sidebar { padding:8px; }
+}
+.image-aspect-choices { border:0; padding:0; margin:0; min-width:0; }
+.image-aspect-choices legend { font-size:13px; margin-bottom:6px; }
+.image-aspect-choices > div { display:flex; gap:4px; }
+.image-aspect-choices label { display:flex; gap:5px; align-items:center; padding:6px 10px; min-height:36px; border:1px solid var(--line); border-radius:7px; cursor:pointer; }
+.image-aspect-choices label:has(:checked) { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--surface-1)); }
+.image-aspect-choices label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+.image-bottom-controls .image-layout-projection:has([data-control-id="width"]),.image-bottom-controls .image-layout-projection:has([data-control-id="height"]) { flex:0 1 100px; }
+.image-bottom-controls .image-layout-projection label[data-control-id] { display:grid; gap:4px; }
+.image-generation-composer.media-first .image-always-visible { display:block!important; }
+.image-settings-sidebar .image-lora-stack { margin-bottom:16px; }
+.image-settings-sidebar .image-lora-stack-heading { display:flex; flex-wrap:wrap; gap:8px; }
+.image-settings-sidebar .image-lora-add { margin-left:auto; }
+.image-settings-sidebar .image-lora-stack-row { padding:8px; border-radius:8px; }
+.image-settings-sidebar .image-save-options { padding-top:12px!important; border-top:1px solid var(--line); }
+
+/* 画像案の選択カード。native radioの矢印キー操作・focus・disabledを維持する。 */
+.image-aspect-choices label { position:relative; gap:10px; min-height:44px; padding:8px 14px; border-radius:8px; transition:background .12s,border-color .12s; }
+.image-aspect-choices input[type="radio"] { position:absolute; width:1px; height:1px; opacity:0; margin:0; }
+.image-aspect-icon { display:inline-block; width:18px; height:18px; border:1.5px solid currentColor; border-radius:2px; flex-shrink:0; }
+.image-aspect-icon-portrait { width:13px; height:20px; }
+.image-aspect-icon-landscape { width:21px; height:13px; }
+.image-aspect-choices label:has(:checked) { color:var(--accent); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent); }
+.image-aspect-choices label:has(:disabled) { opacity:.45; cursor:not-allowed; }
+.image-aspect-choices label:hover:not(:has(:disabled)) { background:color-mix(in srgb,var(--accent) 9%,var(--surface-1)); }
+@media (min-width:720.01px) {
+ .create-dock[data-media="image"] { --accent:#00d3e5; --focus:var(--accent); --radius-lg:10px; --text-on-accent:#06151a; }
+ .create-dock[data-media="image"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.studio-select-trigger) { border-radius:8px; border:1px solid var(--input-border); background:var(--input-surface); min-height:40px; }
+ .create-dock[data-media="image"] textarea { line-height:1.6; padding:12px; }
+ .create-dock[data-media="image"] :is(input,select,textarea,button):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+ .create-dock[data-media="image"] .primary-button { background:var(--accent); color:var(--text-on-accent); border-color:var(--accent); font-size:17px; font-weight:650; }
+ .image-settings-sidebar .image-model-controls { grid-template-columns:1fr; gap:14px; }
+ .image-settings-sidebar input[type=range] { accent-color:var(--accent); }
+ /* 従来の履歴左配置は任意レイアウトとして保持。既定は画像案の下部。 */
+ .media-create-workspace.create-dock[data-media="image"][data-history-left="true"] { grid-template-columns:var(--image-history-width) var(--image-tools-width) var(--image-left-width) var(--image-stage-width) var(--image-right-width); grid-template-areas:"shelf tools controls stage settings" "shelf tools controls actions settings" "shelf tools controls . settings" "bottom bottom bottom bottom bottom"; }
+ .create-dock[data-media="image"][data-history-left="true"] > .workbench-shelf { max-height:none; }
+ .create-dock[data-media="image"][data-history-left="true"] .workbench-thumbnails { display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); overflow:auto; }
+ .create-dock[data-media="image"][data-history-left="true"][data-create-hidden="true"] { grid-template-columns:var(--image-history-width) var(--image-tools-width) 0 var(--image-stage-width) var(--image-right-width); }
+ .create-dock[data-media="image"][data-history-left="true"][data-history-hidden="true"] { grid-template-columns:0 var(--image-tools-width) var(--image-left-width) var(--image-stage-width) var(--image-right-width); }
+ .create-dock[data-media="image"][data-history-left="true"][data-history-hidden="true"][data-create-hidden="true"] { grid-template-columns:0 var(--image-tools-width) 0 var(--image-stage-width) var(--image-right-width); }
+}
+@media (min-width:720.01px) and (max-width:1199px) {
+ .media-create-workspace.create-dock[data-media="image"][data-history-left="true"] { --image-history-width:clamp(90px,var(--history-width),120px); --image-tools-width:minmax(95px,.5fr); --image-left-width:minmax(150px,clamp(150px,var(--create-width),190px)); --image-right-width:minmax(130px,.65fr); --image-stage-width:minmax(160px,1.5fr); }
+}
+
+/* 右設定欄の数値は slider と入力を一行にする。 */
+@media (min-width:720.01px) {
+ .image-settings-sidebar .image-generation-composer.media-first .image-model-controls label:has(.image-setting-slider) { display:grid; grid-template-columns:minmax(0,1fr) 76px; align-items:center; gap:6px 10px; }
+ .image-settings-sidebar .image-model-controls label:has(.image-setting-slider) .image-setting-slider { grid-column:1; }
+ .image-settings-sidebar .image-model-controls label:has(.image-setting-slider) input[type="number"] { grid-column:2; }
+}
+:root[data-theme="light"] .create-dock[data-media="image"] { --accent:var(--accent-strong); --text-on-accent:#fff; }
+:root[data-theme="light"] .image-settings-sidebar input.image-setting-slider[type="range"]::-webkit-slider-thumb { border:1px solid var(--accent-strong); }
+@media (min-width:720.01px) {
+ .create-dock[data-media="image"] .prompt-workbench-editor > div > label { font-size:14px; }
+ .create-dock[data-media="image"] .prompt-workbench-editor textarea { font-size:14px; }
+}
+/* 画像画面の下段は既存の制御を一列に並べ、見出しを支援技術に残す。 */
+@media (min-width:720.01px) {
+ .image-bottom-controls { padding:10px 16px; }
+ .image-bottom-controls > div { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+ /* 幅の内在計算を抑止するcontainerを、下段だけ解除する。 */
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content { container-type:normal; }
+ .image-bottom-controls .image-generation-composer.media-first.image-layout-projection { flex:0 0 auto; }
+ .image-bottom-controls .image-generation-composer.media-first.image-layout-projection:has([data-control-id="width"]),
+ .image-bottom-controls .image-generation-composer.media-first.image-layout-projection:has([data-control-id="height"]) { flex:0 0 110px; }
+ .image-bottom-controls .image-generation-composer.media-first .image-workbench-section { padding:0; margin:0; border:0; }
+ .image-bottom-controls .image-workbench-section > h3 { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+ .image-bottom-controls .image-generation-composer.media-first .image-workbench-section-body { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:0; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content .image-generation-options { display:flex; flex-direction:row; align-items:center; gap:8px; margin:0; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content .image-generation-options:has(#image-seed) { width:230px; flex-wrap:nowrap; }
+ .image-bottom-controls .image-generation-options:has(#image-seed) label { white-space:nowrap; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content #image-seed { width:140px; }
+ .image-bottom-controls .image-layout-projection label[data-control-id] { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content label[data-control-id] input { min-width:0; width:75px; }
+ .image-bottom-controls .image-aspect-choices { display:flex; align-items:center; gap:12px; }
+ .image-bottom-controls .image-aspect-choices legend { float:left; width:auto; padding:0; margin:0 12px 0 0; line-height:44px; white-space:nowrap; }
+ .image-bottom-controls .image-layout-projection:has([data-image-section="basic"]) { order:0; }
+ .image-bottom-controls .image-layout-projection:has([data-control-id="width"]) { order:1; }
+ .image-bottom-controls .image-layout-projection:has([data-control-id="height"]) { order:2; }
+ .image-bottom-controls .image-layout-projection:has(.image-seed-control) { order:3; }
+ .image-bottom-controls .image-layout-projection:has(.prompt-workbench-actions) { order:4; margin-left:auto; }
+ .image-bottom-controls .prompt-workbench-actions { display:flex; flex-wrap:nowrap; align-items:center; gap:5px; }
+ .image-bottom-controls .prompt-workbench-actions > .primary-button { order:2; min-width:120px; }
+ .image-bottom-controls .prompt-workbench-actions > .generate-auxiliary { order:1; }
+ .image-bottom-controls .prompt-workbench-actions .submit-note { font-size:11px; white-space:nowrap; }
+ .create-dock[data-media="image"]:not([data-history-left="true"]) > .workbench-shelf { width:100%; max-height:180px; }
+ .create-dock[data-media="image"][data-history-left="true"] > .workbench-shelf:not(.is-collapsed) { width:100%; min-width:0; }
+ .create-dock[data-media="image"][data-history-left="true"] .workbench-shelf-filter { min-width:0; }
+ .image-generation-composer.media-first :is(.prompt-workbench-positive .image-command-input,.prompt-workbench-negative textarea) { height:100px; min-height:100px; max-height:240px; }
+ .image-layout-projection .image-workbench-section h3,.image-settings-sidebar h2 { font-size:16px; }
+ .image-settings-sidebar .image-generation-composer.media-first :is(label,.field-label) { font-size:14px; }
+ .image-settings-sidebar .image-generation-composer.media-first .image-inspector-content .image-model-controls { grid-template-columns:minmax(0,1fr); gap:12px; }
+ .image-settings-sidebar .image-generation-composer.media-first .image-inspector-content .image-model-controls label:is([data-control-type="number"],[data-control-type="range"]) { grid-column:auto; }
+ .image-settings-sidebar .image-generation-composer.media-first .image-inspector-content input.image-setting-slider[type="range"] { appearance:none; height:24px; padding:0; background:transparent; overflow:hidden; }
+ .image-settings-sidebar input.image-setting-slider[type="range"]::-webkit-slider-runnable-track { height:4px; border-radius:4px; background:linear-gradient(to right,var(--accent) 0 var(--image-slider-progress, 0%),var(--line) var(--image-slider-progress, 0%) 100%); }
+ .image-settings-sidebar input.image-setting-slider[type="range"]::-webkit-slider-thumb { appearance:none; width:16px; height:16px; border:0; border-radius:50%; margin-top:-6px; background:#fff; }
+}
+@media (min-width:720.01px) {
+ .image-settings-sidebar .image-generation-composer.media-first .image-lora-stack-row { grid-template-columns:minmax(0,1fr) 32px; }
+ .image-settings-sidebar .image-lora-stack-row :is(.image-lora-stack-name,.checkbox-label) { grid-column:1 / -1; }
+}
+:root[data-theme="light"] .create-dock[data-media="image"] { --wb-control:var(--input-surface); --control-surface:var(--input-surface); --control-surface-muted:var(--input-surface-muted); }
+
+/* 完了情報はプレビューに重ねず、操作列の直下へ残す。 */
+@media (min-width:720.01px) {
+ .create-dock[data-media="image"] .media-create-generation-progress[data-status="succeeded"] { position:static; transform:none; width:auto; flex:0 0 auto; display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; padding:6px 12px; border:0; border-bottom:1px solid var(--line); border-radius:0; box-shadow:none; background:var(--surface-1); }
+ .create-dock[data-media="image"] .media-create-generation-progress[data-status="succeeded"] .media-create-generation-progress-heading { margin:0; gap:8px; }
+ .create-dock[data-media="image"] .media-create-generation-progress[data-status="succeeded"] .media-create-generation-progress-heading strong { font-size:12px; }
+ .create-dock[data-media="image"] .media-create-generation-progress[data-status="succeeded"] .queue-progress { width:48px; flex:0 0 48px; }
+ .create-dock[data-media="image"] .media-create-generation-progress[data-status="succeeded"] p { margin:0; }
+ .create-dock[data-media="image"]:not([data-history-left="true"]) > .workbench-shelf:not(.is-collapsed) { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-content:start; gap:6px 8px; max-height:160px; }
+ .create-dock[data-media="image"]:not([data-history-left="true"]) .workbench-shelf-tabs { grid-column:1; margin:0; padding:0; }
+ .create-dock[data-media="image"]:not([data-history-left="true"]) .workbench-shelf-filter { grid-column:2; padding-right:30px; min-width:0; }
+ .create-dock[data-media="image"]:not([data-history-left="true"]) .workbench-thumbnails { grid-column:1 / -1; min-width:0; }
+}
+
+/* 下段バー: 「アスペクト比 | サイズ(px) W・H | シード × 乱数 | 生成」。
+   各値は既存の生成設定と同じstateを使い、ここでは配置と見た目だけを決める。 */
+@media (min-width:720.01px) {
+ .create-dock[data-media="image"] > .image-bottom-controls { padding:10px 16px; }
+ .image-bottom-controls > div { gap:0 16px; row-gap:8px; }
+ .image-bottom-controls .image-generation-composer.media-first.image-layout-projection { display:flex; flex-direction:row; align-items:center; }
+ .image-bottom-controls .image-layout-projection:is(:has([data-control-id="width"]),:has(.image-seed-control),:has(.prompt-workbench-actions)) { padding-left:16px; border-left:1px solid var(--line); }
+ .image-bottom-controls .image-layout-projection:has([data-control-id="height"]) { margin-left:-8px; }
+ .image-bottom-controls .image-layout-projection:has([data-control-id="width"])::before { content:"サイズ (px)"; margin-right:12px; font-size:14px; color:var(--text-secondary); white-space:nowrap; }
+ .image-bottom-controls .image-aspect-choices legend { font-size:14px; color:var(--text-secondary); line-height:44px; }
+ .image-bottom-controls .image-aspect-choices > div { gap:0; }
+ .image-bottom-controls .image-aspect-choices label { min-height:40px; padding:6px 14px; border-radius:0; margin-left:-1px; }
+ .image-bottom-controls .image-aspect-choices label:first-child { border-radius:8px 0 0 8px; margin-left:0; }
+ .image-bottom-controls .image-aspect-choices label:last-child { border-radius:0 8px 8px 0; }
+ .image-bottom-controls .image-aspect-choices label:has(:checked) { position:relative; z-index:1; }
+ /* 比率radioカード: 原画像に合わせ3カード全て全周丸角・間隔を付ける（先頭/末尾の角指定より強い限定selectorで上書き）。 */
+ .create-dock[data-media="image"] .image-bottom-controls .image-aspect-choices > div { gap:2px; }
+ .create-dock[data-media="image"] .image-bottom-controls .image-aspect-choices label { border-radius:8px; margin-left:0; }
+ /* W/H は接頭辞付きの入力枠にする。 */
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content label:is([data-control-id="width"],[data-control-id="height"]) { display:flex; align-items:center; gap:0; height:40px; padding:0 0 0 12px; border:1px solid var(--input-border); border-radius:8px; background:var(--input-surface); }
+ .image-bottom-controls label:is([data-control-id="width"],[data-control-id="height"]):focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+ .image-bottom-controls .image-dimension-prefix { color:var(--text-secondary); font-size:13px; min-width:12px; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content label:is([data-control-id="width"],[data-control-id="height"]) input { width:84px; min-height:38px; height:38px; border:0; background:transparent; padding:0 6px 0 8px; font-variant-numeric:tabular-nums; font-size:15px; }
+ .image-bottom-controls label:is([data-control-id="width"],[data-control-id="height"]) input:focus-visible { outline:0; }
+ .image-bottom-controls .image-generation-composer.media-first.image-layout-projection:has([data-control-id="width"]),
+ .image-bottom-controls .image-generation-composer.media-first.image-layout-projection:has([data-control-id="height"]) { flex:0 0 auto; }
+ /* シード: 入力内のクリアと、隣の乱数ボタン。 */
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content .image-generation-options:has(#image-seed) { width:auto; gap:10px; }
+ .image-bottom-controls .image-seed-control > label { font-size:14px; color:var(--text-secondary); }
+ .image-seed-field { position:relative; display:inline-flex; align-items:center; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content #image-seed { width:clamp(120px, 12vw, 190px); height:40px; padding-right:32px; font-variant-numeric:tabular-nums; font-size:15px; }
+ .image-seed-clear { position:absolute; right:4px; width:28px; height:28px; border:0; border-radius:6px; background:transparent; color:var(--text-secondary); cursor:pointer; font-size:16px; line-height:1; }
+ .image-seed-clear:hover { color:var(--text); background:color-mix(in srgb,var(--text) 8%,transparent); }
+ .image-bottom-controls .image-seed-random { width:40px; height:40px; min-height:40px; display:inline-grid; place-items:center; border:1px solid var(--input-border); border-radius:8px; background:var(--input-surface); color:var(--text); cursor:pointer; }
+ .image-bottom-controls .image-seed-random:hover { border-color:var(--accent); color:var(--accent); }
+ /* 生成ボタンは右端で最も目立たせる。補助情報は控えめに。 */
+ .image-bottom-controls .prompt-workbench-actions { gap:10px; }
+ .image-bottom-controls .prompt-workbench-actions > .primary-button { min-width:clamp(140px, 12vw, 200px); min-height:48px; padding:0 24px; border-radius:10px; font-size:17px; display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+ .image-bottom-controls .prompt-workbench-actions > .status-badge { order:0; }
+ .image-bottom-controls .prompt-workbench-actions .submit-note { order:0; color:var(--text-secondary); }
+}
+@media (min-width:720.01px) and (max-width:1399px) {
+ .image-bottom-controls .prompt-workbench-actions .submit-note { display:none; }
+ /* 準備状態はボタンの無効表示とモデル欄の警告で分かるため、狭い幅では未準備時だけ残す。 */
+ .image-bottom-controls .prompt-workbench-actions > .status-badge.ready { display:none; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content #image-seed { width:150px; }
+ .image-bottom-controls .prompt-workbench-actions > .primary-button { min-width:150px; padding:0 18px; }
+}
+@media (min-width:720.01px) and (max-width:1199px) {
+ .image-bottom-controls > div { gap:0 10px; }
+ .image-bottom-controls .image-layout-projection:is(:has([data-control-id="width"]),:has(.image-seed-control),:has(.prompt-workbench-actions)) { padding-left:10px; }
+ .image-bottom-controls .image-layout-projection:has([data-control-id="width"])::before { content:"px"; margin-right:6px; }
+ .image-bottom-controls .image-aspect-choices legend { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+ .image-bottom-controls .image-aspect-choices label { padding:6px 10px; }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content label:is([data-control-id="width"],[data-control-id="height"]) input { width:64px; }
+ .image-bottom-controls .image-seed-control > label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+ .image-bottom-controls .image-generation-composer.media-first .image-inspector-content #image-seed { width:118px; }
+ .image-bottom-controls .prompt-workbench-actions > .status-badge.ready { display:none; }
+ /* 狭い右設定欄では推薦カードの見出しを列内で折り返す（flexのmin-contentではみ出さない）。 */
+ .image-settings-sidebar .image-recommendations-panel { grid-template-columns:minmax(0,1fr); }
+ .image-settings-sidebar .image-recommendations-panel > * { min-width:0; }
+ .image-settings-sidebar .image-recommendations-heading > div { min-width:0; }
+ .image-settings-sidebar .image-recommendations-heading h3 { flex-wrap:wrap; min-width:0; font-size:12px; overflow-wrap:anywhere; }
+ .image-settings-sidebar .image-recommendations-heading .eyebrow { font-size:10px; overflow-wrap:anywhere; }
+ .image-settings-sidebar .image-recommendation-resource-info { flex-wrap:wrap; }
+ .image-settings-sidebar .image-recommendation-resource-info strong { overflow-wrap:normal; }
+ .image-settings-sidebar .image-recommendation-compact-actions { flex-wrap:wrap; }
+ .image-settings-sidebar .image-recommendation-compact-actions > * { min-width:0; }
+ .image-settings-sidebar .image-recommendation-switches { flex-wrap:wrap; }
+}
+/* 左欄: プロンプト入力を先に、プロンプトツール・プリセットは折りたたみで後ろへ。 */
+@media (min-width:720.01px) {
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench { display:flex!important; flex-direction:column; gap:8px; }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench > .prompt-workbench-editor { order:1; }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench > .image-prompt-assistant { order:2; }
+ .image-generation-composer[data-split-layout="true"] .prompt-workbench > .prompt-workbench-composition { order:20; }
+}
+/* 中央の成果操作は1行に収める（狭いdesktopでも40pxの操作領域を維持）。 */
+@media (min-width:720.01px) and (max-width:1199px) {
+ .create-dock[data-media="image"] .media-result-toolbar { flex-wrap:nowrap; gap:4px; overflow-x:auto; }
+ .create-dock[data-media="image"] .media-result-toolbar .media-create-rail-button { width:40px; min-width:40px; height:40px; min-height:40px; }
+}
+@media (min-width:720.01px) {
+ .image-bottom-controls .image-seed-control > label { margin:0; line-height:40px; }
+ .create-dock[data-media="image"] .media-create-host > .llm-catalog-refresh { display:flex; align-items:center; gap:8px; min-height:0; padding:0 0 8px; margin:0 0 8px; border-bottom:1px solid var(--line); }
+ .create-dock[data-media="image"] .media-create-host > .llm-catalog-refresh .llm-field-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin:0; }
+ .create-dock[data-media="image"] .media-create-host > .llm-catalog-refresh .llm-field-heading > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; color:var(--text-secondary); }
+ .create-dock[data-media="image"] .media-create-host > .llm-catalog-refresh button { flex:0 0 auto; white-space:nowrap; min-height:28px; padding:2px 8px; font-size:11px; }
+}
+/* LoRA行: 「名前 | 有効」「強度スライダー・数値 | 削除」。複数LoRAを独立に操作できる構造は維持する。 */
+@media (min-width:720.01px) {
+ .image-settings-sidebar .image-generation-composer.media-first .image-lora-stack-row { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 8px; }
+ .image-settings-sidebar .image-lora-stack-row .image-lora-stack-name { grid-column:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .image-settings-sidebar .image-lora-stack-row .checkbox-label { grid-column:2; font-size:13px; }
+ .image-settings-sidebar .image-lora-stack-row .image-lora-strength { grid-column:1; display:grid; grid-template-columns:minmax(0,1fr) 72px; align-items:center; gap:8px; }
+ .image-settings-sidebar .image-lora-stack-row .image-lora-strength > span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+ .image-settings-sidebar .image-lora-stack-row .image-lora-strength input[type=number] { min-height:36px; height:36px; }
+ .image-settings-sidebar .image-lora-stack-row > .icon-button { grid-column:2; justify-self:end; width:32px; height:32px; min-height:32px; }
+ .image-settings-sidebar .image-generation-composer.media-first .image-lora-stack-row input.image-setting-slider[type="range"] { appearance:none; height:24px; padding:0; background:transparent; overflow:hidden; border:0; min-height:0; }
+}
+@media (min-width:720.01px) {
+ .studio-shell .create-dock[data-media="image"] .image-settings-sidebar input.image-setting-slider[type="range"]::-webkit-slider-thumb { appearance:none; width:16px; height:16px; margin-top:-6px; border:2px solid var(--accent); border-radius:50%; background:#fff; box-shadow:0 0 0 2px var(--surface-1); }
+ .studio-shell .create-dock[data-media="image"] .image-settings-sidebar input.image-setting-slider[type="range"]::-moz-range-thumb { width:12px; height:12px; border:2px solid var(--accent); border-radius:50%; background:#fff; }
+}
+/* 2K出力フレーム等のプリセット選択も下段の1行に収める。補足文は支援技術向けに残す。 */
+@media (min-width:720.01px) {
+ .image-bottom-controls .image-size-presets { display:flex; align-items:center; gap:8px; }
+ .image-bottom-controls .image-size-presets > label { display:flex; align-items:center; gap:8px; white-space:nowrap; font-size:14px; color:var(--text-secondary); }
+ .image-bottom-controls .image-size-presets .studio-select-menu-trigger { min-width:200px; color:var(--text); }
+ .image-bottom-controls .image-size-presets > .form-hint { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+}

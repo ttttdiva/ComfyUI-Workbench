@@ -1,0 +1,6 @@
+collection_key = "character"
+label = "Synthetic cartographer"
+template_source = "1girl, auburn hair, short hair, green eyes"
+provides_labels = ["character:cartographer", "person:female"]
+base_weight = 1.0
+quality_score = 0.6

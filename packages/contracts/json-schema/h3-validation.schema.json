@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-validation.schema.json",
+  "title": "H3 Semantic Validation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "h3_validation_id",
+    "h3_preview_id",
+    "valid",
+    "errors",
+    "validated_plan_checksum",
+    "h3_guide_revision_id",
+    "validator_version",
+    "validated_at"
+  ],
+  "properties": {
+    "h3_validation_id": {
+      "type": "string",
+      "pattern": "^h3c_[A-Za-z0-9_-]{8,160}$"
+    },
+    "h3_preview_id": {
+      "type": "string",
+      "pattern": "^h3v_[A-Za-z0-9_-]{8,160}$"
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "field",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{2,63}$"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "validated_plan_checksum": {
+      "description": "Checksum of the typed content that was actually validated. A successful revision created from the same content exposes this value as its internal_plan_checksum.",
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "h3_guide_revision_id": {
+      "type": "string",
+      "pattern": "^h3g_[A-Za-z0-9_-]{8,160}$"
+    },
+    "validator_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "validated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

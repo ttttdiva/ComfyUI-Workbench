@@ -1,0 +1,18 @@
+{
+  "$id": "https://generation-studio.local/contracts/prompt-guide-lineage.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt Guide Lineage",
+  "description": "Secret-free guide identity/checksum copied into an LLM job or PromptRevision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "guide_id", "guide_revision_id", "guide_checksum", "model_id", "generic_only", "provenance"],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^pkp_[A-Za-z0-9_-]{8,160}$"},
+    "guide_id": {"type": "string", "pattern": "^pgg_[A-Za-z0-9_-]{8,160}$"},
+    "guide_revision_id": {"type": "string", "pattern": "^pgr_[A-Za-z0-9_-]{8,160}$"},
+    "guide_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "model_id": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$"},
+    "generic_only": {"type": "boolean"},
+    "provenance": {"type": "object", "additionalProperties": true}
+  }
+}

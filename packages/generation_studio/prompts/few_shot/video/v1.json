@@ -1,0 +1,7 @@
+[
+  {
+    "intent": "cinematic motion",
+    "positive": "a safe cinematic scene with readable subject motion and stable composition",
+    "negative": "flicker, watermark, text"
+  }
+]

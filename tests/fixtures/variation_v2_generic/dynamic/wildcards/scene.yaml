@@ -1,0 +1,10 @@
+scene:
+  simple:
+    - |
+      ${accent=!__color/all__}
+      ${character=!__character/all__}
+      ${outfit=!__outfit/all(accent=${accent})__}
+      ${expression=!__expression/all__}
+      ${pose=!__pose/solo__}
+      ${background=!__background/all__}
+      ${character}, ${outfit}, ${expression}, ${pose}, ${background}

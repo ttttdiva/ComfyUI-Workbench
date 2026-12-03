@@ -1,0 +1,6 @@
+{"schema":"tag-scene-profile","version":1,
+ "groups":{"general":["1girl"],"hair":["blonde_hair","long_hair","short_hair"],"eyes":["blue_eyes","green_eyes"],
+  "outfit":["school_uniform","maid_dress"],"identity":["hatsune_miku","hatsune_miku_(cosplay)"],
+  "pose":["sitting","standing"],"background":["classroom","outdoors"]},
+ "drop_tags":["text","school_uniform"],
+ "oc_appearance":{"hair":["silver_hair","twintails"],"eyes":["red_eyes"]}}

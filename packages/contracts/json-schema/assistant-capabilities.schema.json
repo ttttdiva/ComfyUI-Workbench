@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/assistant-capabilities.schema.json",
+  "title": "Scoped Assistant Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workspace_id",
+    "project_id",
+    "providers",
+    "verified_at"
+  ],
+  "properties": {
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "providers": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/assistant-capability.schema.json"
+      },
+      "x-unique-by": [
+        "provider_id"
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "WorkspaceId": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/manga-generation-manifest.schema.json",
+  "title": "NovelAI Diffusion V5 Manga Generation Manifest",
+  "description": "Closed one-page manga planning manifest. Semantic ID and geometry rules are enforced by the Generation Studio domain validator. No NovelAI provider payload, credential, positioning API shape, or text API shape is represented here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "title",
+    "brief",
+    "style",
+    "reading_direction",
+    "story_bible",
+    "characters",
+    "pages",
+    "generation"
+  ],
+  "properties": {
+    "kind": {
+      "const": "manga_generation_manifest"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "title": {
+      "$ref": "#/$defs/safeText"
+    },
+    "brief": {
+      "$ref": "#/$defs/safeText"
+    },
+    "style": {
+      "$ref": "#/$defs/safeText"
+    },
+    "reading_direction": {
+      "enum": [
+        "rtl",
+        "ltr",
+        "auto",
+        "right_to_left",
+        "left_to_right"
+      ]
+    },
+    "story_bible": {
+      "$ref": "#/$defs/storyBible"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/character"
+      },
+      "uniqueItems": true
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "generation": {
+      "$ref": "#/$defs/generation"
+    }
+  },
+  "$defs": {
+    "safeText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "^[A-Za-z]:[\\\\/]"
+          },
+          {
+            "pattern": "^[\\\\/]"
+          },
+          {
+            "pattern": "(^|[\\\\/])\\.\\.([\\\\/]|$)"
+          },
+          {
+            "pattern": "\\u0000"
+          }
+        ]
+      }
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "storyBible": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "premise": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/safeText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "setting": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/safeText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/safeText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "arc": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/safeText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ending": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/safeText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "characterPrompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "natural_language",
+        "tags"
+      ],
+      "properties": {
+        "natural_language": {
+          "$ref": "#/$defs/safeText"
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "appearance",
+        "wardrobe",
+        "accessories",
+        "novelai_prompt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/safeText"
+        },
+        "appearance": {
+          "$ref": "#/$defs/safeText"
+        },
+        "wardrobe": {
+          "$ref": "#/$defs/safeText"
+        },
+        "accessories": {
+          "$ref": "#/$defs/safeText"
+        },
+        "novelai_prompt": {
+          "$ref": "#/$defs/characterPrompt"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "description",
+        "continuity_ref"
+      ],
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/safeText"
+        },
+        "description": {
+          "$ref": "#/$defs/safeText"
+        },
+        "continuity_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "characterPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rect"
+      ],
+      "properties": {
+        "rect": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "panelCharacter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_id",
+        "position",
+        "expression",
+        "pose",
+        "action",
+        "gaze",
+        "interaction_target"
+      ],
+      "properties": {
+        "character_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "position": {
+          "$ref": "#/$defs/characterPosition"
+        },
+        "expression": {
+          "$ref": "#/$defs/safeText"
+        },
+        "pose": {
+          "$ref": "#/$defs/safeText"
+        },
+        "action": {
+          "$ref": "#/$defs/safeText"
+        },
+        "gaze": {
+          "$ref": "#/$defs/safeText"
+        },
+        "interaction_target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "textBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "speaker",
+        "text",
+        "position",
+        "style"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "type": {
+          "enum": [
+            "dialogue",
+            "narration",
+            "caption",
+            "label",
+            "sound_effect"
+          ]
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "position": {
+          "$ref": "#/$defs/rect"
+        },
+        "style": {
+          "$ref": "#/$defs/safeText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dialogue"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "speaker"
+            ],
+            "properties": {
+              "speaker": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "reading_order",
+        "geometry",
+        "purpose",
+        "shot",
+        "camera",
+        "background",
+        "characters",
+        "text_blocks",
+        "sound_effects"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "reading_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "geometry": {
+          "$ref": "#/$defs/rect"
+        },
+        "purpose": {
+          "$ref": "#/$defs/safeText"
+        },
+        "shot": {
+          "$ref": "#/$defs/safeText"
+        },
+        "camera": {
+          "$ref": "#/$defs/safeText"
+        },
+        "background": {
+          "$ref": "#/$defs/background"
+        },
+        "characters": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/panelCharacter"
+          }
+        },
+        "text_blocks": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/textBlock"
+          }
+        },
+        "sound_effects": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_number",
+        "layout",
+        "panels"
+      ],
+      "properties": {
+        "page_number": {
+          "const": 1
+        },
+        "layout": {
+          "$ref": "#/$defs/safeText"
+        },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/panel"
+          }
+        }
+      }
+    },
+    "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "variant",
+        "api_model_id"
+      ],
+      "properties": {
+        "family": {
+          "const": "nai-diffusion-v5"
+        },
+        "variant": {
+          "default": "full",
+          "enum": [
+            "curated",
+            "full"
+          ]
+        },
+        "api_model_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "seedPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "seed"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "random",
+            "fixed",
+            "derived"
+          ]
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "seed_policy",
+        "positive_tags",
+        "negative_tags",
+        "visual_complexity",
+        "transparent_background",
+        "has_alpha"
+      ],
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "seed_policy": {
+          "$ref": "#/$defs/seedPolicy"
+        },
+        "positive_tags": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        },
+        "negative_tags": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        },
+        "visual_complexity": {
+          "$ref": "#/$defs/safeText"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "has_alpha": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

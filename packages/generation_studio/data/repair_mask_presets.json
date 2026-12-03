@@ -1,0 +1,12 @@
+{
+  "schema": "repair-mask-presets/v1",
+  "description": "Natural-language mask phrases for adult pose repairs. Paste one into the existing mask description. They do not draw a mask by themselves.",
+  "presets": [
+    {"id": "joined-hips", "label": "結合部", "phrase": "the overlapping hips and the place where the two adult bodies meet"},
+    {"id": "hands-on-body", "label": "絡んだ手", "phrase": "the hands gripping the other adult, including extra or fused fingers"},
+    {"id": "legs-crossed", "label": "絡んだ脚", "phrase": "the crossed and folded legs around the other adult"},
+    {"id": "face-contact", "label": "顔の接触", "phrase": "the faces and mouths where the two adults kiss or one is giving oral"},
+    {"id": "arms-under", "label": "下になった腕", "phrase": "the arm trapped under the other adult body"},
+    {"id": "penetration-contact", "label": "挿入の接触", "phrase": "the genital contact between the two adults, without changing their pose"}
+  ]
+}

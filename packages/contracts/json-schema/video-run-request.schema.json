@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-run-request.schema.json",
+  "title": "Video Run Request",
+  "description": "Run creation is gated by the unchanged application proposal checksum.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_checksum",
+    "idempotency_key"
+  ],
+  "properties": {
+    "proposal_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    }
+  }
+}

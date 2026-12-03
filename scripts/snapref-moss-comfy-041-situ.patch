@@ -1,0 +1,25 @@
+diff --git a/comfy/ops.py b/comfy/ops.py
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -980,4 +980,11 @@
++# Eager SiTU from ComfyUI v0.43.0. This portable's Kitchen has no SiTU fusion.
++def _situ_eager(x):
++    hidden, gate = x.chunk(2, dim=-1)
++    return (4.0 * torch.tanh(gate / 4.0) * torch.sigmoid(gate)) * (25.0 * torch.tanh(hidden / 25.0))
++
++
+ INPUT_ACT_EAGER = {
+     "gelu_tanh": lambda x: torch.nn.functional.gelu(x, approximate="tanh"),
+     "swiglu": _swiglu_eager,
++    "situ": _situ_eager,
+ }
+@@ -1018,5 +1025,9 @@
+ def linear_input_act(linear, x, input_act, act_weight=None, act_eps=0.0,
+                      residual=None, residual_scale=None):
+     run_every_op()
++    if input_act == "situ":
++        x = _situ_eager(x)
++        input_act = None
++
+     weight = linear.weight
+     quantized = isinstance(weight, QuantizedTensor)

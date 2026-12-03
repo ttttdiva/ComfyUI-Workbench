@@ -1,0 +1,52 @@
+.advanced-workspace .advanced-nav-entry {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 44px;
+  overflow: visible;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  background: var(--surface-2);
+}
+
+.advanced-workspace .advanced-nav-entry.active {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-default));
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.advanced-workspace .advanced-nav-entry > .advanced-nav-item,
+.advanced-workspace .advanced-nav-entry > .advanced-nav-item:hover,
+.advanced-workspace .advanced-nav-entry > .advanced-nav-item.active {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+
+.advanced-workspace .advanced-nav-entry > .inline-help {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .advanced-workspace .capability-card {
+    flex-wrap: wrap;
+  }
+
+  .advanced-workspace .capability-state {
+    max-width: 100%;
+    margin-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

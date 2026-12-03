@@ -1,0 +1,7 @@
+pose:
+  solo:
+    - standing, looking at viewer
+    - sitting on a chair, three-quarter view
+  pair:
+    - two people, standing side by side
+    - two people, taking a selfie

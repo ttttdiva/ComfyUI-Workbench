@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-revocation-request.schema.json",
+  "title": "Auth Revocation Request",
+  "description": "Idempotent request to revoke one session or its complete refresh-token family. Scope is resolved from the authenticated principal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "action",
+    "idempotency_key"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "session",
+        "family"
+      ]
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sessionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "family_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/refreshFamilyId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "session"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "required": [
+          "session_id"
+        ],
+        "properties": {
+          "session_id": {
+            "$ref": "#/$defs/sessionId"
+          }
+        },
+        "not": {
+          "required": [
+            "family_id"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "family"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "required": [
+          "family_id"
+        ],
+        "properties": {
+          "family_id": {
+            "$ref": "#/$defs/refreshFamilyId"
+          }
+        },
+        "not": {
+          "required": [
+            "session_id"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "refreshFamilyId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^rtf_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

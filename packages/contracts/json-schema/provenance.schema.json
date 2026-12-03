@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/provenance.schema.json",
+  "title": "Metadata Provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "value",
+    "provenance"
+  ],
+  "properties": {
+    "value": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "parsed",
+        "inferred",
+        "user-specified"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "decoder",
+        "sidecar",
+        "metadata",
+        "operator",
+        "system"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]*$"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowDefinitionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 165,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^evt_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

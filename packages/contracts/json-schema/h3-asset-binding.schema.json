@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-asset-binding.schema.json",
+  "title": "H3 Typed Asset Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_type",
+    "source_id",
+    "source_checksum",
+    "media_type",
+    "label",
+    "role"
+  ],
+  "properties": {
+    "source_type": {
+      "enum": [
+        "asset",
+        "output_version"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^(?:ast|outv)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "media_type": {
+      "enum": [
+        "picture",
+        "video",
+        "audio"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^<(?:Picture|Video|Audio) [1-9][0-9]*>$"
+    },
+    "role": {
+      "enum": [
+        "first_frame",
+        "last_frame",
+        "reference",
+        "audio"
+      ]
+    },
+    "source_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "asset"
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_id": {
+            "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "output_version"
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_id": {
+            "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "media_type": {
+            "const": "picture"
+          }
+        },
+        "required": [
+          "media_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "pattern": "^<Picture [1-9][0-9]*>$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "media_type": {
+            "const": "video"
+          }
+        },
+        "required": [
+          "media_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "pattern": "^<Video [1-9][0-9]*>$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "media_type": {
+            "const": "audio"
+          }
+        },
+        "required": [
+          "media_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "pattern": "^<Audio [1-9][0-9]*>$"
+          },
+          "role": {
+            "const": "audio"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "const": "audio"
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "media_type": {
+            "const": "audio"
+          }
+        }
+      }
+    }
+  ]
+}

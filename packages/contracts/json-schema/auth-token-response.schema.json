@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-token-response.schema.json",
+  "title": "Issued Auth Tokens",
+  "description": "One-time issuance response. Plaintext credentials are returned only at this boundary and are not persistence DTO fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "token_type",
+    "access_token",
+    "refresh_token",
+    "session"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "token_type": {
+      "const": "Bearer"
+    },
+    "access_token": {
+      "type": "string",
+      "pattern": "^sta_[A-Za-z0-9_-]{32,160}$",
+      "readOnly": true
+    },
+    "refresh_token": {
+      "type": "string",
+      "pattern": "^str_[A-Za-z0-9_-]{48,200}$",
+      "readOnly": true
+    },
+    "session": {
+      "$ref": "https://generation-studio.local/contracts/auth-session.schema.json"
+    }
+  }
+}

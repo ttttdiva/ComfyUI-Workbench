@@ -1,0 +1,16 @@
+.image-region-editor { display: grid; gap: var(--space-3, 12px); min-width: 0; }
+.image-region-editor > * { min-width: 0; }
+.image-region-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); }
+.image-region-toolbar > button { min-height: 44px; flex: 1 1 auto; }
+.image-region-stage { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--border-default, var(--line)); background: var(--surface-secondary, var(--bg)); touch-action: none; user-select: none; }
+.image-region-stage[data-drawing="true"] { cursor: crosshair; }
+.image-region-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.image-region-box { position: absolute; box-sizing: border-box; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); cursor: move; }
+.image-region-box[aria-pressed="true"] { outline: 2px solid var(--text-primary, var(--text)); outline-offset: -4px; }
+.image-region-box:focus-visible { outline: 3px solid var(--focus-ring, var(--accent)); outline-offset: -5px; }
+.image-region-label { display: block; max-width: 100%; padding: 2px 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--surface-primary, var(--bg)); color: var(--text-primary, var(--text)); font-size: 12px; pointer-events: none; }
+.image-region-resize { position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); cursor: nwse-resize; }
+.image-region-fields { display: grid; gap: var(--space-3, 12px); min-width: 0; }
+.image-region-fields input, .image-region-fields select, .image-region-fields textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.image-region-coordinates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2, 8px); }
+@media (max-width: 480px) { .image-region-editor input, .image-region-editor select, .image-region-editor button { min-height: 44px; } .image-region-resize { width: 44px; height: 44px; } }

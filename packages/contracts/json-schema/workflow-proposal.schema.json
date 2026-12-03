@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/workflow-proposal.schema.json",
+  "title": "Workflow Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow_proposal_id",
+    "workspace_id",
+    "project_id",
+    "prompt_revision_id",
+    "prompt_draft_id",
+    "parent_prompt_revision_id",
+    "context_refs",
+    "context_checksum",
+    "workflow_selector_id",
+    "operation",
+    "status",
+    "semantic_diff",
+    "proposal_checksum",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "workflow_proposal_id": {
+      "$ref": "#/$defs/workflowProposalId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/projectId"
+    },
+    "prompt_revision_id": {
+      "$ref": "#/$defs/promptRevisionId"
+    },
+    "workflow_selector_id": {
+      "$ref": "#/$defs/workflowSelectorId"
+    },
+    "operation": {
+      "enum": [
+        "generate",
+        "rerun",
+        "repair"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "validated",
+        "confirmed",
+        "rejected",
+        "applied"
+      ]
+    },
+    "semantic_diff": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/semanticDiff"
+      },
+      "x-unique-by": [
+        "field",
+        "name"
+      ]
+    },
+    "proposal_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "confirmed_by": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/principalId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "confirmed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rejection_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "compose_plan_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/composePlanId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "batch_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/batchId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "run_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/runId"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prompt_draft_id": {
+      "$ref": "#/$defs/promptDraftId"
+    },
+    "parent_prompt_revision_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/promptRevisionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "context_refs": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/contextRef"
+      },
+      "x-unique-by": [
+        "source_type",
+        "source_id",
+        "role"
+      ]
+    },
+    "context_checksum": {
+      "$ref": "#/$defs/checksum"
+    }
+  },
+  "$defs": {
+    "workspaceId": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowProposalId": {
+      "type": "string",
+      "pattern": "^wfp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "promptRevisionId": {
+      "type": "string",
+      "pattern": "^prv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowSelectorId": {
+      "type": "string",
+      "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "composePlanId": {
+      "type": "string",
+      "pattern": "^cmp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^bat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "semanticValue": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      ]
+    },
+    "semanticDiff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "name",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "field": {
+          "enum": [
+            "named_input",
+            "reference_binding",
+            "stage",
+            "variation",
+            "strength",
+            "denoise",
+            "seed"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "before": {
+          "$ref": "#/$defs/semanticValue"
+        },
+        "after": {
+          "$ref": "#/$defs/semanticValue"
+        }
+      }
+    },
+    "promptDraftId": {
+      "type": "string",
+      "pattern": "^pdr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "contextRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "role",
+        "label"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "asset",
+            "output_version",
+            "identity_version",
+            "pattern_version"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^(?:ast|outv|idv|ptv)_[A-Za-z0-9_-]{8,160}$"
+        },
+        "role": {
+          "enum": [
+            "reference",
+            "control",
+            "subject",
+            "style",
+            "pose",
+            "source"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$id": "https://generation-studio.local/contracts/prompt-guide.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt Guide",
+  "description": "Stable Prompt Guide identity. Content is exposed only through an immutable revision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["guide_id", "profile_id", "workspace_id", "project_id", "model_id", "generic_only", "current_revision_id", "current_checksum", "revision", "immutable", "created_at", "updated_at"],
+  "properties": {
+    "guide_id": {"type": "string", "pattern": "^pgg_[A-Za-z0-9_-]{8,160}$"},
+    "profile_id": {"type": "string", "pattern": "^pkp_[A-Za-z0-9_-]{8,160}$"},
+    "workspace_id": {"type": "string", "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"},
+    "project_id": {"type": "string", "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"},
+    "model_id": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$"},
+    "generic_only": {"type": "boolean"},
+    "current_revision_id": {"type": "string", "pattern": "^pgr_[A-Za-z0-9_-]{8,160}$"},
+    "current_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "immutable": {"const": true},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [{"if": {"properties": {"generic_only": {"const": true}}}, "then": {"properties": {"model_id": {"type": "null"}}}}, {"if": {"properties": {"generic_only": {"const": false}}}, "then": {"required": ["model_id"], "properties": {"model_id": {"type": "string"}}}}]
+}

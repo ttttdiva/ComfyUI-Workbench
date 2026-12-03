@@ -1,0 +1,56 @@
+.previs-workspace { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; height: 100%; color: var(--text-primary, var(--text)); }
+.previs-workspace .create-dock { display: grid; }
+.previs-workspace .previs-chrome { grid-area: chrome; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2, 8px); min-width: 0; }
+.previs-chrome > .studio-select-menu-trigger { max-width: 320px; min-width: 0; }
+.previs-chrome > span { color: var(--text-secondary); font-size: 12px; }
+.previs-workspace .previs-controls { grid-area: controls; min-width: 0; overflow: auto; padding: var(--space-3, 12px); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-3, 12px); }
+.previs-section { display: grid; gap: var(--space-3, 12px); padding-top: var(--space-3, 12px); border-top: 1px solid var(--line); }
+.previs-agent h3 { margin: 0; font-size: 14px; }
+.previs-agent-order pre { max-height: 240px; overflow: auto; padding: var(--space-2, 8px); background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-sm, 5px); }
+.previs-field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2, 8px); }
+.previs-field-row > *, .previs-workspace .studio-field, .previs-workspace .studio-select-menu-trigger { min-width: 0; }
+.previs-actions { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); align-items: center; }
+.previs-file-label { display: flex; flex-direction: column; gap: var(--space-1, 4px); min-width: 0; font-size: 12px; color: var(--text-secondary); }
+.previs-file-label input { max-width: 100%; min-width: 0; padding: 4px; }
+.previs-file-label input::file-selector-button { background: var(--wb-control, var(--surface-1)); color: var(--text-primary, var(--text)); border: 1px solid var(--line); border-radius: var(--radius-sm, 5px); min-height: 32px; margin-right: 8px; cursor: pointer; }
+.previs-character-preview { display: flex; align-items: center; gap: var(--space-2, 8px); color: var(--text-secondary); font-size: 12px; }
+.previs-character-preview img { width: 96px; height: 96px; object-fit: contain; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-sm, 5px); }
+.previs-workspace .previs-stage { grid-area: stage; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: auto; align-items: stretch; justify-content: flex-start; gap: var(--space-2, 8px); padding: var(--space-2, 8px); }
+.previs-stage > video { width: 100%; min-height: 0; flex: 1; object-fit: contain; background: var(--surface-1); }
+.previs-stage .studio-tabs { flex-shrink: 0; overflow-x: auto; }
+.previs-empty { flex: 1; display: grid; align-items: center; padding: var(--space-4, 16px); color: var(--text-secondary); }
+.previs-stage-status { display: grid; gap: var(--space-2, 8px); font-size: 13px; }
+.previs-stage-status > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); }
+.previs-workspace .previs-history { grid-area: shelf; display: flex; flex-direction: column; overflow: auto; min-width: 0; padding: var(--space-2, 8px); gap: var(--space-2, 8px); border-left: 1px solid var(--line); }
+.previs-history h3 { font-size: 13px; margin: 0; }
+.previs-candidate { border-bottom: 1px solid var(--line); padding: var(--space-2, 8px) 0; display: grid; gap: var(--space-2, 8px); overflow-wrap: anywhere; }
+.previs-candidate[data-selected=true] { background: var(--wb-selected, var(--surface-2)); }
+.previs-candidate-heading { display: flex; flex-wrap: wrap; gap: var(--space-1, 4px); justify-content: space-between; font-size: 13px; }
+.previs-candidate > small { color: var(--text-secondary); }
+.previs-candidate .studio-button { min-height: 36px; font-size: 12px; max-width: 100%; white-space: normal; }
+.previs-details { min-width: 0; font-size: 12px; color: var(--text-secondary); }
+.previs-details > summary { min-height: 36px; display: flex; align-items: center; cursor: pointer; color: var(--text-primary, var(--text)); }
+.previs-details[open] { display: grid; gap: var(--space-2, 8px); }
+.previs-details dl, .previs-costs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-2, 8px); margin: 0; }
+.previs-details dd, .previs-costs dd { margin: 0; overflow-wrap: anywhere; }
+.previs-details pre, .previs-details p { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; margin: 0; }
+.previs-workspace .previs-generate { grid-area: generate; display: grid; gap: var(--space-2, 8px); padding: var(--space-2, 8px); border-top: 1px solid var(--line); }
+.previs-generate > .studio-button { min-height: 44px; width: 100%; white-space: normal; }
+.previs-generate small { color: var(--text-secondary); line-height: 1.5; }
+.previs-approval { max-width: min(680px, calc(100vw - 24px)); }
+.previs-approval-pins { display: grid; gap: var(--space-2, 8px); }
+.previs-approval-pins > div { display: grid; gap: var(--space-1, 4px); }
+.previs-approval-pins small { font-family: var(--font-mono, monospace); overflow-wrap: anywhere; color: var(--text-secondary); }
+.previs-exact-prompt { white-space: pre-wrap; }
+.previs-workspace [hidden] { display: none; }
+@media (max-width: 720px) {
+  .previs-workspace { height: auto; }
+  .previs-workspace .create-dock { display: flex; }
+  .previs-workspace .previs-controls { overflow: visible; padding: 0; border: 0; }
+  .previs-workspace .previs-stage { min-height: 48dvh; height: auto; }
+  .previs-workspace .previs-stage > video { min-height: 200px; max-height: 55dvh; }
+  .previs-workspace .previs-history:not([hidden]) { display: flex; width: 100%; overflow: visible; padding: 0; border: 0; }
+  .previs-workspace .studio-button, .previs-workspace .studio-select-menu-trigger, .previs-workspace .previs-details > summary, .previs-file-label input::file-selector-button { min-height: 44px; }
+  .previs-workspace .previs-generate { position: sticky; bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .previs-workspace .previs-controls[hidden], .previs-workspace .previs-stage[hidden], .previs-workspace .previs-generate[hidden], .previs-workspace .previs-history[hidden] { display: none; }
+}

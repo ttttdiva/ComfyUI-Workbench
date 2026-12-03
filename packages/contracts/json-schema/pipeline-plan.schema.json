@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-plan.schema.json",
+  "title": "Immutable Three-stage Pipeline Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pipeline_id",
+    "workspace_id",
+    "project_id",
+    "pattern_ref",
+    "stage_contracts",
+    "idempotency_key",
+    "plan_checksum",
+    "created_at",
+    "name"
+  ],
+  "properties": {
+    "pipeline_id": {
+      "type": "string",
+      "pattern": "^pip_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "pattern_ref": {
+      "$ref": "https://generation-studio.local/contracts/pipeline-binding.schema.json"
+    },
+    "style_binding": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-binding.schema.json#/$defs/styleBinding"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stage_contracts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/pipeline-stage-contract.schema.json"
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "plan_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  }
+}

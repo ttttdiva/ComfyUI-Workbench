@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-refresh-request.schema.json",
+  "title": "Auth Session Refresh Request",
+  "description": "Single-use refresh rotation input. The refresh credential is accepted only at this boundary and never persisted or echoed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "refresh_token"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "refresh_token": {
+      "type": "string",
+      "pattern": "^str_[A-Za-z0-9_-]{48,200}$",
+      "writeOnly": true
+    }
+  }
+}

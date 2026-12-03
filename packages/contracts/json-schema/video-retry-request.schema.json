@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-retry-request.schema.json",
+  "title": "Video Retry Request",
+  "description": "Canonical non-H3 video contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "idempotency_key",
+    "expected_attempt"
+  ],
+  "properties": {
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "expected_attempt": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

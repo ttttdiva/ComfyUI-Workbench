@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/creation-artifact.schema.json",
+  "title": "Creation artifact projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_id", "media", "label", "status", "current_revision_id", "current_revision_checksum", "revision", "references", "settings", "output_ids", "output_count", "latest_output", "created_at", "updated_at"],
+  "properties": {
+    "artifact_id": { "type": "string", "pattern": "^pdr_[A-Za-z0-9_-]{8,160}$" },
+    "media": { "type": "string", "enum": ["image", "video"] },
+    "label": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "status": { "type": "string", "enum": ["preview", "edited", "applied", "validated", "rejected", "queued", "running", "succeeded", "failed", "cancelled", "quarantined"] },
+    "current_revision_id": { "type": "string", "pattern": "^prv_[A-Za-z0-9_-]{8,160}$" },
+    "current_revision_checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "references": { "type": "array", "maxItems": 64, "items": { "$ref": "https://generation-studio.local/contracts/generation-reference-pin.schema.json" } },
+    "settings": { "type": "object", "additionalProperties": true },
+    "output_ids": { "type": "array", "items": { "type": "string" } },
+    "output_count": { "type": "integer", "minimum": 0 },
+    "latest_output": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["run_id", "output_version_id", "asset_id", "media", "status", "created_at", "updated_at"],
+          "properties": {
+            "run_id": { "type": "string", "pattern": "^run_[A-Za-z0-9_-]{8,160}$" },
+            "output_version_id": { "type": "string", "pattern": "^outv_[A-Za-z0-9_-]{8,160}$" },
+            "asset_id": { "type": "string", "pattern": "^ast_[A-Za-z0-9_-]{8,160}$" },
+            "media": { "type": "string", "enum": ["image", "video", "audio"] },
+            "status": { "type": "string", "enum": ["succeeded"] },
+            "asset_route": { "type": "string", "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$" },
+            "poster_route": { "type": ["string", "null"] },
+            "checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "mime_type": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "width": { "type": ["integer", "null"], "minimum": 1 },
+            "height": { "type": ["integer", "null"], "minimum": 1 },
+            "duration_ms": { "type": ["integer", "null"], "minimum": 0 },
+            "created_at": { "type": "string", "format": "date-time" },
+            "updated_at": { "type": "string", "format": "date-time" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

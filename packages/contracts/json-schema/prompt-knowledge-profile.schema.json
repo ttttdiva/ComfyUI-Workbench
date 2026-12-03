@@ -1,0 +1,23 @@
+{
+  "$id": "https://generation-studio.local/contracts/prompt-knowledge-profile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt Knowledge Profile",
+  "description": "Server-owned profile grouping checksum-pinned Prompt Guides.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "workspace_id", "project_id", "label", "description", "generic_only", "current_revision_id", "current_checksum", "guide_ids", "immutable", "created_at", "updated_at"],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^pkp_[A-Za-z0-9_-]{8,160}$"},
+    "workspace_id": {"type": "string", "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"},
+    "project_id": {"type": "string", "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"},
+    "label": {"type": "string", "minLength": 1, "maxLength": 160},
+    "description": {"type": "string", "maxLength": 4000},
+    "generic_only": {"type": "boolean"},
+    "current_revision_id": {"type": ["string", "null"], "pattern": "^pkr_[A-Za-z0-9_-]{8,160}$"},
+    "current_checksum": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "guide_ids": {"type": "array", "maxItems": 128, "uniqueItems": true, "items": {"type": "string", "pattern": "^pgg_[A-Za-z0-9_-]{8,160}$"}},
+    "immutable": {"const": true},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/identity-strategy-profile-page.schema.json",
+  "title": "Identity Strategy Profile Page",
+  "description": "Scoped cursor-paginated strategy profile history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "items",
+    "next_cursor"
+  ],
+  "properties": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "project_id"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/identity-strategy-profile.schema.json"
+      }
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~-]{8,255}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

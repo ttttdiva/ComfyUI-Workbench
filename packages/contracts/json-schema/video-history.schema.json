@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-history.schema.json",
+  "title": "Video History Page",
+  "description": "Scoped, cursor-paginated history shared by Desktop and Mobile clients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "items",
+    "next_cursor"
+  ],
+  "properties": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "project_id"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "https://generation-studio.local/contracts/video-plan.schema.json"
+          },
+          {
+            "$ref": "https://generation-studio.local/contracts/video-application.schema.json"
+          },
+          {
+            "$ref": "https://generation-studio.local/contracts/video-job.schema.json"
+          },
+          {
+            "$ref": "https://generation-studio.local/contracts/video-output.schema.json"
+          }
+        ]
+      }
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~-]{8,255}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

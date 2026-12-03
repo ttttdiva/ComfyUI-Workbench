@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-stage-setting.schema.json",
+  "title": "Video Stage Setting",
+  "description": "Typed stage controls; raw graphs and arbitrary files are not part of this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "enabled",
+    "strength",
+    "denoise",
+    "seed",
+    "generation_model_id",
+    "adapter_id",
+    "named_parameters"
+  ],
+  "properties": {
+    "stage": {
+      "enum": [
+        "composition",
+        "identity_replace",
+        "repair",
+        "audio",
+        "postprocess"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "strength": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "denoise": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generation_model_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adapter_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "named_parameters": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

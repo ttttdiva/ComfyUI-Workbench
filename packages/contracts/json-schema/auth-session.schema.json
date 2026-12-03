@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-session.schema.json",
+  "title": "Authenticated Studio Session",
+  "description": "Current server-resolved session scope and rotation state. It contains no plaintext credential or token digest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "family_id",
+    "principal_id",
+    "workspace_id",
+    "project_id",
+    "role",
+    "policy_version",
+    "generation",
+    "access_expires_at",
+    "refresh_expires_at"
+  ],
+  "properties": {
+    "session_id": {
+      "$ref": "#/$defs/sessionId"
+    },
+    "family_id": {
+      "$ref": "#/$defs/refreshFamilyId"
+    },
+    "principal_id": {
+      "$ref": "#/$defs/principalId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/projectId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "editor",
+        "viewer"
+      ]
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "access_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "refresh_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "refreshFamilyId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^rtf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

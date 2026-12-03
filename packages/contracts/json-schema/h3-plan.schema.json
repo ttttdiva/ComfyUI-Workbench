@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-plan.schema.json",
+  "title": "H3 Internal Plan Union",
+  "description": "JSON Schema validates the internal planning representation only. The exact MiniMax H3 provider output is plain text.",
+  "oneOf": [
+    {
+      "$ref": "https://generation-studio.local/contracts/h3-base-plan.schema.json"
+    },
+    {
+      "$ref": "https://generation-studio.local/contracts/h3-reference-plan.schema.json"
+    }
+  ]
+}

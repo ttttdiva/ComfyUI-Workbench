@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-prompt-provenance.schema.json",
+  "title": "Video Prompt Provenance",
+  "description": "Immutable, typed provenance for an LLM-produced video prompt. Raw provider payloads and filesystem paths are intentionally excluded; references are opaque IDs only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "prompt_generation_job_id",
+    "prompt_draft_id",
+    "prompt_revision_id",
+    "parent_prompt_revision_id",
+    "input_checksum",
+    "output_checksum",
+    "provider_id",
+    "model_id",
+    "raw_output_ref",
+    "context_asset_ids",
+    "context_output_version_ids",
+    "context_refs"
+  ],
+  "properties": {
+    "source": {
+      "enum": [
+        "generated",
+        "edited",
+        "reused"
+      ]
+    },
+    "prompt_generation_job_id": {
+      "$ref": "#/$defs/promptGenerationJobId"
+    },
+    "prompt_draft_id": {
+      "$ref": "#/$defs/promptDraftId"
+    },
+    "prompt_revision_id": {
+      "$ref": "#/$defs/promptRevisionId"
+    },
+    "parent_prompt_revision_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/promptRevisionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "output_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "provider_id": {
+      "$ref": "#/$defs/providerId"
+    },
+    "model_id": {
+      "$ref": "#/$defs/modelId"
+    },
+    "raw_output_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/rawOutputRef"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "context_asset_ids": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assetId"
+      }
+    },
+    "context_output_version_ids": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/outputVersionId"
+      }
+    },
+    "context_refs": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/contextRef"
+      }
+    }
+  },
+  "$defs": {
+    "assetId": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "promptGenerationJobId": {
+      "type": "string",
+      "pattern": "^pgj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "promptDraftId": {
+      "type": "string",
+      "pattern": "^pdr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "promptRevisionId": {
+      "type": "string",
+      "pattern": "^prv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "providerId": {
+      "type": "string",
+      "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rawOutputRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "checksum"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "prompt_revision",
+            "asset",
+            "output_version"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "prompt_revision"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/promptRevisionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/assetId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/outputVersionId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "contextRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "role"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "asset",
+            "output_version"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "reference",
+            "control",
+            "source"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/assetId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/outputVersionId"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

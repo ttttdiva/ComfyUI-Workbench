@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schemas/variation-style-lineage.v1.json",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "style-comparison.v1",
+      "default": "style-comparison.v1",
+      "title": "Version",
+      "type": "string"
+    },
+    "comparison_id": {
+      "pattern": "^vsc_[A-Za-z0-9_-]{8,160}$",
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "cell_id": {
+      "pattern": "^vscel_[A-Za-z0-9_-]{8,160}$",
+      "title": "Cell Id",
+      "type": "string"
+    },
+    "attempt_id": {
+      "pattern": "^vsatt_[A-Za-z0-9_-]{8,160}$",
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "fixed_snapshot_checksum": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Fixed Snapshot Checksum",
+      "type": "string"
+    },
+    "style_component_id": {
+      "pattern": "^vpc_[A-Za-z0-9_-]{8,160}$",
+      "title": "Style Component Id",
+      "type": "string"
+    },
+    "style_revision_id": {
+      "pattern": "^vpcr_[A-Za-z0-9_-]{8,160}$",
+      "title": "Style Revision Id",
+      "type": "string"
+    },
+    "style_checksum": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Style Checksum",
+      "type": "string"
+    },
+    "image_seed": {
+      "title": "Image Seed",
+      "type": "string"
+    },
+    "original_image_seed": {
+      "title": "Original Image Seed",
+      "type": "string"
+    },
+    "canonical_request_checksum": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Canonical Request Checksum",
+      "type": "string"
+    }
+  },
+  "required": [
+    "comparison_id",
+    "cell_id",
+    "attempt_id",
+    "fixed_snapshot_checksum",
+    "style_component_id",
+    "style_revision_id",
+    "style_checksum",
+    "image_seed",
+    "original_image_seed",
+    "canonical_request_checksum"
+  ],
+  "title": "StyleLineage",
+  "type": "object"
+}

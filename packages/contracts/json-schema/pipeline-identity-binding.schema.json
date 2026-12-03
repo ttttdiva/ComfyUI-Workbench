@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-identity-binding.schema.json",
+  "title": "Server-owned Pipeline Identity Binding",
+  "description": "Scoped immutable Identity Version binding resolved by the pipeline service.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_type",
+    "identity_version_id",
+    "identity_version_checksum",
+    "backing_assets",
+    "workspace_id",
+    "project_id",
+    "ready",
+    "binding_checksum"
+  ],
+  "properties": {
+    "source_type": {
+      "const": "identity_version"
+    },
+    "identity_version_id": {
+      "$ref": "#/$defs/IdentityVersionId"
+    },
+    "identity_version_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "backing_assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/identityAssetBinding"
+      }
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "ready": {
+      "const": true
+    },
+    "binding_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "IdentityVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "AssetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "identityAssetBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "checksum"],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "role": {
+          "enum": ["reference", "mask", "lora"]
+        },
+        "source_role": {
+          "enum": [
+            "primary",
+            "secondary",
+            "face",
+            "body",
+            "outfit",
+            "reference",
+            "style",
+            "pose",
+            "control",
+            "mask"
+          ]
+        }
+      }
+    }
+  }
+}

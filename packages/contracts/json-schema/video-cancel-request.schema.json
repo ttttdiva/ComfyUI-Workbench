@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-cancel-request.schema.json",
+  "title": "Video Cancel Request",
+  "description": "Canonical non-H3 video contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "idempotency_key"
+  ],
+  "properties": {
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    }
+  }
+}

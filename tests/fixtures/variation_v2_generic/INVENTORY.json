@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "license": "clean-room synthetic fixtures only",
+  "architecture": [
+    "generic_prompt_program",
+    "character_scene_profile"
+  ],
+  "files": [
+    {
+      "path": "ATTACH_TO_CODEX.md",
+      "bytes": 489,
+      "sha256": "f911d1d4a580e94b4302a86ffd625c3215282df8d97e99da82e84b69f604249c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1035,
+      "sha256": "29a1401c00b6366295eb9157779e28730f9433eac48f6ba4653bcd21912f9de1"
+    },
+    {
+      "path": "REFERENCE_SPEC.md",
+      "bytes": 3816,
+      "sha256": "6698a61536984ba198e6d5851701970c13b90f2ea28895d69c9f980aff043e99"
+    },
+    {
+      "path": "dynamic/programs/free_template.json",
+      "bytes": 195,
+      "sha256": "5d6b8610b425e45e6f8727501dc25afec6708c9221a7deec995935ab23274136"
+    },
+    {
+      "path": "dynamic/templates/free_character_scene.txt",
+      "bytes": 339,
+      "sha256": "cc3b04a79f8f1e1d04e3ca568246ae845a37d02836f42d8a4d711c0ca091bed7"
+    },
+    {
+      "path": "dynamic/templates/nested_scene.txt",
+      "bytes": 17,
+      "sha256": "1861604ca7d7f019f84494940df5b7486259128c6deeb4a5773acd3b0bb671c9"
+    },
+    {
+      "path": "dynamic/wildcards/background.yaml",
+      "bytes": 107,
+      "sha256": "af3f9999f20c6ca0cb81e718abc3c21ca2571d410fd814c2b7a9d4ade83d6ab3"
+    },
+    {
+      "path": "dynamic/wildcards/character.yaml",
+      "bytes": 118,
+      "sha256": "f33a11add23f0eacdaafccfe06cc12e2d728d04a29c512c1b1a5fec2816b43b0"
+    },
+    {
+      "path": "dynamic/wildcards/color.yaml",
+      "bytes": 50,
+      "sha256": "59529b1269b0ab80ae707047cfda2ec393a6c1d1e4401193725fa38d6172c071"
+    },
+    {
+      "path": "dynamic/wildcards/expression.yaml",
+      "bytes": 90,
+      "sha256": "34076b29a5042bdaec72c1d5da68d8af71377f4b9877ff1f55e340394351e463"
+    },
+    {
+      "path": "dynamic/wildcards/outfit.yaml",
+      "bytes": 129,
+      "sha256": "6d636af8eca750de5c1a1ad0f4b3b466f25cb11ceed4015ee524a809e5bc57a8"
+    },
+    {
+      "path": "dynamic/wildcards/pose.yaml",
+      "bytes": 175,
+      "sha256": "34abed644e1ce414d1cd8b2f87826da4e9f4d0b5ce4089d590eba3d6401e4f43"
+    },
+    {
+      "path": "dynamic/wildcards/scene.yaml",
+      "bytes": 322,
+      "sha256": "5b1a5b6da72a264de9318b1873b58a0861fa92a105c34f5b30c7cc841e9bd42b"
+    },
+    {
+      "path": "scene/components/backgrounds/library.toml",
+      "bytes": 167,
+      "sha256": "3ee78e4fd4128671afcf46a4a46a66b51f06dd3dd24b05cf28b6e480303baa94"
+    },
+    {
+      "path": "scene/components/backgrounds/studio.toml",
+      "bytes": 146,
+      "sha256": "db5f041bd02e4928b3419847dfb2307756a1c08982d6221c7d852b2cd1309a86"
+    },
+    {
+      "path": "scene/components/camera/portrait.toml",
+      "bytes": 124,
+      "sha256": "fd5c86bfa61925969370e3af0b618319039b93812f7b2369dcf4d219fbe4b13e"
+    },
+    {
+      "path": "scene/components/characters/archivist.toml",
+      "bytes": 217,
+      "sha256": "a83355e8d56d0f73647387e220b91d224ccd338c9c811e8efaa7ef78c3501801"
+    },
+    {
+      "path": "scene/components/characters/cartographer.toml",
+      "bytes": 225,
+      "sha256": "c0e93dabc265db6b86b0110e8f012d2dbdd29039c96039241553b062f0839376"
+    },
+    {
+      "path": "scene/components/characters/late_added_character.toml",
+      "bytes": 378,
+      "sha256": "85adb7111227602a4d9501998e27ef920e5e46b3351e0bca5f25e3a0d6cb3b07"
+    },
+    {
+      "path": "scene/components/expressions/smile.toml",
+      "bytes": 124,
+      "sha256": "22efebb1acb2351a6ef37ed3d14c8fd90cd85290ac27c20e58d51b00b57c6986"
+    },
+    {
+      "path": "scene/components/expressions/surprised.toml",
+      "bytes": 150,
+      "sha256": "d94d608fd9e53ce6ae102fa5019626fb2e5f98a8e72289391a9efbfc01c3ff23"
+    },
+    {
+      "path": "scene/components/lighting/soft.toml",
+      "bytes": 140,
+      "sha256": "d4fe3b4c2aae8e22e129f0222e79e38700af3044283ad8cb4ccbf8cee5aa9ad3"
+    },
+    {
+      "path": "scene/components/outfits/archivist_coat.toml",
+      "bytes": 196,
+      "sha256": "7e413069d2df7cc236b6d80b796e3a75bbf702104a67a78a601a217c22821858"
+    },
+    {
+      "path": "scene/components/outfits/generic_uniform.toml",
+      "bytes": 543,
+      "sha256": "d9d436edc8df2f395dada7a464a25eaeb417f9531fbab84285d3a9e56587791d"
+    },
+    {
+      "path": "scene/components/poses/pair_selfie.toml",
+      "bytes": 310,
+      "sha256": "6515f434063e78318556000494fcfb2a9c92984c4a9e7977897c45648b8cb8ee"
+    },
+    {
+      "path": "scene/components/poses/solo_standing.toml",
+      "bytes": 312,
+      "sha256": "4a76aa0f7a0a637460f69050f08dfba4d32eca309e5e13bd8aed3c668c65d28a"
+    },
+    {
+      "path": "scene/profile.json",
+      "bytes": 341,
+      "sha256": "66f2af779d3b1d1d7316e15640087cfa2d319598d2f2ad89a82e0735fb41d2be"
+    },
+    {
+      "path": "scene/rules/visibility.toml",
+      "bytes": 240,
+      "sha256": "9d7d966c09807486c8b7f629d8ec5cd4092f05499025bded3077d7dbe75ad8da"
+    },
+    {
+      "path": "scene/tags/catalog.toml",
+      "bytes": 721,
+      "sha256": "16b55b66562e91684cd9bf7f903d7b8f668d2c33a965e522f78abab59f9b7ec6"
+    }
+  ]
+}

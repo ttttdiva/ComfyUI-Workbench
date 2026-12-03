@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schema/sequence.schema.json",
+  "title": "Generation Studio Sequence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "items"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^seq_[A-Za-z0-9_-]{1,160}$"},
+    "scenario_id": {"type": ["string", "null"]},
+    "character_id": {"type": ["string", "null"]},
+    "character": {"type": "object"},
+    "title": {"type": "string", "maxLength": 120},
+    "summary": {"type": "string", "maxLength": 600},
+    "image_model_selection_id": {"type": "string", "maxLength": 200},
+    "status": {"type": "string", "enum": ["draft", "queued", "running", "completed", "failed", "archived"]},
+    "archived_at": {"type": ["string", "null"], "format": "date-time"},
+    "common_presets": {"type": "object"},
+    "common_overrides": {"type": "object"},
+    "variables": {"$ref": "#/$defs/variables"},
+    "variable_bindings": {"$ref": "#/$defs/variables"},
+    "bindings": {"$ref": "#/$defs/variables"},
+    "revision": {"type": "integer", "minimum": 1},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {"$ref": "#/$defs/item"}
+    }
+  },
+  "$defs": {
+    "variables": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"},
+      "additionalProperties": {"$ref": "#/$defs/variable_value"}
+    },
+    "variable_value": {
+      "oneOf": [
+        {"type": "string", "maxLength": 100000},
+        {"$ref": "#/$defs/prompt_component_binding"}
+      ]
+    },
+    "prompt_component_binding": {
+      "type": "object",
+      "description": "Identity-only Prompt Component reference; template text is resolved at compile/generate time.",
+      "additionalProperties": true,
+      "properties": {
+        "component_id": {"type": "string", "maxLength": 200},
+        "component_revision_id": {"type": "string", "maxLength": 200},
+        "componentId": {"type": "string", "maxLength": 200},
+        "componentRevisionId": {"type": "string", "maxLength": 200},
+        "revision_id": {"type": "string", "maxLength": 200},
+        "revisionId": {"type": "string", "maxLength": 200},
+        "role": {"type": "string", "maxLength": 80},
+        "role_id": {"type": "string", "maxLength": 80},
+        "roleId": {"type": "string", "maxLength": 80},
+        "slot": {"oneOf": [{"type": "integer"}, {"type": "string", "maxLength": 80}]},
+        "slot_index": {"type": "integer"},
+        "slotIndex": {"type": "integer"},
+        "label": {"type": "string", "maxLength": 160},
+        "checksum": {"type": "string", "maxLength": 128},
+        "namespace_path": {"type": "string", "maxLength": 512},
+        "namespacePath": {"type": "string", "maxLength": 512}
+      },
+      "anyOf": [
+        {"required": ["component_id"]},
+        {"required": ["component_revision_id"]},
+        {"required": ["componentId"]},
+        {"required": ["componentRevisionId"]},
+        {"required": ["revision_id"]},
+        {"required": ["revisionId"]},
+        {"required": ["binding"]},
+        {"required": ["ref"]},
+        {"required": ["component_ref"]},
+        {"required": ["componentRef"]},
+        {"required": ["prompt_component"]},
+        {"required": ["promptComponent"]},
+        {"required": ["component"]}
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "ordinal"],
+      "properties": {
+        "item_id": {"type": "string", "pattern": "^sqi_[A-Za-z0-9_-]{1,160}$"},
+        "ordinal": {"type": "integer", "minimum": 1, "maximum": 128},
+        "title": {"type": "string", "maxLength": 120},
+        "description": {"type": "string", "maxLength": 1200},
+        "visual_prompt": {"type": "string", "maxLength": 100000},
+        "negative_prompt": {"type": "string", "maxLength": 100000},
+        "speaker": {"type": "string", "maxLength": 160},
+        "dialogue": {"type": "string", "maxLength": 2000},
+        "placement": {"type": "string", "maxLength": 32},
+        "presets": {"type": "object"},
+        "overrides": {"type": "object"},
+        "variable_bindings": {"$ref": "#/$defs/variables"},
+        "bindings": {"$ref": "#/$defs/variables"},
+        "runs": {"type": "array"}
+      }
+    }
+  }
+}

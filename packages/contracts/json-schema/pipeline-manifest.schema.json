@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-manifest.schema.json",
+  "title": "Pipeline Stage Execution Manifest",
+  "description": "Immutable stage manifest with server-owned refs and optional checksum-pinned style reuse.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_id",
+    "run_id",
+    "pipeline_run_id",
+    "stage_run_id",
+    "stage_index",
+    "stage_type",
+    "parent_manifest_id",
+    "execution_manifest",
+    "input_refs",
+    "output_refs",
+    "parameters",
+    "crop",
+    "created_at",
+    "manifest_checksum"
+  ],
+  "properties": {
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "pipeline_run_id": {
+      "type": "string",
+      "pattern": "^prun_[A-Za-z0-9_-]{8,160}$"
+    },
+    "stage_run_id": {
+      "type": "string",
+      "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "stage_index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "stage_type": {
+      "enum": [
+        "composition",
+        "identity_replace",
+        "img2img",
+        "inpaint",
+        "repair",
+        "upscale",
+        "external_handoff",
+        "custom"
+      ]
+    },
+    "parent_manifest_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity_binding": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-identity-binding.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity_source": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-identity-source.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_manifest": {
+      "$ref": "https://generation-studio.local/contracts/execution-manifest.schema.json"
+    },
+    "style_binding": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-binding.schema.json#/$defs/styleBinding"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_refs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "https://generation-studio.local/contracts/pipeline-binding.schema.json"
+          },
+          {
+            "$ref": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json"
+          }
+        ]
+      }
+    },
+    "output_refs": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^(?!.*(?:secret|token|password|credential|raw_graph|raw_json|absolute_path|filesystem_path))[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": true
+    },
+    "crop": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-crop.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifest_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

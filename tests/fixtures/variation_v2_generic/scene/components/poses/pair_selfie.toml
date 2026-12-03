@@ -1,0 +1,14 @@
+collection_key = "pose"
+label = "Pair selfie"
+template_source = "two people, taking a selfie, upper body"
+base_weight = 1.0
+quality_score = 0.5
+
+[definition]
+kind = "pose"
+party_size = 2
+nodes = [
+  { tag_id = "two_people", weight = 1.0 },
+  { tag_id = "selfie", weight = 1.0 },
+  { tag_id = "upper_body", weight = 1.0 }
+]

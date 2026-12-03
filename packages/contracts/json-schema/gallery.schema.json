@@ -1,0 +1,557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/gallery.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "gallery_id": {
+      "$ref": "#/$defs/GalleryId",
+      "description": "Optional page receipt; item IDs remain the stable gallery references."
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GalleryItem"
+      }
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^cur_[0-9]{20}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "compare_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CompareId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "items",
+    "has_more"
+  ],
+  "$defs": {
+    "RequestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "SessionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PrincipalId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RunId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "AssetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CapabilityId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ManifestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityPackId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternSetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pts_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RenderProfileId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowSelectorId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ComposePlanId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cmp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "BatchId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^bat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "BatchItemId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^bti_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PromptId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pmt_[A-Za-z0-9_-]{8,160}$"
+    },
+    "GalleryId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^gal_[A-Za-z0-9_-]{8,160}$"
+    },
+    "EvaluationId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^eva_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RevisionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^rev_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PromotionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prm_[A-Za-z0-9_-]{8,160}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "GalleryItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gallery_id",
+        "output_version_id",
+        "asset_id",
+        "workspace_id",
+        "project_id",
+        "stage",
+        "favorite",
+        "created_at"
+      ],
+      "properties": {
+        "gallery_id": {
+          "$ref": "#/$defs/GalleryId"
+        },
+        "output_version_id": {
+          "$ref": "#/$defs/OutputVersionId"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "project_id": {
+          "$ref": "#/$defs/ProjectId"
+        },
+        "pattern_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PatternVersionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Good",
+                "Maybe",
+                "Needs Revision",
+                "Reject",
+                "Favorite",
+                "Winner"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "final",
+            "draft",
+            "character_replaced",
+            "repair",
+            "input",
+            "intermediate",
+            "trash",
+            "orphan"
+          ]
+        },
+        "thumbnail_key": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*[\\\\])(?!.*\\.\\.)[A-Za-z0-9._/~+-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "asset",
+            "output_version",
+            "stage",
+            "pattern_version",
+            null
+          ]
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checksum": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "backing_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backing_asset_checksum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pipeline_output_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ManifestId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "winner": {
+          "type": "boolean"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "picture",
+                "video",
+                "audio"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thumbnail_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/thumbnail$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "poster_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/poster$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "StageRunId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CompareId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^(?:cmpr|cpr)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CompareReceiptId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cwr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdempotencyKey": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "StageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 176,
+      "pattern": "^[A-Za-z0-9_-]{1,160}$"
+    },
+    "SourceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^[A-Za-z0-9_-]{8,160}$"
+    },
+    "SourceSnapshot": {
+      "$ref": "https://generation-studio.local/contracts/compare.schema.json#/$defs/SourceSnapshot"
+    }
+  },
+  "title": "Gallery"
+}

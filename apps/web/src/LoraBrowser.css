@@ -1,0 +1,21 @@
+.lora-browser .studio-dialog { width:min(800px,100%); }
+.lora-browser-tools { display:flex; gap:8px; }
+.lora-browser-tools input { flex:1; }
+.lora-browser-tools button { flex-shrink:0; }
+.lora-browser-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+.lora-browser-tile { display:flex; flex-direction:column; gap:8px; min-width:0; padding:8px; text-align:left; border:1px solid var(--line); border-radius:6px; background:var(--surface-1); cursor:pointer; }
+.lora-browser-tile strong { overflow-wrap:anywhere; font-size:12px; font-weight:500; }
+.lora-browser-tile > span:last-child { color:var(--text-secondary); font-size:12px; }
+.lora-browser-tile[aria-pressed=true] { border-color:var(--accent); background:var(--wb-selected); }
+.lora-browser-tile:disabled { cursor:default; }
+.lora-browser-preview { position:relative; width:100%; aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--text-tertiary); background:var(--surface-0); border-radius:4px; overflow:hidden; }
+.lora-browser-preview svg { width:28px; height:28px; }
+.lora-browser-preview small { font-size:10px; }
+.lora-browser-preview img { width:100%; height:100%; object-fit:cover; border-radius:4px; }
+.lora-browser-base-model-label { position:absolute; left:6px; bottom:6px; max-width:calc(100% - 12px); padding:2px 6px; border:1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius:999px; color:var(--text-primary); background:color-mix(in srgb, var(--surface-0) 88%, transparent); font-size:10px; line-height:1.2; font-weight:600; letter-spacing:.02em; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+.lora-browser-filters { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 0; }
+.lora-browser-filters label { display:flex; align-items:center; gap:8px; font-size:12px; }
+.lora-browser-filters select { width:auto; }
+.lora-browser-filters .form-hint { font:12px/1.5 var(--sans); letter-spacing:0; margin:0; }
+.lora-browser-tile:disabled { opacity:1; }
+@media(max-width:720px) { .lora-browser { padding:8px; } .lora-browser .studio-dialog-content { padding:12px; } .lora-browser-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } }

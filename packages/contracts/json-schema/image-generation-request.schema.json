@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/image-generation-request.schema.json",
+  "title": "Remote Image Generation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "input_asset_ids",
+    "idempotency_key"
+  ],
+  "properties": {
+    "prompt": {
+      "type": "string",
+      "maxLength": 32000
+    },
+    "negative_prompt": {
+      "type": "string",
+      "maxLength": 32000
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "input_asset_ids": {
+      "type": "array",
+      "maxItems": 18,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "attachment_roles": {
+      "type": "object",
+      "maxProperties": 18,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+      }
+    },
+    "image_model_selection_id": {
+      "type": "string",
+      "pattern": "^ims_[A-Za-z0-9_-]{8,160}$"
+    },
+    "generation_settings": {
+      "type": "object",
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    },
+    "image_save": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/imageSaveSettings"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "size_preset_id": {
+      "type": "string",
+      "enum": [
+        "normal_square",
+        "normal_landscape",
+        "normal_portrait",
+        "custom"
+      ],
+      "default": "normal_square"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 2048,
+      "multipleOf": 64
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 2048,
+      "multipleOf": 64
+    },
+    "accept_metered_generation": {
+      "type": "boolean",
+      "default": false
+    },
+    "aspect_ratio": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[1-9][0-9]{0,2}:[1-9][0-9]{0,2}$",
+      "maxLength": 32
+    },
+    "assistant_artifact_id": {
+      "type": ["string", "null"],
+      "pattern": "^(?:art|pdr|vpl)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assistant_revision_id": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,175}$"
+    },
+    "assistant_revision_checksum": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "creation_artifact_pin": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["artifact_id", "revision_id", "revision_checksum"],
+      "properties": {
+        "artifact_id": { "type": "string", "pattern": "^(?:art|pdr|vpl)_[A-Za-z0-9_-]{8,160}$" },
+        "revision_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,175}$" },
+        "revision_checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "media": { "type": ["string", "null"], "enum": ["image", "video", null] }
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "image_semantics": {
+      "$ref": "image-generation-semantics.schema.json"
+    },
+    "prompt_fragments": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["component_id", "component_revision_id"],
+        "properties": {
+          "component_id": { "type": "string", "minLength": 4, "maxLength": 176, "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{3,175}$" },
+          "component_revision_id": { "type": "string", "minLength": 4, "maxLength": 176, "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{3,175}$" },
+          "label": { "type": ["string", "null"], "maxLength": 160 },
+          "namespace_path": { "type": ["string", "null"], "maxLength": 512 }
+        }
+      }
+    },
+    "preset_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$" }
+    },
+    "recommendation_preset_refs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["preset_id"],
+        "properties": {
+          "preset_id": { "type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$" },
+          "preset_revision": { "type": ["integer", "null"], "minimum": 1 },
+          "preset_revision_id": { "type": ["string", "null"], "pattern": "^psr_[A-Za-z0-9_-]{8,160}$" },
+          "checksum": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "recommendation_switches": {
+      "$ref": "#/$defs/recommendationSwitches"
+    },
+    "model_settings_enabled": {
+      "type": ["boolean", "null"]
+    },
+    "model_prompt_enabled": {
+      "type": ["boolean", "null"]
+    },
+    "recommendation_lora_switches": {
+      "type": "object",
+      "maxProperties": 4,
+      "propertyNames": { "pattern": "^wad_[A-Za-z0-9_-]{8,160}$" },
+      "additionalProperties": { "$ref": "#/$defs/recommendationSwitch" }
+    }
+  },
+  "$defs": {
+    "imageSaveSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format"
+      ],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 90
+        },
+        "jpeg_background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "default": "#ffffff"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "format": { "const": "webp" } },
+            "required": ["format"]
+          },
+          "then": {
+            "properties": { "quality": { "default": 85 } }
+          }
+        }
+      ]
+    },
+    "recommendationSwitch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "settings_enabled": { "type": ["boolean", "null"] },
+        "prompt_enabled": { "type": ["boolean", "null"] }
+      }
+    },
+    "recommendationSwitches": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": { "$ref": "#/$defs/recommendationSwitch" },
+        "loras": {
+          "type": "object",
+          "maxProperties": 4,
+          "propertyNames": { "pattern": "^wad_[A-Za-z0-9_-]{8,160}$" },
+          "additionalProperties": { "$ref": "#/$defs/recommendationSwitch" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "prompt"
+          ],
+          "properties": {
+            "prompt": {
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "preset_ids"
+          ],
+          "properties": {
+            "preset_ids": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "prompt_fragments"
+          ],
+          "properties": {
+            "prompt_fragments": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": ["assistant_artifact_id", "assistant_revision_id", "assistant_revision_checksum"],
+          "properties": {
+            "assistant_artifact_id": { "type": "string" },
+            "assistant_revision_id": { "type": "string" },
+            "assistant_revision_checksum": { "type": "string" }
+          }
+        },
+        {
+          "required": ["creation_artifact_pin"],
+          "properties": {
+            "creation_artifact_pin": { "type": "object" }
+          }
+        },
+        {
+          "required": ["recommendation_preset_refs"],
+          "properties": {
+            "recommendation_preset_refs": { "minItems": 1 }
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "required": [
+          "size_preset_id"
+        ],
+        "properties": {
+          "size_preset_id": {
+            "const": "custom"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "width",
+          "height"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "size_preset_id"
+        ],
+        "properties": {
+          "size_preset_id": {
+            "enum": [
+              "normal_square",
+              "normal_landscape",
+              "normal_portrait"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "width"
+              ]
+            },
+            {
+              "required": [
+                "height"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

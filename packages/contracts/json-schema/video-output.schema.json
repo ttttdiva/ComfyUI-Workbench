@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-output.schema.json",
+  "title": "Video Output",
+  "description": "Immutable video output with checksum-pinned asset/version and manifest lineage; content_url is a scope-protected relative route.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_output_id",
+    "workspace_id",
+    "project_id",
+    "asset_id",
+    "output_version_id",
+    "run_id",
+    "manifest_id",
+    "version",
+    "checksum",
+    "mime_type",
+    "content_url",
+    "duration_ms",
+    "fps",
+    "codec",
+    "audio",
+    "poster",
+    "lineage",
+    "immutable",
+    "created_at"
+  ],
+  "properties": {
+    "video_output_id": {
+      "type": "string",
+      "pattern": "^vout_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "output_version_id": {
+      "type": "string",
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mime_type": {
+      "enum": [
+        "video/mp4",
+        "video/webm",
+        "video/quicktime",
+        "video/x-matroska",
+        "video/other"
+      ]
+    },
+    "content_url": {
+      "type": "string",
+      "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 240
+    },
+    "codec": {
+      "enum": [
+        "h264",
+        "h265",
+        "vp9",
+        "av1",
+        "prores",
+        "webm",
+        "other"
+      ]
+    },
+    "audio": {
+      "$ref": "https://generation-studio.local/contracts/video-media-settings.schema.json#/$defs/audio"
+    },
+    "poster": {
+      "$ref": "https://generation-studio.local/contracts/video-media-settings.schema.json#/$defs/poster"
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "video_plan_id",
+        "video_application_id",
+        "source_asset_ids",
+        "source_output_version_ids",
+        "parent_output_version_id"
+      ],
+      "properties": {
+        "video_plan_id": {
+          "type": "string",
+          "pattern": "^vpl_[A-Za-z0-9_-]{8,160}$"
+        },
+        "video_application_id": {
+          "type": "string",
+          "pattern": "^vapp_[A-Za-z0-9_-]{8,160}$"
+        },
+        "source_asset_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+          }
+        },
+        "source_output_version_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+          }
+        },
+        "parent_output_version_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "immutable": {
+      "const": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

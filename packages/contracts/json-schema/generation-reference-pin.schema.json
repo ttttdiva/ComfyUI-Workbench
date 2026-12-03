@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/generation-reference-pin.schema.json",
+  "title": "GenerationReferencePin",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reference_id", "checksum", "role", "source_type"],
+  "properties": {
+    "reference_id": { "type": "string", "minLength": 1, "maxLength": 176 },
+    "checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "source_type": { "type": "string", "enum": ["asset", "output_version", "identity_version", "pattern_version", "external"] }
+  }
+}

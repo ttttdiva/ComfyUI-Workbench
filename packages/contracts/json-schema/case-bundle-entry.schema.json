@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/case-bundle-entry.schema.json",
+  "title": "Case Bundle Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entry_id",
+    "source_ref",
+    "metadata",
+    "byte_size",
+    "content_base64"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string",
+      "pattern": "^cbe_[A-Za-z0-9_-]{8,160}$"
+    },
+    "source_ref": {
+      "$ref": "https://generation-studio.local/contracts/case-source-ref.schema.json"
+    },
+    "metadata": {
+      "type": "object",
+      "maxProperties": 128,
+      "additionalProperties": true
+    },
+    "byte_size": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483648
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "content_base64": {
+      "anyOf": [
+        {
+          "type": "string",
+          "contentEncoding": "base64",
+          "maxLength": 89478488
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

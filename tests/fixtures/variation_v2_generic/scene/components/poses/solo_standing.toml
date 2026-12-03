@@ -1,0 +1,14 @@
+collection_key = "pose"
+label = "Solo standing"
+template_source = "standing, looking at viewer, full body"
+base_weight = 1.0
+quality_score = 0.5
+
+[definition]
+kind = "pose"
+party_size = 1
+nodes = [
+  { tag_id = "one_person", weight = 1.0 },
+  { tag_id = "standing", weight = 1.0 },
+  { tag_id = "full_body", weight = 1.0 }
+]

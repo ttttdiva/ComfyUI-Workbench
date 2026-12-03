@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "sets": [
+    {
+      "id": "romantic-bedroom",
+      "label": "ロマンチックな寝室",
+      "description": "一人のCharacterを固定したまま着衣から事後まで展開する",
+      "namespace_prefix": "builtin/situation/set-romantic-bedroom",
+      "steps": [
+        "rb-01-clothed",
+        "rb-02-seduction",
+        "rb-03-partial-undress",
+        "rb-04-lingerie",
+        "rb-05-on-bed",
+        "rb-06-foreplay",
+        "rb-07-sex",
+        "rb-08-other-angle",
+        "rb-09-close-intimacy",
+        "rb-10-afterglow"
+      ]
+    },
+    {
+      "id": "hotel-night",
+      "label": "夜のホテル",
+      "description": "ラブホテルの一室で、到着から事後まで同じ相手と進める",
+      "namespace_prefix": "builtin/situation/set-hotel-night",
+      "steps": [
+        "hn-01-checkin",
+        "hn-02-window-night",
+        "hn-03-kiss",
+        "hn-04-undress",
+        "hn-05-bed",
+        "hn-06-sex",
+        "hn-07-shower-together",
+        "hn-08-aftercare",
+        "hn-09-city-view-cover",
+        "hn-10-morning-sheet"
+      ]
+    },
+    {
+      "id": "shower-bath",
+      "label": "シャワーと入浴",
+      "description": "浴室で着衣から湯気、密着、事後の余韻まで展開する",
+      "namespace_prefix": "builtin/situation/set-shower-bath",
+      "steps": [
+        "sb-01-entering",
+        "sb-02-undressing",
+        "sb-03-shower-spray",
+        "sb-04-washing-body",
+        "sb-05-close-wet",
+        "sb-06-bath-soak",
+        "sb-07-stepping-out",
+        "sb-08-towel",
+        "sb-09-steam-mirror",
+        "sb-10-shared-rinse"
+      ]
+    },
+    {
+      "id": "playful-living",
+      "label": "居間の悪戯",
+      "description": "夜のリビングで同じCharacterの着衣から密着までを遊ぶ",
+      "namespace_prefix": "builtin/situation/set-playful-living",
+      "steps": [
+        "pl-01-sofa-clothed",
+        "pl-02-teasing",
+        "pl-03-lap-sit",
+        "pl-04-kiss",
+        "pl-05-undress-sofa",
+        "pl-06-intimacy",
+        "pl-07-afterglow",
+        "pl-08-tv-glow",
+        "pl-09-blanket",
+        "pl-10-straddle-clothed"
+      ]
+    },
+    {
+      "id": "office-afterhours",
+      "label": "残業後のオフィス",
+      "description": "残業後のオフィスで、事務着からデスクの密着まで",
+      "namespace_prefix": "builtin/situation/set-office-afterhours",
+      "steps": [
+        "oa-01-desk-clothed",
+        "oa-02-loosened",
+        "oa-03-desk-edge",
+        "oa-04-undressing",
+        "oa-05-desk-intimacy",
+        "oa-06-caught-tension",
+        "oa-07-against-window",
+        "oa-08-afterhours-afterglow",
+        "oa-09-copy-room",
+        "oa-10-chair-straddle"
+      ]
+    },
+    {
+      "id": "onsen-trip",
+      "label": "温泉旅行",
+      "description": "浴衣の到着から湯、部屋、事後まで温泉旅行として進める",
+      "namespace_prefix": "builtin/situation/set-onsen-trip",
+      "steps": [
+        "ot-01-yukata",
+        "ot-02-undressing",
+        "ot-03-outdoor-bath",
+        "ot-04-close-wet",
+        "ot-05-room-intimacy",
+        "ot-06-afterglow",
+        "ot-07-corridor-yukata",
+        "ot-08-washing-area",
+        "ot-09-open-yukata",
+        "ot-10-futon"
+      ]
+    },
+    {
+      "id": "fantasy-chamber",
+      "label": "幻想の寝室",
+      "description": "ファンタジーの石室で、礼装から密会、事後まで展開する",
+      "namespace_prefix": "builtin/situation/set-fantasy-chamber",
+      "steps": [
+        "fc-01-ornate-dress",
+        "fc-02-invitation",
+        "fc-03-partial-undress",
+        "fc-04-bedchamber",
+        "fc-05-sex",
+        "fc-06-afterglow",
+        "fc-07-corset-loose",
+        "fc-08-silk-sheets",
+        "fc-09-balcony-door",
+        "fc-10-morning-chamber"
+      ]
+    },
+    {
+      "id": "threesome-suite",
+      "label": "スイートの三人",
+      "description": "三人のCharacterを固定したまま、着衣から密着、事後まで進める",
+      "namespace_prefix": "builtin/situation/set-threesome-suite",
+      "steps": [
+        "ts-01-arrive",
+        "ts-02-drinks",
+        "ts-03-undressing",
+        "ts-04-bed-together",
+        "ts-05-pair-focus",
+        "ts-06-group",
+        "ts-07-afterglow",
+        "ts-08-sofa-tease",
+        "ts-09-shower-three",
+        "ts-10-entwined"
+      ]
+    }
+  ]
+}

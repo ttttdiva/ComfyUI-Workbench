@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pattern-set.schema.json",
+  "title": "PatternSet",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pattern_set_id": {
+      "$ref": "#/$defs/PatternSetId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "pattern_version_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/PatternVersionId"
+      }
+    },
+    "ordering": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/PatternVersionId"
+      }
+    },
+    "keep_change_preview": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "pattern_set_id",
+    "workspace_id",
+    "project_id",
+    "label",
+    "pattern_version_ids",
+    "ordering",
+    "keep_change_preview",
+    "status",
+    "created_at"
+  ],
+  "$defs": {
+    "RequestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "SessionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PrincipalId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RunId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "AssetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CapabilityId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ManifestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityPackId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternSetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pts_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RenderProfileId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowSelectorId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ComposePlanId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cmp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "BatchId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^bat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "BatchItemId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^bti_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PromptId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pmt_[A-Za-z0-9_-]{8,160}$"
+    },
+    "GalleryId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^gal_[A-Za-z0-9_-]{8,160}$"
+    },
+    "EvaluationId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^eva_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RevisionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^rev_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PromotionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prm_[A-Za-z0-9_-]{8,160}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "SafeScalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ],
+      "not": {
+        "type": "string",
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "PatternDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "take",
+        "do_not_take",
+        "composition",
+        "character_slots"
+      ],
+      "properties": {
+        "take": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "maxItems": 64
+        },
+        "do_not_take": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "maxItems": 64
+        },
+        "composition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pose": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "relative_position": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "camera": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "framing": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "crop": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "gaze": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "background_layout": {
+              "$ref": "#/$defs/SafeScalar"
+            },
+            "variation": {
+              "$ref": "#/$defs/SafeScalar"
+            }
+          }
+        },
+        "character_slots": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "^slot_[A-Za-z0-9_-]{8,160}$"
+          }
+        },
+        "source_output_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutputVersionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "control_asset_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetId"
+          },
+          "maxItems": 32
+        }
+      }
+    },
+    "PatternVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern_version_id",
+        "pattern_id",
+        "workspace_id",
+        "project_id",
+        "version",
+        "checksum",
+        "immutable",
+        "definition",
+        "status",
+        "created_at"
+      ],
+      "properties": {
+        "pattern_version_id": {
+          "$ref": "#/$defs/PatternVersionId"
+        },
+        "pattern_id": {
+          "$ref": "#/$defs/PatternId"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "project_id": {
+          "$ref": "#/$defs/ProjectId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "immutable": {
+          "const": true
+        },
+        "definition": {
+          "$ref": "#/$defs/PatternDefinition"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published",
+            "rejected"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "PatternSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern_set_id",
+        "workspace_id",
+        "project_id",
+        "label",
+        "pattern_version_ids",
+        "ordering",
+        "keep_change_preview",
+        "status",
+        "created_at"
+      ],
+      "properties": {
+        "pattern_set_id": {
+          "$ref": "#/$defs/PatternSetId"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "project_id": {
+          "$ref": "#/$defs/ProjectId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "pattern_version_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/PatternVersionId"
+          }
+        },
+        "ordering": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PatternVersionId"
+          }
+        },
+        "keep_change_preview": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

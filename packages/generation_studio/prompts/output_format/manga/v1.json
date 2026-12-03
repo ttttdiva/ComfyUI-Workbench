@@ -1,0 +1,617 @@
+{
+  "$defs": {
+    "MangaBackground": {
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "continuity_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Continuity Ref"
+        }
+      },
+      "required": [
+        "location",
+        "description"
+      ],
+      "title": "MangaBackground",
+      "type": "object"
+    },
+    "MangaCharacter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "appearance": {
+          "title": "Appearance",
+          "type": "string"
+        },
+        "wardrobe": {
+          "title": "Wardrobe",
+          "type": "string"
+        },
+        "accessories": {
+          "default": "none",
+          "title": "Accessories",
+          "type": "string"
+        },
+        "novelai_prompt": {
+          "$ref": "#/$defs/NovelAICharacterPrompt"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "appearance",
+        "wardrobe",
+        "novelai_prompt"
+      ],
+      "title": "MangaCharacter",
+      "type": "object"
+    },
+    "MangaCharacterPosition": {
+      "additionalProperties": false,
+      "description": "Provider-neutral placement; no claimed NovelAI positioning API shape.",
+      "properties": {
+        "rect": {
+          "$ref": "#/$defs/MangaRect"
+        }
+      },
+      "required": [
+        "rect"
+      ],
+      "title": "MangaCharacterPosition",
+      "type": "object"
+    },
+    "MangaGenerationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/NovelAIModelSelection"
+        },
+        "seed_policy": {
+          "$ref": "#/$defs/MangaSeedPolicy"
+        },
+        "positive_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Positive Tags",
+          "type": "array"
+        },
+        "negative_tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Negative Tags",
+          "type": "array"
+        },
+        "visual_complexity": {
+          "title": "Visual Complexity",
+          "type": "string"
+        },
+        "transparent_background": {
+          "default": false,
+          "title": "Transparent Background",
+          "type": "boolean"
+        },
+        "has_alpha": {
+          "default": false,
+          "title": "Has Alpha",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "model",
+        "seed_policy",
+        "visual_complexity"
+      ],
+      "title": "MangaGenerationSettings",
+      "type": "object"
+    },
+    "MangaPage": {
+      "additionalProperties": false,
+      "properties": {
+        "page_number": {
+          "const": 1,
+          "default": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "layout": {
+          "title": "Layout",
+          "type": "string"
+        },
+        "panels": {
+          "items": {
+            "$ref": "#/$defs/MangaPanel"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Panels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "layout",
+        "panels"
+      ],
+      "title": "MangaPage",
+      "type": "object"
+    },
+    "MangaPanel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reading_order": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Reading Order",
+          "type": "integer"
+        },
+        "geometry": {
+          "$ref": "#/$defs/MangaRect"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "shot": {
+          "title": "Shot",
+          "type": "string"
+        },
+        "camera": {
+          "title": "Camera",
+          "type": "string"
+        },
+        "background": {
+          "$ref": "#/$defs/MangaBackground"
+        },
+        "characters": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MangaPanelCharacter"
+          },
+          "maxItems": 2,
+          "title": "Characters",
+          "type": "array"
+        },
+        "text_blocks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MangaTextBlock"
+          },
+          "maxItems": 16,
+          "title": "Text Blocks",
+          "type": "array"
+        },
+        "sound_effects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Sound Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "reading_order",
+        "geometry",
+        "purpose",
+        "shot",
+        "camera",
+        "background"
+      ],
+      "title": "MangaPanel",
+      "type": "object"
+    },
+    "MangaPanelCharacter": {
+      "additionalProperties": false,
+      "properties": {
+        "character_id": {
+          "title": "Character Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/MangaCharacterPosition"
+        },
+        "expression": {
+          "title": "Expression",
+          "type": "string"
+        },
+        "pose": {
+          "title": "Pose",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "gaze": {
+          "title": "Gaze",
+          "type": "string"
+        },
+        "interaction_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interaction Target"
+        }
+      },
+      "required": [
+        "character_id",
+        "position",
+        "expression",
+        "pose",
+        "action",
+        "gaze"
+      ],
+      "title": "MangaPanelCharacter",
+      "type": "object"
+    },
+    "MangaRect": {
+      "additionalProperties": false,
+      "description": "Normalized ``x, y, width, height`` rectangle in the page coordinate space.",
+      "properties": {
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "MangaRect",
+      "type": "object"
+    },
+    "MangaSeedPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "random",
+            "fixed",
+            "derived"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "MangaSeedPolicy",
+      "type": "object"
+    },
+    "MangaStoryBible": {
+      "additionalProperties": false,
+      "description": "Small, provider-neutral story context generated from a user brief.",
+      "properties": {
+        "premise": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Premise"
+        },
+        "setting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setting"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone"
+        },
+        "arc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arc"
+        },
+        "ending": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ending"
+        }
+      },
+      "title": "MangaStoryBible",
+      "type": "object"
+    },
+    "MangaTextBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "dialogue",
+            "narration",
+            "caption",
+            "label",
+            "sound_effect"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/MangaRect"
+        },
+        "style": {
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text",
+        "position",
+        "style"
+      ],
+      "title": "MangaTextBlock",
+      "type": "object"
+    },
+    "NovelAICharacterPrompt": {
+      "additionalProperties": false,
+      "description": "Human/LLM-authored character prompt, kept separate from page prose.",
+      "properties": {
+        "natural_language": {
+          "title": "Natural Language",
+          "type": "string"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "natural_language"
+      ],
+      "title": "NovelAICharacterPrompt",
+      "type": "object"
+    },
+    "NovelAIModelSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "const": "nai-diffusion-v5",
+          "title": "Family",
+          "type": "string"
+        },
+        "variant": {
+          "default": "full",
+          "enum": [
+            "curated",
+            "full"
+          ],
+          "title": "Variant",
+          "type": "string"
+        },
+        "api_model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Model Id"
+        }
+      },
+      "required": [
+        "family",
+        "variant"
+      ],
+      "title": "NovelAIModelSelection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Canonical one-page NovelAI V5 manga planning manifest.",
+  "properties": {
+    "kind": {
+      "const": "manga_generation_manifest",
+      "default": "manga_generation_manifest",
+      "title": "Kind",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "brief": {
+      "title": "Brief",
+      "type": "string"
+    },
+    "style": {
+      "title": "Style",
+      "type": "string"
+    },
+    "reading_direction": {
+      "enum": [
+        "rtl",
+        "ltr",
+        "auto",
+        "right_to_left",
+        "left_to_right"
+      ],
+      "title": "Reading Direction",
+      "type": "string"
+    },
+    "story_bible": {
+      "$ref": "#/$defs/MangaStoryBible"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/MangaCharacter"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Characters",
+      "type": "array"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/MangaPage"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "title": "Pages",
+      "type": "array"
+    },
+    "generation": {
+      "$ref": "#/$defs/MangaGenerationSettings"
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "title",
+    "brief",
+    "style",
+    "reading_direction",
+    "story_bible",
+    "characters",
+    "pages",
+    "generation"
+  ],
+  "title": "MangaGenerationManifest",
+  "type": "object"
+}

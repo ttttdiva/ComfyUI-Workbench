@@ -1,0 +1,3157 @@
+{
+  "schema_version": 1,
+  "role": "situation",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "rb-01-clothed",
+      "label": "寝室の着衣ポートレート",
+      "category": "set-romantic-bedroom",
+      "prompt": "fully clothed in bedroom, intimate portrait atmosphere, rumpled bed behind, warm lamplight, quiet invitation",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "clothed",
+        "romantic",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "rb-02-seduction",
+      "label": "寝室での誘惑の眼差し",
+      "category": "set-romantic-bedroom",
+      "prompt": "seductive bedroom scene, sitting on bed edge, clothes still on, looking at viewer, warm lamplight",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "rb-03-partial-undress",
+      "label": "寝室ではだけた服",
+      "category": "set-romantic-bedroom",
+      "prompt": "bedroom, blouse half open, skirt still on, clothes slipping off shoulders, rumpled sheets, teasing undress",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "rb-04-lingerie",
+      "label": "寝室のランジェリー",
+      "category": "set-romantic-bedroom",
+      "prompt": "bedroom, elegant lingerie, sitting among pillows, lamp glow on lace, seductive, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "lingerie",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "rb-05-on-bed",
+      "label": "ベッドへ誘う",
+      "category": "set-romantic-bedroom",
+      "prompt": "adult couple, inviting onto rumpled bed, lingerie and open shirt, dim bedroom, intimate reach, nsfw",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "foreplay",
+        "romantic"
+      ]
+    },
+    {
+      "slug": "rb-06-foreplay",
+      "label": "寝室の前戯",
+      "category": "set-romantic-bedroom",
+      "prompt": "adult couple, bedroom foreplay, kissing neck and collarbone, hands under lingerie, rumpled sheets, warm lamplight, nsfw",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "foreplay",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "rb-07-sex",
+      "label": "寝室での交わり",
+      "category": "set-romantic-bedroom",
+      "prompt": "adult couple, missionary sex on rumpled bed, intimate bedroom, bodies close, nsfw, passionate, dim lamplight",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "rb-08-other-angle",
+      "label": "寝室の別体位の交わり",
+      "category": "set-romantic-bedroom",
+      "prompt": "adult couple, from-behind sex against the bed, bedroom, clothes around waist, nsfw, passionate, rumpled sheets",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "rb-09-close-intimacy",
+      "label": "寝室の密着",
+      "category": "set-romantic-bedroom",
+      "prompt": "adult couple, close intimacy on bed, skin to skin, faces near, nsfw, tender sex, dim bedroom",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "sex",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "rb-10-afterglow",
+      "label": "寝室の余韻",
+      "category": "set-romantic-bedroom",
+      "prompt": "adult couple, afterglow in rumpled bed, sheets half covering nude bodies, sweaty skin, tender, dim bedroom, nsfw",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "afterglow",
+        "relaxed",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "hn-01-checkin",
+      "label": "ホテル到着の空気",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, hotel room just after check-in, still clothed, suitcase by the door, city night through window, expectant mood",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "clothed",
+        "romantic"
+      ]
+    },
+    {
+      "slug": "hn-02-window-night",
+      "label": "夜景を背にした着衣",
+      "category": "set-hotel-night",
+      "prompt": "hotel window, night city view, still clothed, wine glass, seductive pause, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "hotel",
+        "clothed",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "hn-03-kiss",
+      "label": "ホテル窓辺のキス",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, kissing by hotel window, night city lights, clothes still on, intimate, hands on waist",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "foreplay",
+        "romantic",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "hn-04-undress",
+      "label": "ホテルで服を脱ぐ",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, undressing in hotel room, dress slipping down, shirt open, clothes on floor, nsfw, city night window",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "undressing",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "hn-05-bed",
+      "label": "ホテルのベッドへ",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, falling onto hotel bed, lingerie and open clothes, crisp white sheets, nsfw, city glow",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "foreplay",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "hn-06-sex",
+      "label": "ホテルの夜の交わり",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, hotel sex on white sheets, cowgirl on bed, nsfw, night city window, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "hn-07-shower-together",
+      "label": "ホテルで一緒にシャワー",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, showering together in hotel bathroom, wet skin, steam, nsfw, close bodies under spray",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "shower",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "hn-08-aftercare",
+      "label": "ホテルのアフターケア",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, aftercare on hotel bed, towel and robe, gentle touch, water glass, tender, nsfw",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "aftercare",
+        "relaxed",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "hn-09-city-view-cover",
+      "label": "夜景の前で裸を隠す",
+      "category": "set-hotel-night",
+      "prompt": "hotel window, night city view, nude covering breasts with arm, sheer curtain, nsfw, voyeur mood",
+      "provides": [
+        "nsfw",
+        "solo",
+        "hotel",
+        "afterglow",
+        "voyeur",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "hn-10-morning-sheet",
+      "label": "ホテルの朝のシーツ",
+      "category": "set-hotel-night",
+      "prompt": "adult couple, morning hotel bed, sheets tangled, sleepy afterglow, daylight through curtains, nsfw, relaxed",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "afterglow",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "sb-01-entering",
+      "label": "浴室に入る",
+      "category": "set-shower-bath",
+      "prompt": "entering tiled bathroom, robe still on, steam beginning, tiles and mirror, private mood",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bathroom",
+        "clothed",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "sb-02-undressing",
+      "label": "脱衣所で服を脱ぐ",
+      "category": "set-shower-bath",
+      "prompt": "undressing in bathroom, clothes half off, robe falling, tiled floor, nsfw, steam",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bathroom",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "sb-03-shower-spray",
+      "label": "シャワーを浴びる",
+      "category": "set-shower-bath",
+      "prompt": "standing under shower spray, wet skin, steam, nsfw, water running over body, tiled stall",
+      "provides": [
+        "nsfw",
+        "solo",
+        "shower",
+        "wet",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "sb-04-washing-body",
+      "label": "体を洗う",
+      "category": "set-shower-bath",
+      "prompt": "washing body in shower, suds on wet skin, nsfw, steam, hands on soapy skin",
+      "provides": [
+        "nsfw",
+        "solo",
+        "shower",
+        "wet",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "sb-05-close-wet",
+      "label": "濡れた肌の密着",
+      "category": "set-shower-bath",
+      "prompt": "adult couple, close wet skin in shower, bodies pressed together, steam, nsfw, water spray, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "shower",
+        "foreplay",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "sb-06-bath-soak",
+      "label": "湯船に浸かる",
+      "category": "set-shower-bath",
+      "prompt": "soaking in bathtub, water to chest, steam, nsfw, relaxed, tiled bathroom",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bath",
+        "relaxed",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "sb-07-stepping-out",
+      "label": "湯船から上がる",
+      "category": "set-shower-bath",
+      "prompt": "stepping out of bathtub, dripping wet, nsfw, steam, tiles, water trailing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bath",
+        "wet",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "sb-08-towel",
+      "label": "タオルを巻く",
+      "category": "set-shower-bath",
+      "prompt": "wrapping a towel after bath, wet hair, bathroom steam, nsfw, towel slipping, tiles",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bathroom",
+        "aftercare",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "sb-09-steam-mirror",
+      "label": "曇り鏡の前",
+      "category": "set-shower-bath",
+      "prompt": "fogged bathroom mirror, wiping a clear streak, towel around chest, nsfw, steam, wet skin",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bathroom",
+        "teasing",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "sb-10-shared-rinse",
+      "label": "二人で流す",
+      "category": "set-shower-bath",
+      "prompt": "adult couple, rinsing each other after bath, handheld shower, wet skin, nsfw, tender, steam",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "shower",
+        "aftercare",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "pl-01-sofa-clothed",
+      "label": "ソファで着衣のくつろぎ",
+      "category": "set-playful-living",
+      "prompt": "clothed on living room sofa, evening lamp, playful smile, looking at viewer, cozy interior",
+      "provides": [
+        "nsfw",
+        "solo",
+        "sofa",
+        "living-room",
+        "clothed",
+        "playful"
+      ]
+    },
+    {
+      "slug": "pl-02-teasing",
+      "label": "リビングでの戯れ",
+      "category": "set-playful-living",
+      "prompt": "adult couple, teasing on living room sofa, still clothed, playful touch, tv glow, nsfw mood",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "living-room",
+        "sofa",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "pl-03-lap-sit",
+      "label": "ソファで膝の上",
+      "category": "set-playful-living",
+      "prompt": "adult couple, lap sitting on sofa, still clothed, straddling, living room lamp, nsfw, playful teasing",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "pl-04-kiss",
+      "label": "リビングのキス",
+      "category": "set-playful-living",
+      "prompt": "adult couple, kissing on living room sofa, hands in hair, clothes loosening, nsfw, intimate, lamp light",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "living-room",
+        "foreplay",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "pl-05-undress-sofa",
+      "label": "ソファで服を脱ぐ",
+      "category": "set-playful-living",
+      "prompt": "adult couple, undressing on sofa, shirt open, skirt around waist, living room, nsfw, clothes on cushions",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "undressing",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "pl-06-intimacy",
+      "label": "ソファでの密事",
+      "category": "set-playful-living",
+      "prompt": "adult couple, sex on living room sofa, cowgirl, nsfw, clothes around waist, lamp and tv glow",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "pl-07-afterglow",
+      "label": "リビングの余韻",
+      "category": "set-playful-living",
+      "prompt": "adult couple, afterglow on sofa, blanket half covering nude bodies, living room night, nsfw, relaxed",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "living-room",
+        "afterglow",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "pl-08-tv-glow",
+      "label": "テレビの光の前",
+      "category": "set-playful-living",
+      "prompt": "living room, only underwear, tv glow on skin, nsfw, teasing, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "living-room",
+        "underwear",
+        "teasing",
+        "voyeur"
+      ]
+    },
+    {
+      "slug": "pl-09-blanket",
+      "label": "ブランケットの下",
+      "category": "set-playful-living",
+      "prompt": "adult couple, under a blanket on sofa, implied intimacy, living room night, nsfw, playful, rumpled throw",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "sex",
+        "playful",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "pl-10-straddle-clothed",
+      "label": "着衣のまま跨がる",
+      "category": "set-playful-living",
+      "prompt": "adult couple, clothed grinding on sofa, straddling, living room, nsfw, playful, clothes still on",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "oa-01-desk-clothed",
+      "label": "残業のデスク",
+      "category": "set-office-afterhours",
+      "prompt": "empty office after hours, fully clothed at desk, lamplight, city night window, adult coworker mood",
+      "provides": [
+        "nsfw",
+        "solo",
+        "office",
+        "clothed",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "oa-02-loosened",
+      "label": "緩めたオフィス服",
+      "category": "set-office-afterhours",
+      "prompt": "office after hours, blouse unbuttoned, loosened skirt, desk lamp, nsfw, teasing, adult coworker",
+      "provides": [
+        "nsfw",
+        "solo",
+        "office",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "oa-03-desk-edge",
+      "label": "デスク端の誘惑",
+      "category": "set-office-afterhours",
+      "prompt": "sitting on office desk edge, loosened outfit, looking at viewer, nsfw, after hours, city window",
+      "provides": [
+        "nsfw",
+        "solo",
+        "office",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "oa-04-undressing",
+      "label": "オフィスで服を脱ぐ",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, undressing in empty office, blouse off shoulders, skirt around waist, nsfw, adult coworkers, desk clutter",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "undressing",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "oa-05-desk-intimacy",
+      "label": "デスクでの密事",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, sex on office desk, papers pushed aside, nsfw, after hours, adult coworkers, clothes around waist",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "oa-06-caught-tension",
+      "label": "誰か来そうな緊張",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, half-dressed against office desk, hallway light under the door, caught tension, nsfw, adult coworkers",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "caught",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "oa-07-against-window",
+      "label": "オフィス窓辺の密着",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, standing intimacy against office window, night city, nsfw, clothes open, adult coworkers",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "oa-08-afterhours-afterglow",
+      "label": "残業後の余韻",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, afterglow in empty office, rumpled clothes, desk lamp, nsfw, adult coworkers, quiet night",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "afterglow",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "oa-09-copy-room",
+      "label": "コピー室の隠れ事",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, hidden intimacy in copy room, cramped, half-dressed, nsfw, adult coworkers, fluorescent light",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "sex",
+        "caught"
+      ]
+    },
+    {
+      "slug": "oa-10-chair-straddle",
+      "label": "オフィスチェアに跨がる",
+      "category": "set-office-afterhours",
+      "prompt": "adult couple, straddling office chair, blouse open, nsfw, after hours, adult coworkers, desk lamp",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "ot-01-yukata",
+      "label": "浴衣姿の部屋",
+      "category": "set-onsen-trip",
+      "prompt": "yukata in tatami inn room, low table, paper lantern, clothed, inviting, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "clothed",
+        "romantic"
+      ]
+    },
+    {
+      "slug": "ot-02-undressing",
+      "label": "浴衣をほどく",
+      "category": "set-onsen-trip",
+      "prompt": "untying yukata obi in inn room, fabric slipping, nsfw, tatami, lantern light, undressing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "ot-03-outdoor-bath",
+      "label": "露天風呂",
+      "category": "set-onsen-trip",
+      "prompt": "outdoor onsen bath, steam, rocks and night trees, nsfw, wet skin, secluded",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "bath",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "ot-04-close-wet",
+      "label": "湯気の中の密着",
+      "category": "set-onsen-trip",
+      "prompt": "adult couple, close wet bodies in outdoor onsen, steam, nsfw, night, rocks, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "onsen",
+        "foreplay",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "ot-05-room-intimacy",
+      "label": "温泉宿の交わり",
+      "category": "set-onsen-trip",
+      "prompt": "adult couple, sex on futon in inn room, open yukata, nsfw, tatami, lantern, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "onsen",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "ot-06-afterglow",
+      "label": "温泉宿の余韻",
+      "category": "set-onsen-trip",
+      "prompt": "adult couple, afterglow on futon, yukata loosely on, nsfw, tatami inn room, lantern, relaxed",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "onsen",
+        "afterglow",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "ot-07-corridor-yukata",
+      "label": "廊下の浴衣",
+      "category": "set-onsen-trip",
+      "prompt": "wooden inn corridor, yukata slightly open, night, nsfw, quiet hallway, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "teasing",
+        "voyeur"
+      ]
+    },
+    {
+      "slug": "ot-08-washing-area",
+      "label": "洗い場",
+      "category": "set-onsen-trip",
+      "prompt": "onsen washing area, sitting on stool, suds, nsfw, tiles, wet skin, steam",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "shower",
+        "wet",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "ot-09-open-yukata",
+      "label": "はだけた浴衣",
+      "category": "set-onsen-trip",
+      "prompt": "open yukata in inn room, sitting by low table, nsfw, lantern, seductive, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "ot-10-futon",
+      "label": "布団での密事",
+      "category": "set-onsen-trip",
+      "prompt": "adult couple, missionary on futon, open yukata, nsfw, tatami, night inn, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "onsen",
+        "sex",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "fc-01-ornate-dress",
+      "label": "華麗なドレスの寝室",
+      "category": "set-fantasy-chamber",
+      "prompt": "ornate fantasy dress in candlelit bedchamber, canopy bed, fully clothed, regal invitation, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "clothed",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "fc-02-invitation",
+      "label": "寝室への誘い",
+      "category": "set-fantasy-chamber",
+      "prompt": "inviting toward canopy bed, ornate dress, candlelight, looking at viewer, fantasy chamber",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "fc-03-partial-undress",
+      "label": "ドレスをはだけて",
+      "category": "set-fantasy-chamber",
+      "prompt": "fantasy bedchamber, ornate dress slipping off shoulders, nsfw, candlelight, partial undress",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "fc-04-bedchamber",
+      "label": "天蓋ベッドへ",
+      "category": "set-fantasy-chamber",
+      "prompt": "adult couple, on ornate canopy bed, dress open, nsfw, candles, silk sheets, intimate invitation",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "foreplay",
+        "romantic"
+      ]
+    },
+    {
+      "slug": "fc-05-sex",
+      "label": "寝室での契り",
+      "category": "set-fantasy-chamber",
+      "prompt": "adult couple, sex in fantasy bedchamber, silk sheets, nsfw, candlelight, passionate, ornate room",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "fc-06-afterglow",
+      "label": "城の寝室の余韻",
+      "category": "set-fantasy-chamber",
+      "prompt": "adult couple, afterglow on silk sheets, fantasy chamber, candles low, nsfw, rumpled ornate dress, tender",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "afterglow",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "fc-07-corset-loose",
+      "label": "緩めたコルセット",
+      "category": "set-fantasy-chamber",
+      "prompt": "loosened corset in bedchamber, dress open, nsfw, candlelight, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "lingerie",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "fc-08-silk-sheets",
+      "label": "絹シーツの交わり",
+      "category": "set-fantasy-chamber",
+      "prompt": "adult couple, cowgirl on silk sheets, fantasy bedchamber, nsfw, candles, passionate, ornate canopy",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "fc-09-balcony-door",
+      "label": "寝室の扉辺で",
+      "category": "set-fantasy-chamber",
+      "prompt": "adult couple, standing intimacy against bedchamber doors, open dress, nsfw, moonlight, fantasy",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "fc-10-morning-chamber",
+      "label": "翌朝の寝室",
+      "category": "set-fantasy-chamber",
+      "prompt": "morning in fantasy bedchamber, sheet covering nude body, nsfw, daylight through tall window, afterglow",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "afterglow",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "ts-01-arrive",
+      "label": "三人でスイートへ",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, two adult women and one adult man, arriving in hotel suite, still clothed, night city, expectant",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "clothed",
+        "playful"
+      ]
+    },
+    {
+      "slug": "ts-02-drinks",
+      "label": "スイートで杯を交わす",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, two adult women and one adult man, drinks on suite sofa, clothed teasing, nsfw mood, city night",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "ts-03-undressing",
+      "label": "三人で服を脱ぐ",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, two adult women and one adult man, undressing together in suite, clothes on floor, nsfw, hotel lamp",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "undressing",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "ts-04-bed-together",
+      "label": "三人でベッドへ",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, two adult women and one adult man, together on hotel bed, lingerie and open clothes, nsfw, suite",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "foreplay",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "ts-05-pair-focus",
+      "label": "二人に寄る三人",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, pair intimacy in foreground, third adult close on hotel bed, nsfw, suite, watching and touching",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "sex",
+        "voyeur",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "ts-06-group",
+      "label": "三人での交わり",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, two adult women and one adult man, group sex on hotel bed, nsfw, entangled bodies, suite night",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "ts-07-afterglow",
+      "label": "三人の余韻",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, afterglow on suite bed, tangled sheets, nsfw, relaxed, hotel night, close bodies",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "afterglow",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "ts-08-sofa-tease",
+      "label": "スイートソファの戯れ",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, teasing on suite sofa, clothes half off, nsfw, playful, hotel lamp, drinks on table",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "sofa",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "ts-09-shower-three",
+      "label": "三人でシャワー",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, showering together in hotel bath, wet skin, steam, nsfw, close bodies, tiled stall",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "shower",
+        "wet",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "ts-10-entwined",
+      "label": "三人の絡み",
+      "category": "set-threesome-suite",
+      "prompt": "three adults, entwined on suite bed, group climax mood, nsfw, sweaty skin, hotel sheets, passionate",
+      "provides": [
+        "nsfw",
+        "group",
+        "hotel",
+        "climax",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "bedroom-seduction",
+      "label": "寝室での誘惑",
+      "category": "bedroom",
+      "prompt": "seductive bedroom scene, sitting on bed edge, looking at viewer, rumpled sheets, warm lamplight",
+      "provides": [
+        "nsfw",
+        "bedroom",
+        "seductive",
+        "solo",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "bedroom-sleepwear",
+      "label": "寝室の寝間着",
+      "category": "bedroom",
+      "prompt": "bedroom, thin sleepwear, rumpled sheets, night lamp, nsfw, looking at viewer, intimate",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "clothed",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "bedroom-morning-sex",
+      "label": "朝のベッドでの交わり",
+      "category": "bedroom",
+      "prompt": "adult couple, morning sex in bed, sunlight through curtains, nsfw, sleepy, rumpled sheets, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "sex",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "bedroom-window-undress",
+      "label": "寝室の窓辺で脱ぐ",
+      "category": "bedroom",
+      "prompt": "undressing by bedroom window, daylight, clothes half off, nsfw, sheer curtains, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "bedroom-open-shirt",
+      "label": "寝室ではだけたシャツ",
+      "category": "bedroom",
+      "prompt": "oversized open shirt in bedroom, nothing underneath, nsfw, sitting on bed, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "bedroom-partner-undressing",
+      "label": "寝室で服を脱がされる",
+      "category": "bedroom",
+      "prompt": "adult couple, partner undressing her in bedroom, dress pulled down, nsfw, rumpled bed, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bedroom",
+        "undressing",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "bedroom-clothes-around-waist",
+      "label": "寝室で腰まで下ろした服",
+      "category": "bedroom",
+      "prompt": "clothes around waist in bedroom, top off, nsfw, sitting on rumpled bed, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "bedroom-sleepy-invite",
+      "label": "眠そうに誘う寝室",
+      "category": "bedroom",
+      "prompt": "sleepy in bed, sleepwear slipping, nsfw, morning light, inviting, rumpled pillow",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "teasing",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "bedroom-yuri-morning",
+      "label": "女同士の朝のベッド",
+      "category": "bedroom",
+      "prompt": "two adult women, morning bed, sheets half covering, nsfw, tender kiss, rumpled bedroom, yuri",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "bedroom",
+        "afterglow",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "hotel-robe-open",
+      "label": "バスローブをはだけて",
+      "category": "hotel",
+      "prompt": "hotel bathrobe hanging open, nsfw, city window, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "hotel",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "hotel-mirror-sex",
+      "label": "ホテルミラーの前で",
+      "category": "hotel",
+      "prompt": "adult couple, sex in front of hotel mirror, nsfw, standing intimacy, city suite, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "hotel-minibar-tease",
+      "label": "ミニバーでの戯れ",
+      "category": "hotel",
+      "prompt": "adult couple, teasing by hotel minibar, open robe, nsfw, playful, bottles and ice, night suite",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "hotel-late-checkout",
+      "label": "レイトチェックアウトの密事",
+      "category": "hotel",
+      "prompt": "adult couple, late morning hotel sex, messy bed, nsfw, daylight, clothes on floor, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "hotel-corridor-rush",
+      "label": "部屋に急ぐ二人",
+      "category": "hotel",
+      "prompt": "adult couple, rushing into hotel room, still kissing, clothes rumpled, nsfw, door just closed, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "foreplay",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "hotel-yuri-window",
+      "label": "女同士で夜景を見る",
+      "category": "hotel",
+      "prompt": "two adult women, hotel window night view, robes open, nsfw, close, yuri, city lights",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "hotel",
+        "teasing",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "hotel-wall-standing",
+      "label": "ホテルの壁際立ち",
+      "category": "hotel",
+      "prompt": "adult couple, standing sex against hotel wall, nsfw, clothes around waist, night suite, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "love-hotel-neon",
+      "label": "ラブホテルのネオン部屋",
+      "category": "love-hotel",
+      "prompt": "adult couple, love hotel room, neon lights, still clothed on round bed, nsfw mood, teasing",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "love-hotel",
+        "clothed",
+        "playful"
+      ]
+    },
+    {
+      "slug": "love-hotel-theme-room",
+      "label": "テーマルームの密事",
+      "category": "love-hotel",
+      "prompt": "adult couple, themed love hotel room, sex on unusual bed, nsfw, neon, passionate, clothes off",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "love-hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "love-hotel-mirror-ceiling",
+      "label": "天井鏡の部屋",
+      "category": "love-hotel",
+      "prompt": "adult couple, love hotel with mirrored ceiling, cowgirl on bed, nsfw, neon glow, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "love-hotel",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "love-hotel-short-stay",
+      "label": "ショートステイの熱",
+      "category": "love-hotel",
+      "prompt": "adult couple, hurried love hotel undress, clothes in a pile, nsfw, neon, passionate, short stay room",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "love-hotel",
+        "undressing",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "love-hotel-entrance",
+      "label": "ラブホテルの入口の空気",
+      "category": "love-hotel",
+      "prompt": "adult couple, just inside love hotel room, still clothed, neon hallway glow, expectant, nsfw mood",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "love-hotel",
+        "clothed",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "bathroom-sink-intimacy",
+      "label": "洗面台での密着",
+      "category": "bathroom",
+      "prompt": "adult couple, intimacy against bathroom sink, nsfw, mirror, clothes open, tiled room, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bathroom",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "bathroom-caught-undress",
+      "label": "洗面所で見つかる",
+      "category": "bathroom",
+      "prompt": "caught undressing in bathroom, startled, clothes half off, nsfw, looking at viewer, tiles",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bathroom",
+        "caught",
+        "undressing",
+        "embarrassed"
+      ]
+    },
+    {
+      "slug": "bathroom-toothbrush-tease",
+      "label": "朝の洗面所の戯れ",
+      "category": "bathroom",
+      "prompt": "adult couple, playful morning in bathroom, underwear and open shirts, nsfw, sink and mirror, teasing",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bathroom",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "bathroom-fogged-glass",
+      "label": "曇ったガラス戸",
+      "category": "bathroom",
+      "prompt": "silhouette behind fogged glass door, nsfw, bathroom steam, voyeur mood, wet",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bathroom",
+        "voyeur",
+        "teasing",
+        "wet"
+      ]
+    },
+    {
+      "slug": "shower-clothed-wet",
+      "label": "服のままシャワー",
+      "category": "shower",
+      "prompt": "clothed under shower spray, wet shirt clinging, nsfw, steam, tiled stall, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "shower",
+        "teasing",
+        "wet"
+      ]
+    },
+    {
+      "slug": "shower-against-wall",
+      "label": "シャワー壁への密着",
+      "category": "shower",
+      "prompt": "adult couple, standing sex against shower wall, water spray, nsfw, wet skin, steam, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "shower",
+        "sex",
+        "passionate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "shower-yuri-wash",
+      "label": "二人の女で洗い合う",
+      "category": "shower",
+      "prompt": "two adult women, washing each other in shower, suds, nsfw, yuri, steam, close wet skin",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "shower",
+        "foreplay",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "shower-handjob",
+      "label": "シャワーでの手慰み",
+      "category": "shower",
+      "prompt": "adult couple, handjob scene in shower, wet bodies, nsfw, steam, close, tiled stall",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "shower",
+        "foreplay",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "bath-shared-tub",
+      "label": "二人で湯船",
+      "category": "bath",
+      "prompt": "adult couple, sharing a bathtub, water to chest, nsfw, steam, close, tiled bathroom, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bath",
+        "intimate",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "bath-overflow-kiss",
+      "label": "湯船でのキス",
+      "category": "bath",
+      "prompt": "adult couple, kissing in overflowing bathtub, nsfw, wet skin, steam, intimate, bathroom",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "bath",
+        "foreplay",
+        "romantic",
+        "wet"
+      ]
+    },
+    {
+      "slug": "bath-solo-cover",
+      "label": "湯船で胸を隠す",
+      "category": "bath",
+      "prompt": "covering breasts in bathtub, water and bubbles, nsfw, looking at viewer, shy, tiles",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bath",
+        "shy",
+        "embarrassed"
+      ]
+    },
+    {
+      "slug": "onsen-towel-cover",
+      "label": "手ぬぐいで隠す露天",
+      "category": "onsen",
+      "prompt": "outdoor onsen, small towel covering chest, steam, night rocks, nsfw, secluded",
+      "provides": [
+        "nsfw",
+        "solo",
+        "onsen",
+        "shy",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "onsen-yuri-steam",
+      "label": "湯気の中の二人の女",
+      "category": "onsen",
+      "prompt": "two adult women, close in outdoor onsen steam, nsfw, yuri, wet skin, night, rocks",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "onsen",
+        "intimate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "onsen-night-outdoor",
+      "label": "夜の露天の密着",
+      "category": "onsen",
+      "prompt": "adult couple, night outdoor onsen intimacy, steam, nsfw, wet bodies, secluded rocks, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "onsen",
+        "sex",
+        "passionate",
+        "wet"
+      ]
+    },
+    {
+      "slug": "onsen-three-soak",
+      "label": "三人の露天",
+      "category": "onsen",
+      "prompt": "three adult women, soaking in outdoor onsen, steam, nsfw, night, towels aside, close, group",
+      "provides": [
+        "nsfw",
+        "group",
+        "yuri",
+        "onsen",
+        "relaxed",
+        "wet"
+      ]
+    },
+    {
+      "slug": "sofa-undress-help",
+      "label": "ソファで服を脱がす",
+      "category": "sofa",
+      "prompt": "adult couple, partner pulling her clothes off on sofa, nsfw, living room lamp, undressing, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "undressing",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "sofa-from-behind",
+      "label": "ソファ後ろからの交わり",
+      "category": "sofa",
+      "prompt": "adult couple, from-behind sex over sofa back, nsfw, living room, clothes around waist, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "sofa-yuri-lap",
+      "label": "ソファで女同士膝乗せ",
+      "category": "sofa",
+      "prompt": "two adult women, lap sitting on sofa, still partly clothed, nsfw, yuri, living room, teasing",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "sofa",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "sofa-grinding-clothed",
+      "label": "着衣のままソファで擦る",
+      "category": "sofa",
+      "prompt": "adult couple, clothed grinding on sofa, nsfw, living room night, straddling, playful",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sofa",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "living-floor-cushions",
+      "label": "リビングの座布団で",
+      "category": "living-room",
+      "prompt": "adult couple, intimacy on living room floor cushions, nsfw, low table, night, clothes open",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "living-room",
+        "sex",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "living-curtain-open",
+      "label": "カーテンを開けたまま",
+      "category": "living-room",
+      "prompt": "living room night, curtains open, underwear only, nsfw, city glow, exhibition-lite, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "living-room",
+        "voyeur",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "living-group-drinks",
+      "label": "三人で夜更かし",
+      "category": "living-room",
+      "prompt": "three adults, late-night drinks in living room, clothes loosening, nsfw, sofa, playful group teasing",
+      "provides": [
+        "nsfw",
+        "group",
+        "living-room",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "studio-photoshoot-undress",
+      "label": "撮影スタジオで脱ぐ",
+      "category": "studio",
+      "prompt": "undressing in photo studio, backdrop and lights, nsfw, clothes half off, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "studio",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "studio-backdrop-intimacy",
+      "label": "バック紙の前の密事",
+      "category": "studio",
+      "prompt": "adult couple, sex in front of studio backdrop, nsfw, lights, clothes around waist, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "studio",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "studio-robe-drop",
+      "label": "スタジオでガウンを落とす",
+      "category": "studio",
+      "prompt": "dropping a robe in studio, lingerie underneath, nsfw, softbox lights, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "studio",
+        "lingerie",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "dressing-fitting-lingerie",
+      "label": "試着室のランジェリー",
+      "category": "dressing-room",
+      "prompt": "lingerie fitting room, curtain half open, nsfw, looking at viewer, teasing, mirrors",
+      "provides": [
+        "nsfw",
+        "solo",
+        "dressing-room",
+        "lingerie",
+        "teasing",
+        "voyeur"
+      ]
+    },
+    {
+      "slug": "dressing-half-off",
+      "label": "更衣室ではだけた服",
+      "category": "dressing-room",
+      "prompt": "dressing room, clothes half off, nsfw, bench and hooks, caught mid-change, embarrassed",
+      "provides": [
+        "nsfw",
+        "solo",
+        "dressing-room",
+        "undressing",
+        "caught",
+        "embarrassed"
+      ]
+    },
+    {
+      "slug": "dressing-yuri-help",
+      "label": "更衣室で着付けを手伝う",
+      "category": "dressing-room",
+      "prompt": "two adult women, helping undress in dressing room, nsfw, yuri, zipper down, close, mirrors",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "dressing-room",
+        "undressing",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "locker-caught-undress",
+      "label": "更衣室で着替えを見られる",
+      "category": "locker-room",
+      "prompt": "gym locker room, caught undressing, startled, clothes half off, nsfw, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "locker-room",
+        "caught",
+        "undressing",
+        "embarrassed"
+      ]
+    },
+    {
+      "slug": "locker-towel-only",
+      "label": "ロッカー前のタオル一枚",
+      "category": "locker-room",
+      "prompt": "gym locker room, towel only, nsfw, lockers, wet hair, teasing, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "locker-room",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "locker-after-gym",
+      "label": "ジム後の汗ばんだ着替え",
+      "category": "locker-room",
+      "prompt": "after gym locker room, sweaty, sportswear half off, nsfw, bench, undressing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "locker-room",
+        "undressing",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "locker-group-changing",
+      "label": "三人で更衣室",
+      "category": "locker-room",
+      "prompt": "three adult women, gym locker room, changing, towels and open lockers, nsfw, group, after workout",
+      "provides": [
+        "nsfw",
+        "group",
+        "yuri",
+        "locker-room",
+        "changing",
+        "caught"
+      ]
+    },
+    {
+      "slug": "classroom-afterhours",
+      "label": "空の講義室に残る",
+      "category": "classroom",
+      "prompt": "empty university lecture hall after hours, fully clothed at desk, evening light, adult coworker mood, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "classroom",
+        "clothed",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "classroom-desk-tease",
+      "label": "講義室の机での誘惑",
+      "category": "classroom",
+      "prompt": "sitting on lecture desk after hours, blouse loosened, nsfw, empty university classroom, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "classroom",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "classroom-blackboard-kiss",
+      "label": "黒板前でキスする大人",
+      "category": "classroom",
+      "prompt": "adult couple, kissing at university blackboard after hours, adult coworkers, nsfw, empty lecture hall, clothes rumpled",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "classroom",
+        "foreplay",
+        "caught"
+      ]
+    },
+    {
+      "slug": "office-overtime-kiss",
+      "label": "残業中のキス",
+      "category": "office",
+      "prompt": "adult couple, kissing in empty office, adult coworkers, nsfw, desk lamp, still mostly clothed, overtime",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "foreplay",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "office-blouse-open",
+      "label": "開いたブラウスのデスク",
+      "category": "office",
+      "prompt": "office desk, blouse open, nsfw, after hours, looking at viewer, city window, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "office",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "office-supply-closet",
+      "label": "備品庫の隠れ事",
+      "category": "office",
+      "prompt": "adult couple, hidden sex in office supply closet, nsfw, cramped, adult coworkers, clothes around waist",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "office",
+        "sex",
+        "caught"
+      ]
+    },
+    {
+      "slug": "office-three-late",
+      "label": "三人の深夜残業",
+      "category": "office",
+      "prompt": "three adults, late office, drinks and loosened outfits, nsfw, group teasing, empty floor, adult coworkers",
+      "provides": [
+        "nsfw",
+        "group",
+        "office",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "fantasy-altar-undress",
+      "label": "祭壇で衣を脱ぐ",
+      "category": "fantasy",
+      "prompt": "undressing ornate robes at a candlelit altar, nsfw, fantasy chamber, fabric pooling, ritual mood",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "undressing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "fantasy-spell-chamber",
+      "label": "魔法の間の契り",
+      "category": "fantasy",
+      "prompt": "adult couple, sex in a spell chamber, floating candles, nsfw, open robes, passionate, arcane room",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "fantasy-throne-tease",
+      "label": "玉座での誘惑",
+      "category": "fantasy",
+      "prompt": "sitting on a throne, ornate dress open, nsfw, looking at viewer, candlelit hall, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "fantasy",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "fantasy-tent-night",
+      "label": "旅のテントの夜",
+      "category": "fantasy",
+      "prompt": "adult couple, intimacy inside a travel tent, nsfw, lantern, bedrolls, open traveling clothes, night",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "fantasy",
+        "sex",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "outdoor-secluded-grove",
+      "label": "人気のない木陰",
+      "category": "outdoor",
+      "prompt": "secluded grove, clothes half off, nsfw, dappled light, exhibition-lite, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "outdoor",
+        "teasing",
+        "voyeur"
+      ]
+    },
+    {
+      "slug": "outdoor-night-park-bench",
+      "label": "夜のベンチの密事",
+      "category": "outdoor",
+      "prompt": "adult couple, night park bench intimacy, secluded, nsfw, clothes around waist, streetlamp, caught mood",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "outdoor",
+        "sex",
+        "caught"
+      ]
+    },
+    {
+      "slug": "outdoor-rain-kiss",
+      "label": "雨の路地のキス",
+      "category": "outdoor",
+      "prompt": "adult couple, kissing in a rainy alley, wet clothes clinging, nsfw, night, intimate, secluded",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "outdoor",
+        "foreplay",
+        "romantic",
+        "wet"
+      ]
+    },
+    {
+      "slug": "outdoor-blanket-picnic",
+      "label": "人目を避けた毛布",
+      "category": "outdoor",
+      "prompt": "adult couple, secluded picnic blanket, intimacy under trees, nsfw, clothes open, afternoon shade",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "outdoor",
+        "sex",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "balcony-night-wine",
+      "label": "夜のバルコニーで杯",
+      "category": "balcony",
+      "prompt": "night balcony, wine glass, thin robe, city lights, nsfw, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "balcony",
+        "clothed",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "balcony-robe-breeze",
+      "label": "バスローブで夜風",
+      "category": "balcony",
+      "prompt": "balcony, robe blowing open, nsfw, night breeze, city, exhibition-lite, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "balcony",
+        "teasing",
+        "voyeur"
+      ]
+    },
+    {
+      "slug": "balcony-against-rail",
+      "label": "手すりへの密着",
+      "category": "balcony",
+      "prompt": "adult couple, standing intimacy against balcony rail, nsfw, night city, clothes open, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "balcony",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "balcony-exhibition-lite",
+      "label": "高い階で少し見せる",
+      "category": "balcony",
+      "prompt": "high balcony, nude covering with arm, night city below, nsfw, exhibition-lite, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "balcony",
+        "voyeur",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "kitchen-counter-sit",
+      "label": "キッチンカウンターに座る",
+      "category": "kitchen",
+      "prompt": "sitting on kitchen counter, oversized shirt, nsfw, morning light, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "kitchen",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "kitchen-morning-shirt",
+      "label": "朝のシャツ一枚",
+      "category": "kitchen",
+      "prompt": "kitchen, shirt only, making coffee, nsfw, morning sun, relaxed, intimate domestic",
+      "provides": [
+        "nsfw",
+        "solo",
+        "kitchen",
+        "clothed",
+        "relaxed"
+      ]
+    },
+    {
+      "slug": "kitchen-against-fridge",
+      "label": "冷蔵庫に押しつけられて",
+      "category": "kitchen",
+      "prompt": "adult couple, intimacy against refrigerator, nsfw, kitchen night, clothes open, passionate, domestic",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "kitchen",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "library-aisle-kiss",
+      "label": "書棚の間のキス",
+      "category": "library",
+      "prompt": "adult couple, kissing between library stacks after hours, nsfw, adult coworkers, bookshelves, clothes rumpled",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "library",
+        "foreplay",
+        "caught"
+      ]
+    },
+    {
+      "slug": "library-afterhours-desk",
+      "label": "閉館後の閲覧席",
+      "category": "library",
+      "prompt": "after-hours library desk, blouse open, nsfw, lamplight, looking at viewer, quiet stacks",
+      "provides": [
+        "nsfw",
+        "solo",
+        "library",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "library-yuri-study",
+      "label": "二人の女の閉館後",
+      "category": "library",
+      "prompt": "two adult women, after-hours library intimacy, nsfw, yuri, between shelves, clothes loosened, secret",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "library",
+        "foreplay",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "car-backseat-undress",
+      "label": "後部座席で服を脱ぐ",
+      "category": "car",
+      "prompt": "adult couple, undressing in car backseat, night, nsfw, cramped, clothes around waist, steamed windows",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "car",
+        "undressing",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "car-parked-night",
+      "label": "夜の駐車での密事",
+      "category": "car",
+      "prompt": "adult couple, sex in parked car at night, nsfw, steamed windows, secluded lot, clothes half off",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "car",
+        "sex",
+        "caught"
+      ]
+    },
+    {
+      "slug": "car-passenger-tease",
+      "label": "助手席からの誘惑",
+      "category": "car",
+      "prompt": "passenger seat, skirt lifted slightly, nsfw, night dashboard glow, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "car",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "car-oral-implied",
+      "label": "車内で顔を寄せる",
+      "category": "car",
+      "prompt": "adult couple, implied oral scene in parked car, nsfw, night, cramped backseat, steamed windows",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "car",
+        "foreplay",
+        "intimate"
+      ]
+    },
+    {
+      "slug": "pool-night-swimwear",
+      "label": "夜のプールサイド",
+      "category": "pool",
+      "prompt": "night poolside, wet swimwear, nsfw, hotel lights on water, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "pool",
+        "teasing",
+        "seductive",
+        "wet"
+      ]
+    },
+    {
+      "slug": "pool-wet-shirt",
+      "label": "濡れたシャツのプール",
+      "category": "pool",
+      "prompt": "wet shirt at pool edge, clinging fabric, nsfw, night, water dripping, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "pool",
+        "teasing",
+        "wet"
+      ]
+    },
+    {
+      "slug": "pool-three-night",
+      "label": "三人の夜プール",
+      "category": "pool",
+      "prompt": "three adult women, night hotel pool, wet skin, nsfw, group, towels and lounge chairs, playful",
+      "provides": [
+        "nsfw",
+        "group",
+        "yuri",
+        "pool",
+        "playful",
+        "wet"
+      ]
+    },
+    {
+      "slug": "pool-towel-drop",
+      "label": "プールでタオルが落ちる",
+      "category": "pool",
+      "prompt": "poolside, towel slipping off, nsfw, night, wet skin, embarrassed, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "pool",
+        "caught",
+        "embarrassed",
+        "wet"
+      ]
+    },
+    {
+      "slug": "clothed-wet-shirt-indoors",
+      "label": "室内の濡れシャツ",
+      "category": "clothed",
+      "prompt": "soaked shirt indoors, fabric clinging, nsfw, hallway, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "clothed",
+        "teasing",
+        "wet"
+      ]
+    },
+    {
+      "slug": "clothed-open-coat-flash",
+      "label": "コートの下は裸",
+      "category": "clothed",
+      "prompt": "opening a long coat to reveal nude body, nsfw, hotel hallway, exhibition-lite, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "clothed",
+        "teasing",
+        "voyeur",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "clothed-mouth-fabric",
+      "label": "服の裾を口に含む",
+      "category": "clothed",
+      "prompt": "holding shirt hem in mouth, midriff bared, nsfw, bedroom, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "clothed",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "teasing-strap-slip",
+      "label": "ストラップをずらす",
+      "category": "teasing",
+      "prompt": "slipping a dress strap off the shoulder, nsfw, bedroom lamp, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "teasing",
+        "seductive",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "teasing-skirt-lift-hint",
+      "label": "裾を少し上げる",
+      "category": "teasing",
+      "prompt": "lifting a skirt hem slightly, nsfw, indoor hallway, looking at viewer, playful teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "teasing",
+        "playful"
+      ]
+    },
+    {
+      "slug": "teasing-finger-collar",
+      "label": "襟元に指をかけて",
+      "category": "teasing",
+      "prompt": "pulling blouse collar aside, nsfw, office lamp, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "teasing",
+        "seductive",
+        "office"
+      ]
+    },
+    {
+      "slug": "undressing-shirt-over-head",
+      "label": "頭からシャツを脱ぐ",
+      "category": "undressing",
+      "prompt": "pulling a shirt off over her head, nsfw, bedroom, clothes in motion, teasing undress",
+      "provides": [
+        "nsfw",
+        "solo",
+        "undressing",
+        "teasing",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "undressing-zipper-down",
+      "label": "ファスナーを下ろす",
+      "category": "undressing",
+      "prompt": "unzipping a dress down the back, nsfw, hotel room, looking over shoulder, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "undressing",
+        "teasing",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "undressing-partner-helps",
+      "label": "立ったまま服を脱がされる",
+      "category": "undressing",
+      "prompt": "adult couple, partner undressing her while standing, nsfw, bedroom, dress falling, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "undressing",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "undressing-clothes-pile",
+      "label": "脱いだ服の山の前",
+      "category": "undressing",
+      "prompt": "standing over a pile of discarded clothes, nearly nude, nsfw, bedroom, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "undressing",
+        "seductive",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "lingerie-black-lace-bed",
+      "label": "黒いレースのベッド",
+      "category": "lingerie",
+      "prompt": "black lace lingerie on bed, nsfw, bedroom lamp, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "lingerie",
+        "seductive",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "lingerie-garter-mirror",
+      "label": "ガーターの鏡の前",
+      "category": "lingerie",
+      "prompt": "garter belt and stockings at a mirror, nsfw, dressing room, looking at viewer, confident",
+      "provides": [
+        "nsfw",
+        "solo",
+        "lingerie",
+        "confident",
+        "dressing-room"
+      ]
+    },
+    {
+      "slug": "lingerie-yuri-fitting",
+      "label": "ランジェリーを見せ合う",
+      "category": "lingerie",
+      "prompt": "two adult women, showing lingerie to each other, nsfw, yuri, hotel room, playful, mirrors",
+      "provides": [
+        "nsfw",
+        "pair",
+        "yuri",
+        "lingerie",
+        "playful",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "lingerie-robe-over",
+      "label": "ガウンの下のランジェリー",
+      "category": "lingerie",
+      "prompt": "open robe over lingerie, nsfw, hotel suite, looking at viewer, seductive",
+      "provides": [
+        "nsfw",
+        "solo",
+        "lingerie",
+        "seductive",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "underwear-morning-kitchen",
+      "label": "下着のままキッチン",
+      "category": "underwear",
+      "prompt": "underwear only in kitchen, morning light, nsfw, coffee cup, domestic, looking at viewer",
+      "provides": [
+        "nsfw",
+        "solo",
+        "underwear",
+        "relaxed",
+        "kitchen"
+      ]
+    },
+    {
+      "slug": "underwear-laundry-day",
+      "label": "洗濯物を抱えた下着姿",
+      "category": "underwear",
+      "prompt": "underwear, holding a laundry basket, nsfw, hallway, domestic, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "underwear",
+        "playful",
+        "teasing"
+      ]
+    },
+    {
+      "slug": "underwear-window-light",
+      "label": "窓光の下着姿",
+      "category": "underwear",
+      "prompt": "underwear by a sunlit window, nsfw, sheer curtains, looking at viewer, intimate",
+      "provides": [
+        "nsfw",
+        "solo",
+        "underwear",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "foreplay-neck-kiss-bed",
+      "label": "ベッドで首筋のキス",
+      "category": "foreplay",
+      "prompt": "adult couple, kissing neck on bed, hands on waist, nsfw, rumpled sheets, intimate, lingerie",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "foreplay",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "foreplay-breast-play",
+      "label": "胸を愛撫する場面",
+      "category": "foreplay",
+      "prompt": "adult couple, breast play on rumpled bed, nsfw, open lingerie, intimate, dim lamp",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "foreplay",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "foreplay-between-thighs",
+      "label": "腿の間に手を入れる",
+      "category": "foreplay",
+      "prompt": "adult couple, hand between thighs on sofa, nsfw, clothes still partly on, intimate, living room lamp",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "foreplay",
+        "intimate",
+        "sofa"
+      ]
+    },
+    {
+      "slug": "foreplay-oral-implied",
+      "label": "顔を寄せる口戯の場面",
+      "category": "foreplay",
+      "prompt": "adult couple, implied oral scene on bed, face between thighs, nsfw, rumpled sheets, intimate bedroom",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "foreplay",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-missionary-bed",
+      "label": "ベッドでの対面結合",
+      "category": "sex",
+      "prompt": "adult couple, missionary sex on rumpled bed, nsfw, close faces, dim bedroom, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-cowgirl-bed",
+      "label": "ベッドで跨がって結合",
+      "category": "sex",
+      "prompt": "adult couple, cowgirl sex on bed, nsfw, rumpled sheets, passionate, bedroom lamp",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-from-behind-bed",
+      "label": "ベッドで後ろからの結合",
+      "category": "sex",
+      "prompt": "adult couple, from-behind sex on bed, nsfw, clothes around waist, passionate, rumpled sheets",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-standing-wall",
+      "label": "壁に押しつけての結合",
+      "category": "sex",
+      "prompt": "adult couple, standing sex against a wall, nsfw, hallway, clothes around waist, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate"
+      ]
+    },
+    {
+      "slug": "sex-riding-chair",
+      "label": "椅子に跨がって結合",
+      "category": "sex",
+      "prompt": "adult couple, riding on a chair, nsfw, hotel room, open shirt, passionate, close",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "sex-desk-bent",
+      "label": "机に身を預けての結合",
+      "category": "sex",
+      "prompt": "adult couple, bent over a desk, from-behind sex, nsfw, office after hours, adult coworkers, papers scattered",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "office"
+      ]
+    },
+    {
+      "slug": "climax-embrace-bed",
+      "label": "絶頂で抱き合う",
+      "category": "climax",
+      "prompt": "adult couple, climax embrace on bed, nsfw, tight hug, sweaty skin, rumpled sheets, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "climax",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "climax-against-wall",
+      "label": "壁際での絶頂",
+      "category": "climax",
+      "prompt": "adult couple, climax against a wall, nsfw, standing intimacy, sweaty, passionate, hotel room",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "climax",
+        "passionate",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "climax-in-shower",
+      "label": "シャワーでの絶頂",
+      "category": "climax",
+      "prompt": "adult couple, climax under shower spray, nsfw, wet skin, steam, tight embrace, tiled stall",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "climax",
+        "passionate",
+        "shower",
+        "wet"
+      ]
+    },
+    {
+      "slug": "afterglow-sweaty-sheets",
+      "label": "汗ばんだシーツの余韻",
+      "category": "afterglow",
+      "prompt": "adult couple, sweaty afterglow in tangled sheets, nsfw, dim bedroom, relaxed, close bodies",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "afterglow",
+        "relaxed",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "afterglow-quiet-bed",
+      "label": "事後の静かなベッド",
+      "category": "afterglow",
+      "prompt": "adult couple, quiet afterglow in bed, sheets covering hips, nsfw, tender, bedroom night lamp",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "afterglow",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "afterglow-morning-tangle",
+      "label": "朝まで絡んだまま",
+      "category": "afterglow",
+      "prompt": "adult couple, still tangled in morning bed, nsfw, sunlight, sleepy, rumpled sheets, intimate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "afterglow",
+        "relaxed",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "aftercare-water-bedside",
+      "label": "水を渡す事後",
+      "category": "aftercare",
+      "prompt": "adult couple, aftercare, offering a water glass in bed, nsfw, towel, rumpled sheets, tender",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "aftercare",
+        "intimate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "aftercare-blanket-wrap",
+      "label": "毛布で包む事後",
+      "category": "aftercare",
+      "prompt": "adult couple, wrapping her in a blanket after sex, nsfw, sofa, tender, living room lamp",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "aftercare",
+        "intimate",
+        "living-room"
+      ]
+    },
+    {
+      "slug": "aftercare-hair-stroke",
+      "label": "髪を撫でる事後",
+      "category": "aftercare",
+      "prompt": "adult couple, stroking hair in aftercare, nsfw, hotel bed, robe and towel, tender, quiet",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "aftercare",
+        "intimate",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "changing-home-mirror",
+      "label": "自宅鏡の前で着替え",
+      "category": "changing",
+      "prompt": "changing in front of a bedroom mirror, clothes half on, nsfw, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "changing",
+        "teasing",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "changing-half-dressed-door",
+      "label": "ドアを開けた半裸",
+      "category": "changing",
+      "prompt": "answering a door half-dressed, nsfw, startled, clothes in hand, caught, hallway light",
+      "provides": [
+        "nsfw",
+        "solo",
+        "changing",
+        "caught",
+        "embarrassed"
+      ]
+    },
+    {
+      "slug": "changing-stockings-on",
+      "label": "ストッキングを履く途中",
+      "category": "changing",
+      "prompt": "putting on stockings, underwear, nsfw, bedroom chair, looking at viewer, teasing",
+      "provides": [
+        "nsfw",
+        "solo",
+        "changing",
+        "teasing",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "post-sex-doze",
+      "label": "事後にうとうと",
+      "category": "rest",
+      "prompt": "dozing after sex, sheet half covering, nsfw, rumpled bed, sleepy, afternoon light",
+      "provides": [
+        "nsfw",
+        "solo",
+        "rest",
+        "afterglow",
+        "relaxed",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "afternoon-nap-undressed",
+      "label": "裸で昼寝",
+      "category": "rest",
+      "prompt": "nude afternoon nap on bed, sheet tangled, nsfw, warm light, relaxed, bedroom",
+      "provides": [
+        "nsfw",
+        "solo",
+        "rest",
+        "relaxed",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "voyeur-door-gap",
+      "label": "ドアの隙間から見られる",
+      "category": "bedroom",
+      "prompt": "changing in bedroom, seen through a door gap, nsfw, voyeur, clothes half off, looking toward door",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "voyeur",
+        "caught",
+        "undressing"
+      ]
+    },
+    {
+      "slug": "nude-cover-sheets",
+      "label": "シーツで裸を隠す",
+      "category": "bedroom",
+      "prompt": "covering nude body with a sheet, nsfw, bedroom, looking at viewer, shy, rumpled bed",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "shy",
+        "afterglow"
+      ]
+    },
+    {
+      "slug": "invitation-come-here",
+      "label": "こちらへおいでと誘う",
+      "category": "bedroom",
+      "prompt": "inviting from the bed, lingerie, nsfw, rumpled sheets, looking at viewer, come here gesture",
+      "provides": [
+        "nsfw",
+        "solo",
+        "bedroom",
+        "teasing",
+        "seductive"
+      ]
+    },
+    {
+      "slug": "hallway-secret-kiss",
+      "label": "廊下の隠れキス",
+      "category": "hotel",
+      "prompt": "adult couple, secret kiss in a hotel hallway, nsfw, still clothed, looking around, caught tension",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "hotel",
+        "foreplay",
+        "caught"
+      ]
+    },
+    {
+      "slug": "balcony-morning-shirt",
+      "label": "朝のバルコニーでシャツ一枚",
+      "category": "balcony",
+      "prompt": "morning balcony, oversized shirt only, nsfw, coffee, city daylight, relaxed",
+      "provides": [
+        "nsfw",
+        "solo",
+        "balcony",
+        "relaxed",
+        "clothed"
+      ]
+    },
+    {
+      "slug": "sex-mating-press",
+      "label": "プレス正常位",
+      "category": "sex",
+      "prompt": "adult couple, mating press, folded legs, vaginal, missionary, sweat, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-spooning",
+      "label": "側位",
+      "category": "sex",
+      "prompt": "adult couple, spooning, vaginal, lying on side, from behind, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-reverse-cowgirl",
+      "label": "背面騎乗位",
+      "category": "sex",
+      "prompt": "adult couple, reverse cowgirl, girl on top, vaginal, from behind, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-upright-straddle",
+      "label": "対面座位",
+      "category": "sex",
+      "prompt": "adult couple, upright straddle, sitting sex, vaginal, face to face, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-standing-carry",
+      "label": "立位で抱き上げ",
+      "category": "sex",
+      "prompt": "adult couple, standing sex, carrying, lifted legs, vaginal, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "sex-prone-bone",
+      "label": "うつ伏せバック",
+      "category": "sex",
+      "prompt": "adult couple, prone bone, lying on stomach, sex from behind, vaginal, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-fellatio-bed",
+      "label": "ベッドでフェラ",
+      "category": "sex",
+      "prompt": "adult couple, fellatio, oral, on bed, looking up, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-cunnilingus",
+      "label": "クンニ",
+      "category": "sex",
+      "prompt": "adult couple, cunnilingus, oral, spread legs, on bed, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-paizuri",
+      "label": "パイズリ",
+      "category": "sex",
+      "prompt": "adult couple, paizuri, breasts, penis between breasts, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-handjob",
+      "label": "手コキ",
+      "category": "sex",
+      "prompt": "adult couple, handjob, stroking penis, close-up, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-footjob",
+      "label": "足コキ",
+      "category": "sex",
+      "prompt": "adult couple, footjob, feet, penis, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-facial",
+      "label": "顔射",
+      "category": "sex",
+      "prompt": "adult couple, facial, ejaculation, cum on face, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-creampie",
+      "label": "中出し",
+      "category": "sex",
+      "prompt": "adult couple, creampie, vaginal, cum, after vaginal, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-doggy-floor",
+      "label": "床の後背位",
+      "category": "sex",
+      "prompt": "adult couple, doggystyle, sex from behind, all fours, on floor, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-lotus",
+      "label": "蓮華座位",
+      "category": "sex",
+      "prompt": "adult couple, lotus position, sitting sex, embrace, vaginal, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-threesome-spitroast",
+      "label": "三人の前後",
+      "category": "sex",
+      "prompt": "adult couple, spitroast, threesome, fellatio, sex from behind, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "bedroom"
+      ]
+    },
+    {
+      "slug": "sex-shower-standing",
+      "label": "シャワーで立位",
+      "category": "sex",
+      "prompt": "adult couple, standing sex, shower, wet skin, vaginal, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "shower"
+      ]
+    },
+    {
+      "slug": "sex-against-window",
+      "label": "窓際の立位",
+      "category": "sex",
+      "prompt": "adult couple, standing sex, against glass, night city, vaginal, nsfw, passionate",
+      "provides": [
+        "nsfw",
+        "pair",
+        "hetero",
+        "sex",
+        "passionate",
+        "hotel"
+      ]
+    }
+  ]
+}

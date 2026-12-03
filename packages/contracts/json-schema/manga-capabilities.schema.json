@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/manga-capabilities.schema.json",
+  "title": "NovelAI V5 Manga Planning Capability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "project_id", "purpose", "model_family", "verification", "enabled", "provider_payload_status", "positioning_api", "external_api_verified", "reason"],
+  "properties": {
+    "workspace_id": { "type": "string", "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$" },
+    "project_id": { "type": "string", "pattern": "^prj_[A-Za-z0-9_-]{8,160}$" },
+    "purpose": { "const": "manga_plan" },
+    "model_family": { "const": "nai-diffusion-v5" },
+    "verification": { "enum": ["blocked", "unverified", "verified"] },
+    "enabled": { "type": "boolean" },
+    "provider_payload_status": { "const": "pending" },
+    "positioning_api": { "const": "pending" },
+    "external_api_verified": { "type": "boolean" },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 1000 }
+  }
+}

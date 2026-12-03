@@ -1,0 +1,165 @@
+.drawing-plan-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.drawing-plan-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.drawing-plan-heading h3 {
+  margin: 0 0 4px;
+}
+
+.drawing-plan-heading p {
+  margin: 0;
+  max-width: 640px;
+}
+
+.drawing-plan-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drawing-plan-section {
+  border-top: 1px solid var(--border, #d8d8d8);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawing-plan-section h4 {
+  margin: 0;
+}
+
+.drawing-plan-section h5 {
+  margin: 8px 0 4px;
+}
+
+.drawing-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.drawing-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.drawing-plan-hint {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.drawing-plan-issue {
+  color: var(--danger, #b3261e);
+  font-size: 0.9em;
+  margin: 2px 0;
+}
+
+.drawing-plan-inline-button {
+  margin-left: 8px;
+}
+
+.drawing-plan-range-row,
+.drawing-plan-character-row,
+.drawing-plan-appearance-row,
+.drawing-plan-dialogue-row,
+.drawing-plan-decision-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.drawing-plan-range-row > *,
+.drawing-plan-character-row > *,
+.drawing-plan-appearance-row > *,
+.drawing-plan-dialogue-row > *,
+.drawing-plan-decision-row > * {
+  flex: 1 1 120px;
+}
+
+.drawing-plan-excerpt {
+  flex: 2 1 200px;
+  font-size: 0.85em;
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawing-plan-coverage,
+.drawing-plan-document ul,
+.drawing-plan-utterances ul,
+.drawing-plan-validation ul,
+.drawing-plan-prepare ul,
+.drawing-plan-execute-result ul,
+.drawing-plan-adoption ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.drawing-plan-page {
+  border: 1px solid var(--border, #d8d8d8);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawing-plan-page-heading,
+.drawing-plan-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawing-plan-panel {
+  border-top: 1px dashed var(--border, #d8d8d8);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawing-plan-pages-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.drawing-plan-adoption {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .drawing-plan-range-row > *,
+  .drawing-plan-character-row > *,
+  .drawing-plan-appearance-row > *,
+  .drawing-plan-dialogue-row > *,
+  .drawing-plan-decision-row > * {
+    flex: 1 1 100%;
+  }
+
+  .drawing-plan-heading {
+    flex-direction: column;
+  }
+}

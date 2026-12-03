@@ -1,0 +1,103 @@
+/* Prompt Assist: tag autocomplete and on-demand Prompt Tools. Uses the shared
+ * semantic tokens so dark/light themes stay first-class. */
+.prompt-assist-field { display: grid; gap: var(--space-1, 4px); min-width: 0; }
+.prompt-assist-input { position: relative; min-width: 0; }
+.prompt-assist-input > textarea { width: 100%; }
+.prompt-assist-suggestions {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 2px);
+  display: grid; gap: 1px; max-height: min(18rem, 50vh); overflow-y: auto; padding: 4px;
+  border: 1px solid var(--line); border-radius: var(--radius-md, 6px); background: var(--surface, var(--panel));
+  box-shadow: var(--shadow-panel, 0 .45rem 1.2rem color-mix(in srgb, #000 18%, transparent));
+}
+.prompt-assist-suggestion {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name meta" "alias meta";
+  align-items: center; column-gap: var(--space-2, 8px); min-height: 36px; padding: 4px 8px; border-radius: var(--radius-sm, 4px);
+  color: var(--text); cursor: pointer;
+}
+.prompt-assist-suggestion.active, .prompt-assist-suggestion:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.prompt-assist-suggestion-name { grid-area: name; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prompt-assist-suggestion-alias { grid-area: alias; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .72rem; }
+.prompt-assist-suggestion-meta { grid-area: meta; color: var(--text-tertiary, var(--muted)); font: .7rem var(--mono, monospace); white-space: nowrap; }
+.prompt-assist-star { margin-right: 4px; color: var(--warning, var(--yellow)); }
+.prompt-assist-actions { display: flex; justify-content: flex-end; }
+.prompt-tools-toggle { min-height: 28px; }
+.prompt-tools-panel {
+  display: grid; gap: var(--space-2, 8px); min-width: 0; padding: var(--space-2, 8px);
+  border: 1px solid var(--line); border-radius: var(--radius-md, 6px); background: color-mix(in srgb, var(--surface-muted, var(--panel)) 45%, transparent);
+}
+.prompt-tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.prompt-tools-panel .prompt-tools-row button { min-height: 32px; height: auto; padding: 4px 8px; font-size: .75rem; line-height: 1.2; }
+.prompt-tools-search input.studio-input { flex: 1 1 7rem; }
+.prompt-tools-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.prompt-tools-search input.studio-input { flex: 1 1 8rem; min-width: 0; min-height: 32px; }
+.prompt-tools-count { min-width: 3rem; color: var(--muted); font: .75rem var(--mono, monospace); text-align: center; }
+.prompt-tools-check { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--text-secondary, var(--muted)); font-size: .78rem; }
+.prompt-tools-chip {
+  min-height: 28px; padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--radius-pill, 999px);
+  background: var(--control-surface, var(--surface)); color: var(--text); font-size: .78rem; cursor: pointer;
+}
+.prompt-tools-chip:hover, .prompt-tools-chip:focus-visible { border-color: var(--accent); }
+.prompt-tools-chip:focus-visible, .prompt-assist-suggestion:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 1px; }
+
+/* Character cards (structured multi-character editing). */
+.image-character-card-header { flex-wrap: wrap; }
+.image-character-card-header input.character-name-input { flex: 1 1 8rem; min-width: 0; min-height: 32px; }
+.image-character-card[data-disabled="true"] { opacity: .62; }
+.character-card-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.character-card-meta .status-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (pointer: coarse), (max-width: 720px) {
+  .prompt-assist-suggestion { min-height: 44px; }
+  .prompt-tools-panel .prompt-tools-row button, .prompt-tools-chip, .prompt-tools-check, .prompt-tools-toggle, .prompt-tools-search input.studio-input { min-height: 44px; }
+}
+.character-card-position { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); }
+.character-card-minimap { position: relative; flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); background: repeating-linear-gradient(90deg, transparent 0 12px, color-mix(in srgb, var(--line) 60%, transparent) 12px 13px), var(--surface-muted, var(--panel)); }
+.character-card-minimap > span { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); }
+.image-character-card.is-structured { border-style: dashed; }
+
+/* Wildcard batch dialog (Create) */
+.wildcard-batch-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, #000 45%, transparent); }
+.wildcard-batch-dialog { display: grid; gap: var(--space-3, 12px); width: min(760px, 100%); max-height: min(88vh, 900px); overflow: auto; padding: var(--space-4, 16px); border-radius: var(--radius-lg, 8px); background: var(--surface, var(--panel)); box-shadow: var(--shadow-panel); }
+.wildcard-batch-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2, 8px); }
+.wildcard-batch-header h3 { margin: 0; }
+.wildcard-batch-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); align-items: end; gap: var(--space-2, 8px); }
+.wildcard-batch-controls label { display: grid; gap: 4px; min-width: 0; }
+.wildcard-batch-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-2, 8px); margin: 0; }
+.wildcard-batch-summary div { min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); }
+.wildcard-batch-summary dt { color: var(--muted); font-size: .72rem; }
+.wildcard-batch-summary dd { margin: 0; overflow-wrap: anywhere; font: .82rem var(--mono, monospace); }
+.wildcard-batch-list { display: grid; gap: 4px; max-height: 40vh; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.wildcard-batch-list li { display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--line-soft, var(--line)); border-radius: var(--radius-sm, 4px); }
+.wildcard-batch-ordinal { color: var(--muted); font: .7rem var(--mono, monospace); }
+.wildcard-batch-prompt { overflow-wrap: anywhere; font-size: .82rem; }
+.wildcard-batch-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2, 8px); }
+
+/* Library: Wildcards and Tag Dictionary managers */
+.library-manager { display: grid; gap: var(--space-3, 12px); margin-top: var(--space-4, 16px); padding: var(--space-3, 12px); border: 1px solid var(--line); border-radius: var(--radius-md, 6px); }
+.library-manager > summary { cursor: pointer; font-weight: 650; min-height: 32px; display: flex; align-items: center; }
+.library-manager-body { display: grid; grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr); gap: var(--space-3, 12px); min-width: 0; }
+.library-manager-list { display: grid; align-content: start; gap: 4px; max-height: 60vh; overflow: auto; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.library-manager-list button { display: grid; width: 100%; min-height: 44px; gap: 2px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); background: var(--control-surface, var(--surface)); color: var(--text); text-align: left; cursor: pointer; }
+.library-manager-list button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.library-manager-list small { color: var(--muted); font: .7rem var(--mono, monospace); overflow-wrap: anywhere; }
+.library-manager-editor { display: grid; gap: var(--space-2, 8px); min-width: 0; }
+.library-manager-editor label { display: grid; gap: 4px; min-width: 0; }
+.library-manager-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); }
+.library-manager-row > label { flex: 1 1 10rem; }
+.library-manager-preview { display: grid; gap: 2px; margin: 0; padding: 0 0 0 1.2rem; font-size: .82rem; overflow-wrap: anywhere; }
+.tag-dictionary-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.tag-dictionary-table th, .tag-dictionary-table td { padding: 4px 6px; border-bottom: 1px solid var(--line-soft, var(--line)); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.tag-dictionary-table-wrap { max-height: 55vh; overflow: auto; min-width: 0; }
+@media (max-width: 720px) {
+  .library-manager-body { grid-template-columns: 1fr; }
+  .library-manager-list { max-height: 30vh; }
+  .wildcard-batch-dialog { max-height: 94vh; padding: 12px; }
+}
+.duplicate-generation-warning { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); padding: 8px; border: 1px solid color-mix(in srgb, var(--warning, #c9a227) 55%, var(--line)); border-radius: var(--radius-sm, 4px); background: color-mix(in srgb, var(--warning, #c9a227) 10%, transparent); color: var(--text); }
+.prompt-search-results { display: grid; gap: 6px; max-height: 60vh; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.prompt-search-results li { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-soft, var(--line)); border-radius: var(--radius-sm, 4px); min-width: 0; }
+.prompt-search-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+.prompt-search-text { margin: 0; font-size: .82rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.material-suggestion-thumbnail { display: inline-block; flex: 0 0 auto; width: 32px; height: 32px; vertical-align: middle; object-fit: cover; border-radius: var(--radius-sm); }
+.material-suggestion-placeholder { box-sizing: border-box; background: var(--surface-2); border: 1px solid var(--border-default); }

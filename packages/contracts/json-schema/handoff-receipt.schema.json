@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/handoff-receipt.schema.json",
+  "title": "Handoff Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_id",
+    "command_id",
+    "workspace_id",
+    "project_id",
+    "principal_id",
+    "action",
+    "status",
+    "command_digest",
+    "idempotency_key",
+    "source_checksums",
+    "reason",
+    "imported_asset_id",
+    "parent_receipt_id",
+    "created_at"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^hrec_[A-Za-z0-9_-]{8,160}$"
+    },
+    "command_id": {
+      "type": "string",
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principal_id": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "action": {
+      "enum": [
+        "confirm",
+        "reject",
+        "rollback"
+      ]
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "rejected",
+        "rolled_back"
+      ]
+    },
+    "command_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "source_checksums": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "imported_asset_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parent_receipt_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^hrec_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "confirm"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "confirmed"
+          },
+          "parent_receipt_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "reject"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "rollback"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "rolled_back"
+          },
+          "parent_receipt_id": {
+            "type": "string",
+            "pattern": "^hrec_[A-Za-z0-9_-]{8,160}$"
+          },
+          "imported_asset_id": {
+            "type": "string",
+            "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+collection_key = "outfit"
+label = "Archivist coat"
+template_source = "navy long coat, white shirt, ankle boots"
+requires_any_labels = ["character:archivist"]
+base_weight = 1.0
+quality_score = 0.7

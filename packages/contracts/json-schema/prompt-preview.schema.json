@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/prompt-preview.schema.json",
+  "title": "Deterministic Prompt Preview Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workspace_id",
+    "project_id",
+    "status",
+    "content",
+    "rendered_preview",
+    "input_checksum",
+    "output_checksum",
+    "validation_errors"
+  ],
+  "properties": {
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/projectId"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "invalid"
+      ]
+    },
+    "content": {
+      "$ref": "#/$defs/promptContent"
+    },
+    "rendered_preview": {
+      "type": "string",
+      "maxLength": 24000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "input_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "output_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "validation_errors": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    }
+  },
+  "$defs": {
+    "workspaceId": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "identityVersionId": {
+      "type": "string",
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "patternVersionId": {
+      "type": "string",
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "safeText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "contextRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "role",
+        "label"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "asset",
+            "output_version",
+            "identity_version",
+            "pattern_version"
+          ]
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "reference",
+            "control",
+            "subject",
+            "style",
+            "pose",
+            "source"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/assetId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/outputVersionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "identity_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/identityVersionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "pattern_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/patternVersionId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "imageContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "subject",
+        "scene",
+        "style",
+        "composition",
+        "lighting",
+        "negative_constraints",
+        "reference_bindings"
+      ],
+      "properties": {
+        "kind": {
+          "const": "image"
+        },
+        "subject": {
+          "$ref": "#/$defs/safeText"
+        },
+        "scene": {
+          "$ref": "#/$defs/safeText"
+        },
+        "style": {
+          "$ref": "#/$defs/safeText"
+        },
+        "composition": {
+          "$ref": "#/$defs/safeText"
+        },
+        "lighting": {
+          "$ref": "#/$defs/safeText"
+        },
+        "negative_constraints": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/safeText"
+          }
+        },
+        "reference_bindings": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/contextRef"
+          },
+          "x-unique-by": [
+            "source_type",
+            "source_id",
+            "role"
+          ]
+        },
+        "positive": {
+          "$ref": "#/$defs/safeText"
+        },
+        "negative": {
+          "$ref": "#/$defs/safeText"
+        },
+        "notes": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/safeText"
+          }
+        },
+        "suggestions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/safeText"
+          }
+        }
+      },
+      "title": "Canonical image prompt content",
+      "anyOf": [
+        {
+          "required": [
+            "positive",
+            "negative",
+            "notes",
+            "suggestions"
+          ]
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "positive"
+                ]
+              },
+              {
+                "required": [
+                  "negative"
+                ]
+              },
+              {
+                "required": [
+                  "notes"
+                ]
+              },
+              {
+                "required": [
+                  "suggestions"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "h3BaseContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "mode",
+        "integrated_multimodal_description",
+        "overall_soundscape",
+        "non_diegetic_music"
+      ],
+      "properties": {
+        "kind": {
+          "const": "h3_base"
+        },
+        "mode": {
+          "enum": [
+            "T2VA",
+            "I2VA",
+            "FL2VA",
+            "L2VA"
+          ]
+        },
+        "alignment_instruction": {
+          "$ref": "#/$defs/safeText"
+        },
+        "integrated_multimodal_description": {
+          "$ref": "#/$defs/safeText"
+        },
+        "overall_soundscape": {
+          "$ref": "#/$defs/safeText"
+        },
+        "non_diegetic_music": {
+          "$ref": "#/$defs/safeText"
+        }
+      }
+    },
+    "h3ReferenceContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "subject_definitions",
+        "summary",
+        "retention_analysis",
+        "detailed_description",
+        "overall_soundscape",
+        "non_diegetic_music"
+      ],
+      "properties": {
+        "kind": {
+          "const": "h3_reference"
+        },
+        "subject_definitions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "description"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "pattern": "^<(?:Subject|Picture|Video|Audio) [1-9][0-9]*>$"
+              },
+              "description": {
+                "$ref": "#/$defs/safeText"
+              }
+            }
+          }
+        },
+        "summary": {
+          "$ref": "#/$defs/safeText"
+        },
+        "retention_analysis": {
+          "$ref": "#/$defs/safeText"
+        },
+        "detailed_description": {
+          "$ref": "#/$defs/safeText"
+        },
+        "overall_soundscape": {
+          "$ref": "#/$defs/safeText"
+        },
+        "non_diegetic_music": {
+          "$ref": "#/$defs/safeText"
+        }
+      }
+    },
+    "promptContent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/imageContent"
+        },
+        {
+          "$ref": "#/$defs/h3BaseContent"
+        },
+        {
+          "$ref": "#/$defs/h3ReferenceContent"
+        }
+      ]
+    },
+    "systemInstructionVersionId": {
+      "type": "string",
+      "pattern": "^siv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "fewShotSetVersionId": {
+      "type": "string",
+      "pattern": "^fsv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputFormatVersionId": {
+      "type": "string",
+      "pattern": "^ofv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "systemInstructionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_instruction_version_id",
+        "version",
+        "checksum"
+      ],
+      "properties": {
+        "system_instruction_version_id": {
+          "$ref": "#/$defs/systemInstructionVersionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        }
+      }
+    },
+    "fewShotSetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "few_shot_set_version_id",
+        "version",
+        "checksum"
+      ],
+      "properties": {
+        "few_shot_set_version_id": {
+          "$ref": "#/$defs/fewShotSetVersionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        }
+      }
+    },
+    "outputFormatRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "output_format_version_id",
+        "version",
+        "checksum",
+        "purpose"
+      ],
+      "properties": {
+        "output_format_version_id": {
+          "$ref": "#/$defs/outputFormatVersionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        },
+        "purpose": {
+          "enum": [
+            "image_prompt",
+            "manga_plan",
+            "video_prompt",
+            "improve_prompt",
+            "h3_base",
+            "h3_reference"
+          ]
+        }
+      }
+    },
+    "promptDraftId": {
+      "type": "string",
+      "pattern": "^pdr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "promptGenerationJobId": {
+      "type": "string",
+      "pattern": "^pgj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "providerId": {
+      "type": "string",
+      "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "promptRevisionId": {
+      "type": "string",
+      "pattern": "^prv_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/manga-compile-response.schema.json",
+  "title": "NovelAI V5 Manga Compile Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "project_id", "manifest", "compiled", "verification"],
+  "properties": {
+    "workspace_id": { "type": "string", "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$" },
+    "project_id": { "type": "string", "pattern": "^prj_[A-Za-z0-9_-]{8,160}$" },
+    "manifest": { "$ref": "https://generation-studio.local/contracts/manga-generation-manifest.schema.json" },
+    "compiled": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_positive", "page_negative", "character_prompt_blocks", "position_prose", "positioning_api", "text_instructions", "provider_payload_pending", "provider_payload_status", "manifest_hash", "compiler_version"],
+      "properties": {
+        "page_positive": { "type": "string", "minLength": 1, "maxLength": 24000 },
+        "page_negative": { "type": "string", "maxLength": 12000 },
+        "character_prompt_blocks": { "type": "array", "maxItems": 22, "items": { "type": "object", "additionalProperties": false, "required": ["character_id", "name", "prompt", "tags"], "properties": { "character_id": { "type": "string" }, "name": { "type": "string" }, "prompt": { "type": "string" }, "tags": { "type": "array", "items": { "type": "string" } } } } },
+        "position_prose": { "type": "string", "minLength": 1, "maxLength": 24000 },
+        "positioning_api": { "const": "pending" },
+        "text_instructions": { "type": "string", "minLength": 1, "maxLength": 24000 },
+        "provider_payload_pending": { "const": true },
+        "provider_payload_status": { "const": "pending" },
+        "manifest_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "compiler_version": { "const": "novelai-manga-compiler-1" }
+      }
+    },
+    "verification": { "const": "provider_payload_pending" }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-media-settings.schema.json",
+  "title": "Video Media Settings",
+  "description": "Typed output constraints for duration, frame rate, codec, audio, and poster metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "duration_ms",
+    "fps",
+    "width",
+    "height",
+    "codec",
+    "audio",
+    "poster"
+  ],
+  "properties": {
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 240
+    },
+    "width": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "codec": {
+      "enum": [
+        "h264",
+        "h265",
+        "vp9",
+        "av1",
+        "prores",
+        "webm",
+        "other"
+      ]
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "codec",
+        "sample_rate_hz",
+        "channels"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "codec": {
+          "enum": [
+            "aac",
+            "opus",
+            "pcm",
+            "flac",
+            "none",
+            "other"
+          ]
+        },
+        "sample_rate_hz": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 8000,
+              "maximum": 192000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channels": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "poster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "mode",
+        "timestamp_ms",
+        "asset_id",
+        "source_checksum"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "first_frame",
+            "timestamp",
+            "source_asset"
+          ]
+        },
+        "timestamp_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_checksum": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "postprocess": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frame_interpolation", "target_fps", "upscale", "scale"],
+          "properties": {
+            "frame_interpolation": {"type": "boolean"},
+            "target_fps": {"anyOf": [{"type": "number", "exclusiveMinimum": 0, "maximum": 120}, {"type": "null"}]},
+            "upscale": {"type": "boolean"},
+            "scale": {"anyOf": [{"type": "number", "exclusiveMinimum": 1, "maximum": 4}, {"type": "null"}]}
+          }
+        },
+        {"type": "null"}
+      ]
+    }
+  },
+  "$defs": {
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "codec",
+        "sample_rate_hz",
+        "channels"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "codec": {
+          "enum": [
+            "aac",
+            "opus",
+            "pcm",
+            "flac",
+            "none",
+            "other"
+          ]
+        },
+        "sample_rate_hz": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 8000,
+              "maximum": 192000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channels": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "poster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "mode",
+        "timestamp_ms",
+        "asset_id",
+        "source_checksum"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "first_frame",
+            "timestamp",
+            "source_asset"
+          ]
+        },
+        "timestamp_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_checksum": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

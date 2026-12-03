@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:studio:agent-chat:1",
+  "title": "Agent Chat v1",
+  "$ref": "#/$defs/Conversation",
+  "$defs": {
+    "ContextRef": { "type": "object", "additionalProperties": false, "required": ["kind", "id"], "properties": { "kind": { "type": "string" }, "id": { "type": "string" }, "revision": { "type": "string" }, "checksum": { "type": "string" }, "label": { "type": "string" } } },
+    "Context": { "type": "array", "items": { "$ref": "#/$defs/ContextRef" } },
+    "ToolProposal": { "type": "object", "additionalProperties": false, "required": ["id", "name", "summary", "status", "context"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "summary": { "type": "string" }, "status": { "enum": ["proposed", "applying", "applied", "discarded", "stale"] }, "context": { "$ref": "#/$defs/Context" } } },
+    "ToolResult": { "type": "object", "additionalProperties": false, "required": ["proposalId", "status", "text", "outputs"], "properties": { "proposalId": { "type": "string" }, "status": { "enum": ["succeeded", "failed", "cancelled"] }, "text": { "type": "string" }, "outputs": { "$ref": "#/$defs/Context" } } },
+    "RunEvent": { "type": "object", "additionalProperties": false, "required": ["id", "status"], "properties": { "id": { "type": "string" }, "status": { "enum": ["queued", "running", "recovering", "succeeded", "failed", "cancelled", "stale"] }, "label": { "type": "string" }, "outputs": { "$ref": "#/$defs/Context" } } },
+    "Message": { "type": "object", "additionalProperties": false, "required": ["id", "role", "text", "createdAt"], "properties": { "id": { "type": "string" }, "role": { "enum": ["user", "assistant", "tool", "system"] }, "text": { "type": "string" }, "createdAt": { "type": "string" }, "context": { "$ref": "#/$defs/Context" }, "proposal": { "$ref": "#/$defs/ToolProposal" }, "result": { "$ref": "#/$defs/ToolResult" }, "run": { "$ref": "#/$defs/RunEvent" } } },
+    "Conversation": { "type": "object", "additionalProperties": false, "required": ["version", "id", "sessionId", "messages", "context"], "properties": { "version": { "const": 1 }, "id": { "type": "string" }, "sessionId": { "type": "string" }, "messages": { "type": "array", "items": { "$ref": "#/$defs/Message" } }, "context": { "$ref": "#/$defs/Context" }, "cursor": { "type": "string" } } },
+    "SendRequest": { "type": "object", "additionalProperties": false, "required": ["conversationId", "sessionId", "requestId", "text", "context"], "properties": { "conversationId": { "type": "string" }, "sessionId": { "type": "string" }, "requestId": { "type": "string" }, "text": { "type": "string" }, "context": { "$ref": "#/$defs/Context" } } },
+    "ConversationEvent": { "oneOf": [
+      { "type": "object", "additionalProperties": false, "required": ["type", "conversation"], "properties": { "type": { "const": "snapshot" }, "conversation": { "$ref": "#/$defs/Conversation" } } },
+      { "type": "object", "additionalProperties": false, "required": ["type", "message"], "properties": { "type": { "const": "message" }, "message": { "$ref": "#/$defs/Message" } } },
+      { "type": "object", "additionalProperties": false, "required": ["type", "run"], "properties": { "type": { "const": "run" }, "run": { "$ref": "#/$defs/RunEvent" } } },
+      { "type": "object", "additionalProperties": false, "required": ["type", "proposal"], "properties": { "type": { "const": "proposal" }, "proposal": { "$ref": "#/$defs/ToolProposal" } } },
+      { "type": "object", "additionalProperties": false, "required": ["type", "result"], "properties": { "type": { "const": "result" }, "result": { "$ref": "#/$defs/ToolResult" } } }
+    ] }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/assistant-edit-proposal.schema.json",
+  "title": "AssistantEditProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_id", "session_id", "artifact_id", "workspace_id", "project_id", "base_revision_id", "base_revision_checksum", "proposed_revision", "patch", "status", "proposal_checksum", "created_at"],
+  "properties": {
+    "proposal_id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "artifact_id": { "type": "string" },
+    "workspace_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "principal_id": { "type": ["string", "null"] },
+    "principal_id": { "type": ["string", "null"] },
+    "base_revision_id": { "type": "string" },
+    "base_revision_checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "base_revision_number": { "type": ["integer", "null"], "minimum": 1 },
+    "base_revision_number": { "type": ["integer", "null"], "minimum": 1 },
+    "proposed_revision": { "type": "object" },
+    "patch": { "type": "object" },
+    "status": { "type": "string", "enum": ["proposed", "applied", "discarded"] },
+    "proposal_checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "idempotency_key": { "type": ["string", "null"], "maxLength": 256 },
+    "request_digest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "apply_idempotency_key": { "type": ["string", "null"], "maxLength": 256 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "applied_revision_id": { "type": ["string", "null"] },
+    "applied_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

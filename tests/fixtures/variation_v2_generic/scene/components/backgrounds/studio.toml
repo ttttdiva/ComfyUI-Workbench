@@ -1,0 +1,5 @@
+collection_key = "background"
+label = "Wooden studio"
+template_source = "wooden studio room, soft daylight"
+base_weight = 1.0
+quality_score = 0.5

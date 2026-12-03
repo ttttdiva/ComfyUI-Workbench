@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/case-scope-remap.schema.json",
+  "title": "Case Scope Remap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_workspace_id",
+    "source_project_id",
+    "source_principal_id",
+    "target_workspace_id",
+    "target_project_id",
+    "target_principal_id",
+    "id_map"
+  ],
+  "properties": {
+    "source_workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "source_project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "source_principal_id": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "target_workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "target_project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "target_principal_id": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "id_map": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^(?:ast|outv|idv|ptv)_[A-Za-z0-9_-]{8,160}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:ast|outv|idv|ptv)_[A-Za-z0-9_-]{8,160}$"
+      }
+    }
+  }
+}

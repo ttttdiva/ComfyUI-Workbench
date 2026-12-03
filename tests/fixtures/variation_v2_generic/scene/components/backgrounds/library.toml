@@ -1,0 +1,5 @@
+collection_key = "background"
+label = "Quiet library"
+template_source = "quiet library interior, bookshelves, warm window light"
+base_weight = 1.0
+quality_score = 0.6

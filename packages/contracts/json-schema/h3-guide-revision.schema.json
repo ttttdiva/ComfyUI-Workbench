@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-guide-revision.schema.json",
+  "title": "H3 Official Guide Revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "h3_guide_revision_id",
+    "guide_type",
+    "version",
+    "source",
+    "source_checksum",
+    "status",
+    "retrieved_at",
+    "created_at"
+  ],
+  "properties": {
+    "h3_guide_revision_id": {
+      "type": "string",
+      "pattern": "^h3g_[A-Za-z0-9_-]{8,160}$"
+    },
+    "guide_type": {
+      "enum": [
+        "base",
+        "reference"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "minimax-h3-official-base",
+        "minimax-h3-official-reference"
+      ]
+    },
+    "source_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "superseded"
+      ]
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

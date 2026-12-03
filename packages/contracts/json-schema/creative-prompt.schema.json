@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/creative-prompt.schema.json",
+  "title": "CreativePrompt",
+  "oneOf": [
+    { "$ref": "image-creative-prompt.schema.json" },
+    { "$ref": "video-creative-prompt.schema.json" }
+  ],
+  "discriminator": { "propertyName": "media" }
+}

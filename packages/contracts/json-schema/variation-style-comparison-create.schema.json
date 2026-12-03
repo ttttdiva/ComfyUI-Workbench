@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schemas/variation-style-comparison-create.v1.json",
+  "$defs": {
+    "RevisionPin": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "pattern": "^vpc_[A-Za-z0-9_-]{8,160}$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "component_revision_id": {
+          "pattern": "^vpcr_[A-Za-z0-9_-]{8,160}$",
+          "title": "Component Revision Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component_id",
+        "component_revision_id"
+      ],
+      "title": "RevisionPin",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source_preview_id": {
+      "pattern": "^vpre_[A-Za-z0-9_-]{8,160}$",
+      "title": "Source Preview Id",
+      "type": "string"
+    },
+    "source_combination_id": {
+      "pattern": "^vcom_[A-Za-z0-9_-]{8,160}$",
+      "title": "Source Combination Id",
+      "type": "string"
+    },
+    "styles": {
+      "items": {
+        "$ref": "#/$defs/RevisionPin"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Styles",
+      "type": "array"
+    },
+    "image_seeds": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Image Seeds",
+      "type": "array"
+    },
+    "comparison_mode": {
+      "default": "same_model",
+      "enum": [
+        "same_model",
+        "recipe"
+      ],
+      "title": "Comparison Mode",
+      "type": "string"
+    },
+    "preservation": {
+      "default": "prompt",
+      "enum": [
+        "prompt",
+        "reference"
+      ],
+      "title": "Preservation",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_preview_id",
+    "source_combination_id",
+    "styles",
+    "idempotency_key"
+  ],
+  "title": "StyleComparisonCreate",
+  "type": "object"
+}

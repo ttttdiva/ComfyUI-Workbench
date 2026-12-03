@@ -1,0 +1,6 @@
+collection_key = "character"
+label = "Synthetic archivist"
+template_source = "1girl, silver hair, long hair, blue eyes"
+provides_labels = ["character:archivist", "person:female"]
+base_weight = 1.0
+quality_score = 0.6

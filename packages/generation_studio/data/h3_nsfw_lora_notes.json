@@ -1,0 +1,51 @@
+{
+  "schema": "h3-nsfw-lora-notes/v1",
+  "description": "Trigger tags and starting strengths for adult H3 LoRA. The executor still applies one or more adapters through the H3 inventory. These notes are not a workflow.",
+  "loras": [
+    {
+      "filename_hint": "2d_nsfw_minimax_h3_v1",
+      "label": "2D NSFW motion",
+      "trigger": "2d_nsfw, explicit sex, adult",
+      "strength": 0.8,
+      "notes": "2D寄りの性的モーション。体位タグを英文の動きで書く。"
+    },
+    {
+      "filename_hint": "MysticXXX_MMH3-V4",
+      "label": "MysticXXX",
+      "trigger": "mysticxxx, explicit, adult sex",
+      "strength": 0.7,
+      "notes": "接触と挿入の動きを優先。強度を上げすぎると顔が崩れる。"
+    },
+    {
+      "filename_hint": "H3_Motion_BoosterV2",
+      "label": "Motion booster",
+      "trigger": "dynamic motion, thrusting, bouncing",
+      "strength": 0.55,
+      "notes": "動きの増幅。NSFW LoRAと重ねるときの開始値。"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "nsfw-2d-boost",
+      "members": ["2d_nsfw_minimax_h3_v1", "H3_Motion_BoosterV2"],
+      "use": "2Dの結合ループを大きく動かす"
+    },
+    {
+      "id": "mystic-boost",
+      "members": ["MysticXXX_MMH3-V4", "H3_Motion_BoosterV2"],
+      "use": "接触の強い実写寄りの動き"
+    }
+  ],
+  "templates": [
+    {
+      "id": "position-loop",
+      "label": "同一体位ループ",
+      "prompt": "adults continue the same sex position, rhythmic thrusting, stable camera, looping motion"
+    },
+    {
+      "id": "position-change",
+      "label": "体位変更区間",
+      "prompt": "adults start in missionary, then roll into doggystyle, continuous contact, camera follows the motion"
+    }
+  ]
+}

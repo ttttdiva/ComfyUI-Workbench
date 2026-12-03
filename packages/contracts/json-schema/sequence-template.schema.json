@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schema/sequence-template.schema.json",
+  "title": "Generation Studio Sequence Template",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "items"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^sqt_[A-Za-z0-9_-]{1,160}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "summary": {"type": "string", "maxLength": 600},
+    "source_sequence_id": {"type": ["string", "null"]},
+    "image_model_selection_id": {"type": "string", "maxLength": 200},
+    "character": {"type": "object"},
+    "common_presets": {"type": "object"},
+    "common_overrides": {"type": "object"},
+    "variables": {"$ref": "#/$defs/variables"},
+    "variable_bindings": {"$ref": "#/$defs/variables"},
+    "bindings": {"$ref": "#/$defs/variables"},
+    "revision": {"type": "integer", "minimum": 1},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "$ref": "sequence.schema.json#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "variables": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"},
+      "additionalProperties": {"$ref": "#/$defs/variable_value"}
+    },
+    "variable_value": {
+      "oneOf": [
+        {"type": "string", "maxLength": 100000},
+        {"$ref": "#/$defs/prompt_component_binding"}
+      ]
+    },
+    "prompt_component_binding": {
+      "type": "object",
+      "description": "Identity-only Prompt Component reference; template text is resolved at compile/generate time.",
+      "additionalProperties": true,
+      "properties": {
+        "component_id": {"type": "string", "maxLength": 200},
+        "component_revision_id": {"type": "string", "maxLength": 200},
+        "componentId": {"type": "string", "maxLength": 200},
+        "componentRevisionId": {"type": "string", "maxLength": 200},
+        "revision_id": {"type": "string", "maxLength": 200},
+        "revisionId": {"type": "string", "maxLength": 200},
+        "role": {"type": "string", "maxLength": 80},
+        "role_id": {"type": "string", "maxLength": 80},
+        "roleId": {"type": "string", "maxLength": 80},
+        "slot": {"oneOf": [{"type": "integer"}, {"type": "string", "maxLength": 80}]},
+        "slot_index": {"type": "integer"},
+        "slotIndex": {"type": "integer"},
+        "label": {"type": "string", "maxLength": 160},
+        "checksum": {"type": "string", "maxLength": 128},
+        "namespace_path": {"type": "string", "maxLength": 512},
+        "namespacePath": {"type": "string", "maxLength": 512}
+      },
+      "anyOf": [
+        {"required": ["component_id"]},
+        {"required": ["component_revision_id"]},
+        {"required": ["componentId"]},
+        {"required": ["componentRevisionId"]},
+        {"required": ["revision_id"]},
+        {"required": ["revisionId"]},
+        {"required": ["binding"]},
+        {"required": ["ref"]},
+        {"required": ["component_ref"]},
+        {"required": ["componentRef"]},
+        {"required": ["prompt_component"]},
+        {"required": ["promptComponent"]},
+        {"required": ["component"]}
+      ]
+    }
+  }
+}

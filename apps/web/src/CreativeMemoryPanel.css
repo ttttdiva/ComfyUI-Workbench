@@ -1,0 +1,283 @@
+.creative-memory-workspace,
+.creative-memory-context {
+  min-width: 0;
+}
+
+.creative-memory-heading {
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.creative-memory-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.34fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.creative-memory-main,
+.creative-memory-goals,
+.creative-memory-evidence-groups,
+.creative-memory-candidates {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.creative-memory-evidence-groups {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.creative-memory-card-row,
+.creative-memory-source-row,
+.creative-memory-actions,
+.creative-memory-badges,
+.creative-memory-context-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.creative-memory-card-row {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.creative-memory-source-row {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+}
+
+.creative-memory-goal-summary,
+.creative-memory-new-goal,
+.creative-memory-structured,
+.creative-memory-correction,
+.creative-memory-feedback-box,
+.creative-memory-detail {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.creative-memory-facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.creative-memory-facet {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  padding: 6px 9px;
+}
+
+.creative-memory-facet small,
+.creative-memory-meta,
+.creative-memory-candidates small {
+  color: var(--text-tertiary);
+}
+
+.creative-memory-evidence-card,
+.creative-memory-lesson,
+.creative-memory-feedback-history > article,
+.creative-memory-candidates > article {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.creative-memory-lesson.is-muted,
+.creative-memory-feedback-history .is-muted {
+  opacity: 0.68;
+}
+
+.creative-memory-detail pre {
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+
+.creative-memory-context {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 100%;
+}
+
+.creative-memory-context .studio-select,
+.creative-memory-context select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.creative-memory-candidates {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.creative-memory-candidates .is-selected {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+#media-create-inspector-slot {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .creative-memory-layout,
+  .creative-memory-evidence-groups,
+  .creative-memory-candidates {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .creative-memory-actions > *,
+  .creative-memory-source-row > *,
+  .creative-memory-context-summary > * {
+    max-width: 100%;
+  }
+
+  .creative-memory-actions .studio-button,
+  .creative-memory-feedback-box .studio-button {
+    width: 100%;
+  }
+}
+
+.media-create-memory-drawer {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  bottom: 0;
+  z-index: 34;
+  width: min(420px, 94vw);
+  overflow: auto;
+  padding: var(--space-3);
+  border-left: 1px solid var(--border-muted, var(--line-soft));
+  background: var(--surface-raised, var(--bg));
+  box-shadow: var(--shadow-panel);
+  transform: translateX(110%);
+  transition: transform 140ms ease;
+}
+
+.media-create-memory-drawer.is-open {
+  transform: none;
+}
+
+.media-create-memory-drawer-heading {
+  position: sticky;
+  top: calc(-1 * var(--space-3));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-muted, var(--line-soft));
+  background: var(--surface-raised, var(--bg));
+}
+
+@media (max-width: 720px) {
+  .media-create-memory-drawer {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: min(72dvh, 100%);
+    border-left: 0;
+    border-top: 1px solid var(--border-muted, var(--line-soft));
+    transform: translateY(110%);
+  }
+}
+
+.compare-memory-pairwise {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.compare-memory-pairwise-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+
+.compare-memory-pairwise-fields label,
+.compare-memory-freeform {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-secondary);
+}
+
+
+.creative-memory-goal-editor,
+.creative-memory-goal-facet-editor,
+.creative-memory-goal-facet-row,
+.creative-memory-lesson-suggestion,
+.creative-memory-merge,
+.creative-memory-split,
+.creative-memory-feedback-claims {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.creative-memory-goal-editor > label,
+.creative-memory-goal-facet-row > label,
+.creative-memory-scope-editor > label {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--text-secondary);
+}
+
+.creative-memory-goal-facet-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+}
+
+.creative-memory-scope-editor {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.6fr) minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.creative-memory-feedback-claim {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px var(--space-2);
+  align-items: center;
+  padding: var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.creative-memory-feedback-claim > span:not(.studio-badge),
+.creative-memory-feedback-claim > small {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .creative-memory-goal-facet-row,
+  .creative-memory-scope-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

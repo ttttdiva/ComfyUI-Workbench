@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/analytics-rollup.schema.json",
+  "title": "Analytics Rollup",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "group_by",
+    "key",
+    "case_count",
+    "success_count",
+    "failure_count",
+    "cancelled_count",
+    "quarantined_count",
+    "accepted_count",
+    "accepted_denominator",
+    "acceptance_rate",
+    "average_score",
+    "decision_counts"
+  ],
+  "properties": {
+    "group_by": {
+      "enum": [
+        "overall",
+        "workflow",
+        "model",
+        "tag",
+        "dimension",
+        "parameter",
+        "stage",
+        "decision"
+      ]
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "case_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "success_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failure_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cancelled_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quarantined_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepted_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepted_denominator": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "acceptance_rate": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "average_score": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision_counts": {
+      "type": "object",
+      "maxProperties": 6,
+      "propertyNames": {
+        "enum": [
+          "Good",
+          "Maybe",
+          "Needs Revision",
+          "Reject",
+          "Favorite",
+          "Winner"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  }
+}

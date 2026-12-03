@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-capabilities.schema.json",
+  "title": "Current-scope H3 Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workspace_id",
+    "project_id",
+    "guides",
+    "verified_selectors",
+    "verified_at"
+  ],
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "guides": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/h3-guide-revision.schema.json"
+      }
+    },
+    "verified_selectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workflow_selector_id",
+          "label",
+          "workflow_version_id",
+          "render_profile_id",
+          "verification",
+          "enabled",
+          "control_registry"
+        ],
+        "properties": {
+          "workflow_selector_id": {
+            "type": "string",
+            "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "workflow_version_id": {
+            "type": "string",
+            "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+          },
+          "render_profile_id": {
+            "type": "string",
+            "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+          },
+          "verification": {
+            "const": "verified"
+          },
+          "enabled": {
+            "const": true
+          },
+          "preferred": {
+            "type": "boolean"
+          },
+          "preferred_generation_model_id": {
+            "type": "string",
+            "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+          },
+          "supported_purposes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "h3_base",
+                "h3_reference"
+              ]
+            }
+          },
+          "supported_modes": {"type": "array", "uniqueItems": true, "items": {"enum": ["T2VA", "I2VA", "FL2VA", "L2VA"]}},
+          "control_registry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "supported_controls",
+              "pipeline_preset_ids",
+              "model_ids",
+              "adapter_ids",
+              "stage_controls"
+            ],
+            "properties": {
+              "supported_controls": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "variation",
+                    "strength",
+                    "denoise",
+                    "seed",
+                    "reference_strength",
+                    "pipeline_preset",
+                    "stage_settings",
+                    "model",
+                    "adapter",
+                    "h3_upscale"
+                  ]
+                }
+              },
+              "pipeline_preset_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^ppl_[A-Za-z0-9_-]{8,160}$"
+                }
+              },
+              "model_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+                }
+              },
+              "adapter_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+                }
+              },
+              "adapter_options": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "label"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  }
+                }
+              },
+              "adapter_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "adapter_id",
+                    "label",
+                    "availability",
+                    "compatibility_status",
+                    "publisher_strength",
+                    "default_strength",
+                    "default_strength_source",
+                    "variant_note"
+                  ],
+                  "properties": {
+                    "adapter_id": {
+                      "type": "string",
+                      "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "availability": {
+                      "enum": [
+                        "available",
+                        "model_missing",
+                        "comfy_unavailable"
+                      ]
+                    },
+                    "compatibility_status": {
+                      "const": "unverified"
+                    },
+                    "publisher_strength": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "default_strength": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "default_strength_source": {
+                      "const": "application_default"
+                    },
+                    "variant_note": {
+                      "type": "string",
+                      "maxLength": 256
+                    }
+                  }
+                }
+              },
+              "model_options": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "label"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  }
+                }
+              },
+              "stage_controls": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "stage",
+                    "supported_controls",
+                    "model_ids",
+                    "adapter_ids"
+                  ],
+                  "properties": {
+                    "stage": {
+                      "enum": [
+                        "composition",
+                        "identity_replace",
+                        "repair"
+                      ]
+                    },
+                    "supported_controls": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "enabled",
+                          "strength",
+                          "denoise",
+                          "model",
+                          "adapter"
+                        ]
+                      }
+                    },
+                    "model_ids": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+                      }
+                    },
+                    "adapter_ids": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+                      }
+                    }
+                  }
+                },
+                "x-unique-by": [
+                  "stage"
+                ]
+              },
+              "semantic_presets": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "kind",
+                    "label",
+                    "adapter_id",
+                    "generation_model_id",
+                    "default_strength",
+                    "recommended_duration_seconds",
+                    "source_audio_preserved"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^ppl_[A-Za-z0-9_-]{8,160}$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "character_swap"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "adapter_id": {
+                      "type": "string",
+                      "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+                    },
+                    "generation_model_id": {
+                      "type": "string",
+                      "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+                    },
+                    "default_strength": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "recommended_duration_seconds": {
+                      "type": "number"
+                    },
+                    "source_audio_preserved": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

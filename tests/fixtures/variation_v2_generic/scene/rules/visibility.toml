@@ -1,0 +1,7 @@
+[[rules]]
+rule_id = "suppress_skirt_when_lower_body_out_of_frame"
+priority = 10
+scope = "each_slot"
+when_all_labels = ["upper_body"]
+suppress_atom_keys = ["pleated_skirt"]
+reason = "Lower-body wearable is outside an upper-body composition."

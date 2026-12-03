@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-signout-request.schema.json",
+  "title": "Auth Sign-out Request",
+  "description": "Dedicated browser sign-out input. The refresh credential is accepted only at this boundary, used to identify its retained family, and never rotated, persisted in plaintext, or echoed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "refresh_token"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "refresh_token": {
+      "type": "string",
+      "pattern": "^str_[A-Za-z0-9_-]{48,200}$",
+      "writeOnly": true
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    }
+  }
+}

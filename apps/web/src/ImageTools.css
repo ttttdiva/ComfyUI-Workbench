@@ -1,0 +1,414 @@
+.image-tools-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 9, 14, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.image-tools-workspace {
+  width: min(1180px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 20px;
+}
+
+.image-tools-heading,
+.image-tools-actions,
+.image-tools-operation-row,
+.library-selection-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.image-tools-heading {
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.image-tools-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 18px;
+}
+
+.image-tools-editor,
+.image-tools-ai-edit {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 12px;
+}
+
+.image-tools-ai-edit label,
+.image-tools-batch-panel label {
+  display: grid;
+  gap: 5px;
+  min-width: min(220px, 100%);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.image-tools-ai-edit textarea,
+.image-tools-ai-edit select,
+.image-tools-batch-panel input,
+.image-tools-batch-panel select {
+  width: 100%;
+  min-width: 0;
+}
+
+.image-tools-checkbox {
+  display: inline-flex !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 7px;
+}
+
+.image-tools-batch-status {
+  display: grid;
+  gap: 12px;
+}
+
+.image-tools-batch-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.image-tools-batch-counts > div {
+  padding: 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.image-tools-batch-counts dt {
+  color: var(--dim);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.image-tools-batch-counts dd {
+  margin: 3px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.image-tools-batch-items {
+  display: grid;
+  gap: 8px;
+  max-height: 46vh;
+  overflow: auto;
+}
+
+.image-tools-batch-items article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 10px;
+}
+
+.image-tools-batch-items article > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.image-tools-batch-items small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.image-tools-metadata {
+  min-width: 0;
+}
+
+.image-tools-operation-row {
+  margin-bottom: 12px;
+}
+
+.image-tools-operation-row label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.image-tools-operation-row input,
+.image-tools-operation-row select {
+  min-height: 34px;
+}
+
+.image-tools-editor > .image-mask-editor {
+  min-height: 360px;
+  height: min(66vh, 720px);
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.image-tools-source-preview {
+  position: relative;
+  min-height: 300px;
+  max-height: 66vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    linear-gradient(45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+    var(--bg);
+  background-size: 20px 20px;
+}
+
+.image-tools-source-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 66vh;
+  object-fit: contain;
+}
+
+.image-tools-metadata {
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  overflow: auto;
+}
+
+.image-tools-metadata dl {
+  display: grid;
+  gap: 8px;
+}
+
+.image-tools-metadata dl > div {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.image-tools-metadata dt {
+  color: var(--dim);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.image-tools-metadata dd {
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.image-tools-metadata-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.image-tools-actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.image-tools-actions [role="status"] {
+  margin-right: auto;
+  color: var(--muted);
+}
+
+.library-selection-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+}
+
+.library-generated-selectable {
+  position: relative;
+  border-radius: 14px;
+}
+
+.library-generated-selectable.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.library-generated-checkbox {
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  left: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(4, 13, 20, 0.88);
+  color: var(--text);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 860px) {
+  .image-tools-operation-row { align-items: stretch; }
+  .image-tools-operation-row > label { flex: 1 1 150px; }
+  .image-tools-batch-items article { grid-template-columns: 1fr; }
+  .image-tools-overlay { padding: 8px; }
+  .image-tools-workspace { width: 100%; max-height: 96vh; padding: 12px; }
+  .image-tools-layout { grid-template-columns: 1fr; }
+  .image-tools-metadata { max-height: 36vh; }
+  .image-tools-editor > .image-mask-editor { min-height: 300px; height: 58vh; }
+  .image-tools-source-preview { min-height: 220px; }
+}
+
+.image-tools-operation-row .image-tools-wide {
+  flex: 1 1 100%;
+}
+.image-tools-operation-row textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+}
+.image-tools-operation-row input[type="color"] {
+  width: 44px;
+  min-height: 32px;
+  padding: 2px;
+}
+
+.before-after-compare {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.before-after-compare header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}
+.before-after-compare header input[type="range"] {
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+.before-after-stage {
+  position: relative;
+  height: min(56vh, 520px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    linear-gradient(45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.035) 25%, transparent 25%),
+    var(--bg);
+  background-size: 20px 20px;
+}
+.before-after-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.before-after-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent, #7aa2ff);
+  pointer-events: none;
+}
+@media (max-width: 860px) {
+  .before-after-stage { height: 42vh; }
+}
+
+/* Phase 4 visual QA fixes: keep editor rows at their content height even when
+   the Metadata column is long, bound long metadata values, and keep the close
+   button on the heading row at narrow widths. */
+.image-tools-layout { align-items: start; }
+.image-tools-editor { align-content: start; }
+.image-tools-metadata {
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+.image-tools-metadata dd {
+  max-height: 11em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.image-tools-heading { flex-wrap: nowrap; align-items: flex-start; }
+.image-tools-heading > div { flex: 1 1 auto; min-width: 0; }
+.image-tools-heading h2 { overflow-wrap: anywhere; }
+.image-tools-heading .icon-button { flex: 0 0 auto; }
+@media (max-width: 860px) {
+  .image-tools-metadata { position: static; max-height: none; }
+}
+.image-tools-operation-row label.image-tools-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.image-tools-operation-row label.image-tools-checkbox input[type="checkbox"],
+.image-tools-ai-edit label.image-tools-checkbox input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+}
+
+/* Image Tools is mounted from Library and Canvas. Canvas does not provide the
+   Library form-control styles, so the workspace styles its own controls. */
+.image-tools-workspace select,
+.image-tools-workspace textarea,
+.image-tools-workspace input:not([type="checkbox"]):not([type="range"]):not([type="color"]):not([type="file"]) {
+  background: var(--bg-elevated, #0a1925);
+  color: var(--text, #edf3fa);
+  border: 1px solid var(--line, #1b364b);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+}
+.image-tools-workspace select:focus-visible,
+.image-tools-workspace textarea:focus-visible,
+.image-tools-workspace input:focus-visible {
+  outline: 2px solid var(--accent, #7aa2ff);
+  outline-offset: 1px;
+}
+.before-after-modes { display: inline-flex; gap: 4px; }
+.before-after-hold { touch-action: none; user-select: none; -webkit-user-select: none; }
+.before-after-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  color: var(--text);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+@media (pointer: coarse), (max-width: 720px) {
+  .before-after-compare header button { min-height: 44px; }
+}

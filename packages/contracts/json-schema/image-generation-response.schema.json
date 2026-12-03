@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/image-generation-response.schema.json",
+  "title": "Image Generation Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "image_generation_id",
+    "run_id",
+    "workspace_id",
+    "project_id",
+    "status",
+    "purpose",
+    "output_kind",
+    "executor_kind",
+    "progress",
+    "attempt",
+    "cancel_requested",
+    "input_asset_ids",
+    "output_asset_ids",
+    "output_asset_urls",
+    "output_version_ids",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "image_generation_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "queued",
+        "claimed",
+        "running",
+        "output_pending",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "quarantined"
+      ]
+    },
+    "purpose": {
+      "const": "image_generation"
+    },
+    "output_kind": {
+      "const": "image"
+    },
+    "executor_kind": {
+      "enum": [
+        "remote_image",
+        "comfy"
+      ]
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "input_asset_ids": {
+      "type": "array",
+      "maxItems": 18,
+      "items": {
+        "type": "string",
+        "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "output_asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "output_asset_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$"
+      }
+    },
+    "output_version_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

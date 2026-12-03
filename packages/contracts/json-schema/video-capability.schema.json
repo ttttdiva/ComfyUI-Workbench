@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-capability.schema.json",
+  "title": "Video Capability",
+  "description": "Server-owned non-H3 video capability; verification is evidence-backed and may remain blocked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_capability_id",
+    "workspace_id",
+    "project_id",
+    "name",
+    "label",
+    "kind",
+    "enabled",
+    "verification",
+    "workflow_selector_ids",
+    "workflow_version_ids",
+    "render_profile_ids",
+    "generation_model_ids",
+    "adapter_ids",
+    "pipeline_preset_ids",
+    "supported_binding_roles",
+    "observed_at"
+  ],
+  "properties": {
+    "video_capability_id": {
+      "type": "string",
+      "pattern": "^vcap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "name": {
+      "enum": [
+        "text_to_video",
+        "image_to_video",
+        "first_last_frame",
+        "reference_picture",
+        "reference_video",
+        "reference_audio",
+        "audio_generation",
+        "poster_generation",
+        "duration",
+        "fps",
+        "codec",
+        "prompt_preview",
+        "prompt_edit",
+        "cancel",
+        "retry"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "kind": {
+      "enum": [
+        "workflow",
+        "model",
+        "adapter",
+        "pipeline_preset",
+        "feature"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "verification": {
+      "enum": [
+        "unverified",
+        "verified",
+        "blocked"
+      ]
+    },
+    "workflow_selector_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "workflow_version_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "render_profile_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "generation_model_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "adapter_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "pipeline_preset_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ppl_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "supported_binding_roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": ["first_frame", "last_frame", "reference_picture", "reference_video", "reference_audio"]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "media"],
+            "properties": {
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+              },
+              "media": {
+                "enum": ["image", "video", "audio"]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "verification": {
+                "enum": ["verified", "fake", "unverified", "blocked"]
+              },
+              "capability": {
+                "type": "string",
+                "maxLength": 160
+              }
+            }
+          }
+        ]
+      }
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

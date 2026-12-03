@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schemas/variation-style-submit.v1.json",
+  "additionalProperties": false,
+  "properties": {
+    "cell_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Cell Ids",
+      "type": "array"
+    },
+    "action": {
+      "default": "generate",
+      "enum": [
+        "generate",
+        "same_seed",
+        "new_seed",
+        "resume"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "expected_attempt_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{3,175}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Attempt Id"
+    },
+    "accept_metered_generation": {
+      "default": false,
+      "title": "Accept Metered Generation",
+      "type": "boolean"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cell_ids",
+    "idempotency_key"
+  ],
+  "title": "StyleSubmit",
+  "type": "object"
+}

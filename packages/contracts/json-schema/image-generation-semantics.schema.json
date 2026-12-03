@@ -1,0 +1,522 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/image-generation-semantics.schema.json",
+  "title": "Image Generation Structured Semantics",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "characters": {
+      "type": "array",
+      "maxItems": 22,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80,
+            "pattern": "^(?![\\s\\S]*[\\x00\\r\\n])[\\s\\S]{0,80}$"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 32000,
+            "default": ""
+          },
+          "action_tags": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "pattern": "^(?:source|target|mutual)#\\S.*$",
+              "maxLength": 32000
+            },
+            "default": []
+          },
+          "position": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "default": []
+    },
+    "preserve_character_order": {
+      "type": "boolean",
+      "default": true
+    },
+    "image_to_image": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asset_id"
+          ],
+          "properties": {
+            "asset_id": {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.99,
+              "default": 0.7
+            },
+            "noise": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.99,
+              "default": 0
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "inpaint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asset_id",
+            "mask_asset_id"
+          ],
+          "properties": {
+            "asset_id": {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            "mask_asset_id": {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            "add_original_image": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "vibes": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+          },
+          "information_extracted": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1,
+            "default": 1
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1,
+            "default": 0.6
+          }
+        }
+      },
+      "default": []
+    },
+    "region_plan": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ImageRegionPlan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "ImageEditRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "region_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Region Id",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "keep",
+            "move",
+            "replace",
+            "remove"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 32000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source_asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Asset Id"
+        },
+        "source_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageNormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageNormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "region_id",
+        "operation",
+        "description"
+      ],
+      "title": "ImageEditRegion",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "create"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_asset_id": {
+                "type": "null"
+              },
+              "source_box": {
+                "type": "null"
+              },
+              "target_box": {
+                "$ref": "#/$defs/ImageNormalizedBox"
+              }
+            },
+            "required": [
+              "target_box"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "keep",
+                  "move",
+                  "replace",
+                  "remove"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_asset_id": {
+                "type": "string"
+              },
+              "source_box": {
+                "$ref": "#/$defs/ImageNormalizedBox"
+              }
+            },
+            "required": [
+              "source_asset_id",
+              "source_box"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "keep",
+                  "move",
+                  "replace"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_box": {
+                "$ref": "#/$defs/ImageNormalizedBox"
+              }
+            },
+            "required": [
+              "target_box"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "remove"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_box": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ImageNormalizedBox": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "ImageNormalizedBox",
+      "type": "object"
+    },
+    "ImageRegionPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "layout",
+            "edit"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_aspect_ratio": {
+          "pattern": "^[1-9][0-9]{0,2}:[1-9][0-9]{0,2}$",
+          "title": "Target Aspect Ratio",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/ImageEditRegion"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "target_aspect_ratio",
+        "regions"
+      ],
+      "title": "ImageRegionPlan",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "layout"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "regions": {
+                "items": {
+                  "properties": {
+                    "operation": {
+                      "const": "create"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "region_plan"
+        ],
+        "properties": {
+          "region_plan": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "characters": {
+            "maxItems": 0
+          },
+          "image_to_image": {
+            "type": "null"
+          },
+          "inpaint": {
+            "type": "null"
+          },
+          "vibes": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

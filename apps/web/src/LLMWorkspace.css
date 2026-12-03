@@ -1,0 +1,5 @@
+/* Keep the catalog action clear of the media-first inspector's sticky tabs. */
+.llm-catalog-refresh {
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-3);
+}

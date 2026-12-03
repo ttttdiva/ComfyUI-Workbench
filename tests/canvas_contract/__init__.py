@@ -1,0 +1,1 @@
+"""Semantic Canvas contract tests."""

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-signout-response.schema.json",
+  "title": "Auth Sign-out Response",
+  "description": "Secret-free result of dedicated refresh-family sign-out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "revoked"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "revoked": {
+      "type": "boolean"
+    }
+  }
+}

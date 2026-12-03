@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/image-creative-prompt.schema.json",
+  "title": "ImageCreativePrompt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["media", "positive", "negative", "subject", "composition", "lighting", "constraints"],
+  "properties": {
+    "media": { "const": "image" },
+    "positive": { "type": "string", "maxLength": 32000 },
+    "negative": { "type": "string", "maxLength": 32000 },
+    "subject": { "type": "string", "maxLength": 32000 },
+    "composition": { "type": "string", "maxLength": 32000 },
+    "lighting": { "type": "string", "maxLength": 32000 },
+    "constraints": { "type": "array", "maxItems": 64, "items": { "type": "string", "minLength": 1, "maxLength": 32000 } }
+  }
+}

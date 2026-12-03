@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "component_kind": "fragment",
+  "items": [
+    {
+      "slug": "masterpiece-tag",
+      "label": "傑作指定",
+      "category": "quality",
+      "prompt": "masterpiece, best quality"
+    },
+    {
+      "slug": "highres-tag",
+      "label": "高解像",
+      "category": "quality",
+      "prompt": "highres, highly detailed"
+    },
+    {
+      "slug": "sharp-illustration",
+      "label": "シャープなイラスト",
+      "category": "quality",
+      "prompt": "sharp illustration, clean edges"
+    },
+    {
+      "slug": "detailed-skin",
+      "label": "肌の詳細",
+      "category": "quality",
+      "prompt": "detailed skin texture"
+    },
+    {
+      "slug": "detailed-eyes",
+      "label": "瞳の詳細",
+      "category": "quality",
+      "prompt": "detailed eyes, catchlights"
+    },
+    {
+      "slug": "film-grain",
+      "label": "フィルムグレイン",
+      "category": "quality",
+      "prompt": "subtle film grain"
+    },
+    {
+      "slug": "cinematic-color",
+      "label": "映画的な色",
+      "category": "quality",
+      "prompt": "cinematic color grading"
+    },
+    {
+      "slug": "anime-illustration",
+      "label": "アニメイラスト",
+      "category": "quality",
+      "prompt": "anime illustration style"
+    },
+    {
+      "slug": "painterly-finish",
+      "label": "絵画的",
+      "category": "quality",
+      "prompt": "painterly finish, soft brush"
+    },
+    {
+      "slug": "clean-lineart",
+      "label": "きれいな線",
+      "category": "quality",
+      "prompt": "clean lineart"
+    },
+    {
+      "slug": "volumetric-light",
+      "label": "ボリューム光",
+      "category": "quality",
+      "prompt": "volumetric lighting"
+    },
+    {
+      "slug": "depth-of-field",
+      "label": "被写界深度",
+      "category": "quality",
+      "prompt": "shallow depth of field"
+    },
+    {
+      "slug": "background-bokeh",
+      "label": "背景ボケ",
+      "category": "quality",
+      "prompt": "background bokeh"
+    },
+    {
+      "slug": "ultra-detailed",
+      "label": "超詳細",
+      "category": "quality",
+      "prompt": "ultra detailed"
+    },
+    {
+      "slug": "anatomy-helper",
+      "label": "解剖の助け",
+      "category": "anatomy",
+      "prompt": "correct anatomy, natural joints"
+    },
+    {
+      "slug": "natural-breasts",
+      "label": "自然な胸",
+      "category": "anatomy",
+      "prompt": "natural breasts, adult body"
+    },
+    {
+      "slug": "slim-waist",
+      "label": "細い腰",
+      "category": "anatomy",
+      "prompt": "slim waist"
+    },
+    {
+      "slug": "long-legs",
+      "label": "長い脚",
+      "category": "anatomy",
+      "prompt": "long legs"
+    },
+    {
+      "slug": "collarbone",
+      "label": "鎖骨",
+      "category": "anatomy",
+      "prompt": "collarbone"
+    },
+    {
+      "slug": "navel",
+      "label": "へそ",
+      "category": "anatomy",
+      "prompt": "navel"
+    },
+    {
+      "slug": "shoulder-blades",
+      "label": "肩甲骨",
+      "category": "anatomy",
+      "prompt": "shoulder blades"
+    },
+    {
+      "slug": "defined-hips",
+      "label": "はっきりした腰",
+      "category": "anatomy",
+      "prompt": "defined hips"
+    },
+    {
+      "slug": "graceful-hands",
+      "label": "きれいな手",
+      "category": "anatomy",
+      "prompt": "graceful hands, five fingers"
+    },
+    {
+      "slug": "five-fingers",
+      "label": "五本指",
+      "category": "anatomy",
+      "prompt": "five fingers, natural hands"
+    },
+    {
+      "slug": "adult-body",
+      "label": "大人の身体",
+      "category": "anatomy",
+      "prompt": "adult body, mature proportions"
+    },
+    {
+      "slug": "clavicle-highlight",
+      "label": "鎖骨のハイライト",
+      "category": "anatomy",
+      "prompt": "highlighted clavicle"
+    },
+    {
+      "slug": "arched-spine",
+      "label": "反った背骨",
+      "category": "anatomy",
+      "prompt": "arched spine"
+    },
+    {
+      "slug": "nape-focus",
+      "label": "うなじ",
+      "category": "anatomy",
+      "prompt": "nape of the neck"
+    },
+    {
+      "slug": "looking-at-viewer",
+      "label": "こちらを見る",
+      "category": "nsfw",
+      "prompt": "looking at viewer"
+    },
+    {
+      "slug": "heavy-blush",
+      "label": "強い赤面",
+      "category": "nsfw",
+      "prompt": "heavy blush"
+    },
+    {
+      "slug": "glistening-skin",
+      "label": "光る肌",
+      "category": "nsfw",
+      "prompt": "glistening skin"
+    },
+    {
+      "slug": "sweat-sheen",
+      "label": "汗の光沢",
+      "category": "nsfw",
+      "prompt": "sweat sheen, glistening body"
+    },
+    {
+      "slug": "wet-skin",
+      "label": "濡れた肌",
+      "category": "nsfw",
+      "prompt": "wet skin, water droplets"
+    },
+    {
+      "slug": "afterglow-flush",
+      "label": "事後の紅潮",
+      "category": "nsfw",
+      "prompt": "afterglow flush, relaxed body"
+    },
+    {
+      "slug": "bedroom-atmosphere",
+      "label": "寝室の空気",
+      "category": "nsfw",
+      "prompt": "intimate bedroom atmosphere"
+    },
+    {
+      "slug": "intimate-mood",
+      "label": "親密な空気",
+      "category": "nsfw",
+      "prompt": "intimate mood"
+    },
+    {
+      "slug": "breath-cloud",
+      "label": "吐息",
+      "category": "nsfw",
+      "prompt": "visible breath, parted lips"
+    },
+    {
+      "slug": "parted-lips",
+      "label": "開いた唇",
+      "category": "nsfw",
+      "prompt": "parted lips"
+    },
+    {
+      "slug": "implied-nudity",
+      "label": "示唆的な裸体",
+      "category": "nsfw",
+      "prompt": "implied nudity"
+    },
+    {
+      "slug": "tasteful-nude",
+      "label": "抑制したヌード",
+      "category": "nsfw",
+      "prompt": "tasteful nude, adult"
+    },
+    {
+      "slug": "covered-nudity",
+      "label": "隠したヌード",
+      "category": "nsfw",
+      "prompt": "covered nudity, strategic covering"
+    },
+    {
+      "slug": "erotic-tension",
+      "label": "エロティックな緊張",
+      "category": "nsfw",
+      "prompt": "erotic tension"
+    },
+    {
+      "slug": "skin-on-skin",
+      "label": "肌と肌",
+      "category": "nsfw",
+      "prompt": "skin on skin contact"
+    },
+    {
+      "slug": "heat-haze",
+      "label": "熱気",
+      "category": "nsfw",
+      "prompt": "heat haze, flushed skin"
+    },
+    {
+      "slug": "saliva-glint",
+      "label": "唾液の光",
+      "category": "nsfw",
+      "prompt": "saliva glint on lips"
+    },
+    {
+      "slug": "tear-track",
+      "label": "涙の跡",
+      "category": "nsfw",
+      "prompt": "tear track on cheek"
+    },
+    {
+      "slug": "rumpled-sheets",
+      "label": "乱れたシーツ",
+      "category": "nsfw",
+      "prompt": "rumpled sheets"
+    },
+    {
+      "slug": "ahegao-lite-mod",
+      "label": "軽く蕩けた顔の補助",
+      "category": "nsfw",
+      "prompt": "light ahegao, flushed, adult"
+    },
+    {
+      "slug": "sheer-fabric",
+      "label": "透ける生地",
+      "category": "fabric",
+      "prompt": "sheer fabric"
+    },
+    {
+      "slug": "lace-texture",
+      "label": "レースの質感",
+      "category": "fabric",
+      "prompt": "lace texture, intricate pattern"
+    },
+    {
+      "slug": "silk-sheen",
+      "label": "シルクの光沢",
+      "category": "fabric",
+      "prompt": "silk sheen"
+    },
+    {
+      "slug": "wet-fabric-cling",
+      "label": "濡れて張り付く服",
+      "category": "fabric",
+      "prompt": "wet fabric clinging to skin"
+    },
+    {
+      "slug": "knit-texture",
+      "label": "ニットの質感",
+      "category": "fabric",
+      "prompt": "knit texture"
+    },
+    {
+      "slug": "satin-highlight",
+      "label": "サテンのハイライト",
+      "category": "fabric",
+      "prompt": "satin highlights"
+    },
+    {
+      "slug": "wrinkled-shirt",
+      "label": "しわの寄ったシャツ",
+      "category": "fabric",
+      "prompt": "wrinkled shirt"
+    },
+    {
+      "slug": "slipping-strap",
+      "label": "ずれるストラップ",
+      "category": "fabric",
+      "prompt": "slipping strap"
+    },
+    {
+      "slug": "fabric-in-fingers",
+      "label": "指に挟んだ生地",
+      "category": "fabric",
+      "prompt": "fabric caught between fingers"
+    },
+    {
+      "slug": "translucent-cloth",
+      "label": "半透明の布",
+      "category": "fabric",
+      "prompt": "translucent cloth"
+    },
+    {
+      "slug": "steam-atmosphere",
+      "label": "湯気",
+      "category": "atmosphere",
+      "prompt": "steam in the air"
+    },
+    {
+      "slug": "raindrops-on-skin",
+      "label": "肌の雨粒",
+      "category": "atmosphere",
+      "prompt": "raindrops on skin"
+    },
+    {
+      "slug": "morning-haze",
+      "label": "朝の霞",
+      "category": "atmosphere",
+      "prompt": "morning haze"
+    },
+    {
+      "slug": "night-quiet",
+      "label": "夜の静けさ",
+      "category": "atmosphere",
+      "prompt": "quiet night atmosphere"
+    },
+    {
+      "slug": "incense-smoke",
+      "label": "香の煙",
+      "category": "atmosphere",
+      "prompt": "incense smoke"
+    },
+    {
+      "slug": "city-bokeh",
+      "label": "街のボケ",
+      "category": "atmosphere",
+      "prompt": "city lights bokeh"
+    },
+    {
+      "slug": "moonlight-dust",
+      "label": "月光の塵",
+      "category": "atmosphere",
+      "prompt": "moonlight catching dust in the air"
+    },
+    {
+      "slug": "candle-flicker",
+      "label": "蝋燭の揺れ",
+      "category": "atmosphere",
+      "prompt": "candle flicker"
+    },
+    {
+      "slug": "hotel-neon-spill",
+      "label": "ホテルネオンの漏れ",
+      "category": "atmosphere",
+      "prompt": "hotel neon spill"
+    },
+    {
+      "slug": "onsen-mist",
+      "label": "温泉の霧",
+      "category": "atmosphere",
+      "prompt": "onsen mist"
+    },
+    {
+      "slug": "eye-contact",
+      "label": "アイコンタクト",
+      "category": "nsfw",
+      "prompt": "direct eye contact"
+    },
+    {
+      "slug": "looking-back-mod",
+      "label": "振り返る補助",
+      "category": "atmosphere",
+      "prompt": "looking back over the shoulder"
+    },
+    {
+      "slug": "chromatic-lite",
+      "label": "わずかな色収差",
+      "category": "quality",
+      "prompt": "subtle chromatic aberration"
+    },
+    {
+      "slug": "analog-film",
+      "label": "アナログフィルム",
+      "category": "quality",
+      "prompt": "analog film look"
+    },
+    {
+      "slug": "illustration-highlight",
+      "label": "イラストのハイライト",
+      "category": "quality",
+      "prompt": "crisp illustration highlights"
+    },
+    {
+      "slug": "rim-outline",
+      "label": "輪郭線",
+      "category": "quality",
+      "prompt": "clear rim outline"
+    },
+    {
+      "slug": "subsurface-skin",
+      "label": "肌のサブサーフェス",
+      "category": "quality",
+      "prompt": "subsurface scattering on skin"
+    },
+    {
+      "slug": "nsfw-anatomy-clean",
+      "label": "成人向け解剖の整理",
+      "category": "nsfw",
+      "prompt": "clean adult anatomy, no extra limbs"
+    },
+    {
+      "slug": "soft-shadows",
+      "label": "柔らかい影",
+      "category": "quality",
+      "prompt": "soft shadows"
+    },
+    {
+      "slug": "specular-skin",
+      "label": "肌のスペキュラ",
+      "category": "nsfw",
+      "prompt": "specular highlights on skin"
+    },
+    {
+      "slug": "wet-hair-strands",
+      "label": "濡れた髪の束",
+      "category": "atmosphere",
+      "prompt": "wet hair strands sticking to skin"
+    },
+    {
+      "slug": "kiss-mark",
+      "label": "キスマーク",
+      "category": "nsfw",
+      "prompt": "kiss mark on skin"
+    },
+    {
+      "slug": "hickey-mark",
+      "label": "吸い跡",
+      "category": "nsfw",
+      "prompt": "hickey on the neck"
+    },
+    {
+      "slug": "tousled-hair",
+      "label": "乱れた髪",
+      "category": "atmosphere",
+      "prompt": "tousled hair"
+    },
+    {
+      "slug": "smudged-makeup",
+      "label": "崩れた化粧",
+      "category": "nsfw",
+      "prompt": "slightly smudged makeup"
+    },
+    {
+      "slug": "undone-buttons",
+      "label": "外れたボタン",
+      "category": "fabric",
+      "prompt": "undone buttons"
+    },
+    {
+      "slug": "slipped-sleeve",
+      "label": "落ちた袖",
+      "category": "fabric",
+      "prompt": "sleeve slipped off the shoulder"
+    },
+    {
+      "slug": "visible-strap",
+      "label": "見えるストラップ",
+      "category": "fabric",
+      "prompt": "visible underwear strap"
+    },
+    {
+      "slug": "bare-shoulders",
+      "label": "裸の肩",
+      "category": "anatomy",
+      "prompt": "bare shoulders"
+    },
+    {
+      "slug": "bare-back",
+      "label": "裸の背中",
+      "category": "anatomy",
+      "prompt": "bare back"
+    },
+    {
+      "slug": "inner-thigh",
+      "label": "内腿",
+      "category": "anatomy",
+      "prompt": "inner thigh"
+    },
+    {
+      "slug": "hip-bones",
+      "label": "腰骨",
+      "category": "anatomy",
+      "prompt": "hip bones"
+    },
+    {
+      "slug": "underboob-hint",
+      "label": "アンダーバストの示唆",
+      "category": "nsfw",
+      "prompt": "hint of underboob, adult"
+    },
+    {
+      "slug": "sideboob-hint",
+      "label": "サイドボオブの示唆",
+      "category": "nsfw",
+      "prompt": "hint of sideboob, adult"
+    },
+    {
+      "slug": "cleavage-shadow",
+      "label": "谷間の影",
+      "category": "nsfw",
+      "prompt": "cleavage shadow"
+    },
+    {
+      "slug": "towel-slip",
+      "label": "ずれるタオル",
+      "category": "fabric",
+      "prompt": "towel slipping down"
+    },
+    {
+      "slug": "sheet-cover",
+      "label": "シーツで隠す",
+      "category": "fabric",
+      "prompt": "sheet covering the body"
+    },
+    {
+      "slug": "morning-light-dust",
+      "label": "朝日の塵",
+      "category": "atmosphere",
+      "prompt": "morning light catching dust"
+    },
+    {
+      "slug": "rain-on-window",
+      "label": "窓の雨",
+      "category": "atmosphere",
+      "prompt": "rain on window glass"
+    },
+    {
+      "slug": "fogged-mirror",
+      "label": "曇った鏡",
+      "category": "atmosphere",
+      "prompt": "fogged mirror"
+    },
+    {
+      "slug": "water-droplets",
+      "label": "水滴",
+      "category": "atmosphere",
+      "prompt": "water droplets"
+    },
+    {
+      "slug": "heavy-breathing",
+      "label": "荒い息",
+      "category": "nsfw",
+      "prompt": "heavy breathing"
+    },
+    {
+      "slug": "after-kiss",
+      "label": "キスのあと",
+      "category": "nsfw",
+      "prompt": "after a kiss, wet lips"
+    },
+    {
+      "slug": "intimate-distance",
+      "label": "密着距離",
+      "category": "nsfw",
+      "prompt": "intimate camera distance"
+    },
+    {
+      "slug": "bedroom-clutter",
+      "label": "寝室の散らかり",
+      "category": "atmosphere",
+      "prompt": "bedroom clutter, clothes on the floor"
+    },
+    {
+      "slug": "soft-focus-skin",
+      "label": "肌のソフトフォーカス",
+      "category": "quality",
+      "prompt": "soft focus on skin"
+    },
+    {
+      "slug": "high-contrast-drama",
+      "label": "高コントラスト",
+      "category": "quality",
+      "prompt": "high contrast dramatic lighting"
+    },
+    {
+      "slug": "pastel-palette",
+      "label": "パステルの色",
+      "category": "quality",
+      "prompt": "pastel color palette"
+    },
+    {
+      "slug": "warm-skin-tone",
+      "label": "暖かい肌色",
+      "category": "quality",
+      "prompt": "warm skin tone"
+    },
+    {
+      "slug": "cool-night-tone",
+      "label": "冷たい夜の色",
+      "category": "quality",
+      "prompt": "cool night color tone"
+    },
+    {
+      "slug": "loli",
+      "label": "loli",
+      "category": "body",
+      "prompt": "loli"
+    },
+    {
+      "slug": "flat-chest",
+      "label": "flat chest",
+      "category": "body",
+      "prompt": "flat chest"
+    },
+    {
+      "slug": "nai-loli-flat-chest-15",
+      "label": "1.5::loli, flat chest::",
+      "category": "body",
+      "prompt": "1.5::loli, flat chest::"
+    },
+    {
+      "slug": "shota",
+      "label": "shota",
+      "category": "body",
+      "prompt": "shota"
+    },
+    {
+      "slug": "cum-on-body",
+      "label": "精液が体にかかる",
+      "category": "fluids",
+      "prompt": "cum on body, ejaculation"
+    },
+    {
+      "slug": "cum-in-pussy",
+      "label": "中出しの描写",
+      "category": "fluids",
+      "prompt": "creampie, cum in pussy, cumdrip"
+    },
+    {
+      "slug": "squirt",
+      "label": "潮吹き",
+      "category": "fluids",
+      "prompt": "squirt, female ejaculation"
+    },
+    {
+      "slug": "sweat-and-fluids",
+      "label": "汗と愛液",
+      "category": "fluids",
+      "prompt": "sweat, pussy juice, wet"
+    },
+    {
+      "slug": "ahegao-expression",
+      "label": "アヘ顔",
+      "category": "expression",
+      "prompt": "ahegao, rolling eyes, tongue out"
+    },
+    {
+      "slug": "blush-tears",
+      "label": "涙と赤面",
+      "category": "expression",
+      "prompt": "blush, tears, embarrassed"
+    },
+    {
+      "slug": "source-target-mutual",
+      "label": "NovelAIの役割タグ",
+      "category": "novelai",
+      "prompt": "source# initiating adult, target# receiving adult, mutual# shared motion"
+    }
+  ]
+}

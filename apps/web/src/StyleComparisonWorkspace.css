@@ -1,0 +1,30 @@
+/* Layout only; typography, controls, status and colors come from DESIGN.md tokens. */
+.style-comparison { min-width: 0; width: 100%; display: grid; gap: var(--space-4); }
+.style-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+.style-toolbar > .studio-field { flex: 1 1 12rem; min-width: 0; }
+.style-toolbar > input { flex: 1 1 14rem; min-width: 0; }
+.style-toolbar h2 { margin: 0 auto 0 0; }
+.style-setup { display: grid; gap: var(--space-4); }
+.style-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-2); max-height: 38vh; overflow: auto; }
+.style-pick { display: flex; align-items: center; gap: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-2); }
+.style-pick > label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.style-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; gap: var(--space-4); }
+.style-result { min-width: 0; overflow: hidden; padding: 0; }
+.style-image { aspect-ratio: 1; min-width: 0; background: var(--bg); }
+.style-image .gallery-media { width: 100%; height: 100%; aspect-ratio: auto; }
+.style-image img { width: 100%; height: 100%; object-fit: contain; }
+.style-placeholder { display: grid; place-items: center; width: 100%; height: 100%; color: var(--text-secondary); }
+.style-card-body { display: grid; gap: var(--space-2); padding: var(--space-3); }
+.style-card-body h3, .style-card-body p { margin: 0; overflow-wrap: anywhere; }
+.style-card-actions { display: grid; gap: var(--space-2); }
+.style-card-actions details { min-width: 0; }
+.style-card-actions summary { min-height: 44px; cursor: pointer; display: flex; align-items: center; }
+.style-card-actions details > p { font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; margin-block: var(--space-2); }
+.style-hint { font-size: 0.875rem; color: var(--text-secondary); margin: 0; }
+.style-compare-dialog .studio-dialog, .style-workspace-dialog .studio-dialog { width: min(96vw, 90rem); max-width: 100%; max-height: calc(100dvh - 2rem); }
+.style-compare-dialog, .style-workspace-dialog { padding: var(--space-3); }
+@media (max-width: 600px) {
+  .style-result-grid { grid-template-columns: 1fr; }
+  .style-toolbar > * { max-width: 100%; }
+  .style-picks { grid-template-columns: 1fr; }
+}

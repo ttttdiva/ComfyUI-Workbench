@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-invalidation.schema.json",
+  "title": "Pipeline Downstream Invalidation Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pipeline_run_id",
+    "from_stage",
+    "affected_stage_run_ids",
+    "invalidated_stage_indices",
+    "retained_intermediates",
+    "reason",
+    "invalidation_checksum",
+    "created_at"
+  ],
+  "properties": {
+    "pipeline_run_id": {
+      "type": "string",
+      "pattern": "^prun_[A-Za-z0-9_-]{8,160}$"
+    },
+    "from_stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "affected_stage_run_ids": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "invalidated_stage_indices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      }
+    },
+    "retained_intermediates": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json"
+      }
+    },
+    "reason": {
+      "enum": [
+        "pattern",
+        "composition",
+        "asset",
+        "identity",
+        "character",
+        "polish",
+        "repair",
+        "workflow",
+        "profile",
+        "seed",
+        "upstream_changed",
+        "settings_changed"
+      ]
+    },
+    "invalidation_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-preview.schema.json",
+  "title": "H3 Exact Plain-text Preview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "h3_preview_id",
+    "h3_plan_id",
+    "workspace_id",
+    "project_id",
+    "kind",
+    "output_format",
+    "exact_output",
+    "internal_plan_checksum",
+    "h3_guide_revision_id",
+    "validation_state",
+    "created_at"
+  ],
+  "properties": {
+    "h3_preview_id": {
+      "type": "string",
+      "pattern": "^h3v_[A-Za-z0-9_-]{8,160}$"
+    },
+    "h3_plan_id": {
+      "type": "string",
+      "pattern": "^h3p_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "kind": {
+      "enum": [
+        "h3_base",
+        "h3_reference"
+      ]
+    },
+    "output_format": {
+      "const": "plain_text"
+    },
+    "exact_output": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "not": {
+        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+      }
+    },
+    "internal_plan_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "h3_guide_revision_id": {
+      "type": "string",
+      "pattern": "^h3g_[A-Za-z0-9_-]{8,160}$"
+    },
+    "validation_state": {
+      "enum": [
+        "pending",
+        "valid",
+        "invalid"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

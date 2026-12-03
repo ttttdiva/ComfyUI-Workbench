@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/case-receipt.schema.json",
+  "title": "Case Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_id",
+    "action",
+    "status",
+    "bundle_id",
+    "bundle_digest",
+    "operation_digest",
+    "idempotency_key",
+    "workspace_id",
+    "project_id",
+    "principal_id",
+    "imported_record_ids",
+    "parent_receipt_id",
+    "created_at"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^crec_[A-Za-z0-9_-]{8,160}$"
+    },
+    "action": {
+      "enum": [
+        "confirm",
+        "rollback"
+      ]
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "rolled_back"
+      ]
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^bun_[A-Za-z0-9_-]{8,160}$"
+    },
+    "bundle_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operation_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principal_id": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "imported_record_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^cimp_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "parent_receipt_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^crec_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "confirm"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "confirmed"
+          },
+          "parent_receipt_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "rollback"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "rolled_back"
+          },
+          "parent_receipt_id": {
+            "type": "string",
+            "pattern": "^crec_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    }
+  ]
+}

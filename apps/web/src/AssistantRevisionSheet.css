@@ -1,0 +1,20 @@
+/* The Prompt LLM menu is rendered through a portal, so scope this treatment
+ * to the popup class supplied by AssistantRevisionSheet rather than relying
+ * on a sheet descendant selector or changing the shared SelectMenu contract. */
+.assistant-prompt-llm-menu .studio-select-menu-item[data-disabled] {
+  opacity: .88;
+  color: var(--text-primary);
+}
+
+.assistant-prompt-llm-menu .studio-select-menu-item[data-disabled] .studio-select-menu-item-copy > span {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.assistant-prompt-llm-menu .studio-select-menu-item[data-disabled] .studio-select-menu-item-copy small {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-run.schema.json",
+  "title": "Three-stage Pipeline Run Aggregate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pipeline_run_id",
+    "run_id",
+    "pipeline_id",
+    "workspace_id",
+    "project_id",
+    "identity_source",
+    "identity_binding",
+    "status",
+    "stage_runs",
+    "parent_run_id",
+    "invalidation_from_stage",
+    "invalidated_stage_indices",
+    "idempotency_key",
+    "request_checksum",
+    "seed",
+    "settings",
+    "cancel_requested",
+    "final_output_ref",
+    "created_at"
+  ],
+  "properties": {
+    "pipeline_run_id": {
+      "type": "string",
+      "pattern": "^prun_[A-Za-z0-9_-]{8,160}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "pipeline_id": {
+      "type": "string",
+      "pattern": "^pip_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "identity_source": {
+      "$ref": "https://generation-studio.local/contracts/pipeline-identity-source.schema.json"
+    },
+    "identity_binding": {
+      "$ref": "https://generation-studio.local/contracts/pipeline-identity-binding.schema.json"
+    },
+    "style_binding": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-binding.schema.json#/$defs/styleBinding"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "quarantined"
+      ]
+    },
+    "stage_runs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/pipeline-stage-run.schema.json"
+      }
+    },
+    "parent_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "invalidation_from_stage": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "invalidated_stage_indices": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "request_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "settings": {
+      "$ref": "https://generation-studio.local/contracts/pipeline-settings.schema.json"
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "final_output_ref": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

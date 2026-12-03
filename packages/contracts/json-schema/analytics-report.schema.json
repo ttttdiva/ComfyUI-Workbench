@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/analytics-report.schema.json",
+  "title": "Analytics Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "definition_version",
+    "accepted_denominator_definition",
+    "query_digest",
+    "as_of",
+    "sample_size",
+    "status_buckets",
+    "rollups"
+  ],
+  "properties": {
+    "definition_version": {
+      "const": "analytics.v1"
+    },
+    "accepted_denominator_definition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "query_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sample_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status_buckets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "succeeded",
+        "failed",
+        "cancelled",
+        "quarantined"
+      ],
+      "properties": {
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cancelled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantined": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "rollups": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/analytics-rollup.schema.json"
+      }
+    }
+  }
+}

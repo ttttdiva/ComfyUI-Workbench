@@ -1,0 +1,2092 @@
+{
+ "schema": "tag-dictionary-starter/v1",
+ "description": "Small hand-authored starter set. Import a full tag CSV locally for broad coverage.",
+ "entries": [
+  {
+   "name": "masterpiece",
+   "category": "quality",
+   "ja_aliases": [
+    "傑作"
+   ],
+   "aliases": [],
+   "related": [
+    "best_quality",
+    "amazing_quality",
+    "very_aesthetic"
+   ]
+  },
+  {
+   "name": "best_quality",
+   "category": "quality",
+   "ja_aliases": [
+    "最高品質"
+   ],
+   "aliases": [],
+   "related": [
+    "masterpiece",
+    "amazing_quality",
+    "absurdres"
+   ]
+  },
+  {
+   "name": "amazing_quality",
+   "category": "quality",
+   "ja_aliases": [
+    "素晴らしい品質"
+   ],
+   "aliases": [],
+   "related": [
+    "masterpiece",
+    "best_quality"
+   ]
+  },
+  {
+   "name": "very_aesthetic",
+   "category": "quality",
+   "ja_aliases": [
+    "高い美観"
+   ],
+   "aliases": [],
+   "related": [
+    "masterpiece",
+    "best_quality"
+   ]
+  },
+  {
+   "name": "absurdres",
+   "category": "meta",
+   "ja_aliases": [
+    "超高解像度"
+   ],
+   "aliases": [
+    "absurd_res"
+   ],
+   "related": [
+    "highres",
+    "best_quality"
+   ]
+  },
+  {
+   "name": "highres",
+   "category": "meta",
+   "ja_aliases": [
+    "高解像度"
+   ],
+   "aliases": [
+    "high_res"
+   ],
+   "related": [
+    "absurdres"
+   ]
+  },
+  {
+   "name": "worst_quality",
+   "category": "quality",
+   "ja_aliases": [
+    "最低品質"
+   ],
+   "aliases": [],
+   "related": [
+    "low_quality",
+    "bad_anatomy",
+    "jpeg_artifacts"
+   ]
+  },
+  {
+   "name": "low_quality",
+   "category": "quality",
+   "ja_aliases": [
+    "低品質"
+   ],
+   "aliases": [],
+   "related": [
+    "worst_quality",
+    "blurry"
+   ]
+  },
+  {
+   "name": "bad_anatomy",
+   "category": "general",
+   "ja_aliases": [
+    "崩れた人体"
+   ],
+   "aliases": [],
+   "related": [
+    "bad_hands",
+    "extra_fingers",
+    "worst_quality"
+   ]
+  },
+  {
+   "name": "bad_hands",
+   "category": "general",
+   "ja_aliases": [
+    "崩れた手"
+   ],
+   "aliases": [],
+   "related": [
+    "extra_fingers",
+    "missing_fingers",
+    "bad_anatomy"
+   ]
+  },
+  {
+   "name": "extra_fingers",
+   "category": "general",
+   "ja_aliases": [
+    "指が多い"
+   ],
+   "aliases": [],
+   "related": [
+    "bad_hands",
+    "missing_fingers"
+   ]
+  },
+  {
+   "name": "missing_fingers",
+   "category": "general",
+   "ja_aliases": [
+    "指が足りない"
+   ],
+   "aliases": [],
+   "related": [
+    "bad_hands",
+    "extra_fingers"
+   ]
+  },
+  {
+   "name": "jpeg_artifacts",
+   "category": "meta",
+   "ja_aliases": [
+    "JPEGノイズ"
+   ],
+   "aliases": [],
+   "related": [
+    "blurry",
+    "low_quality"
+   ]
+  },
+  {
+   "name": "blurry",
+   "category": "general",
+   "ja_aliases": [
+    "ぼやけ"
+   ],
+   "aliases": [],
+   "related": [
+    "depth_of_field",
+    "low_quality"
+   ]
+  },
+  {
+   "name": "watermark",
+   "category": "meta",
+   "ja_aliases": [
+    "透かし"
+   ],
+   "aliases": [],
+   "related": [
+    "signature",
+    "text"
+   ]
+  },
+  {
+   "name": "signature",
+   "category": "meta",
+   "ja_aliases": [
+    "署名",
+    "サイン"
+   ],
+   "aliases": [],
+   "related": [
+    "watermark",
+    "artist_name"
+   ]
+  },
+  {
+   "name": "text",
+   "category": "general",
+   "ja_aliases": [
+    "文字"
+   ],
+   "aliases": [],
+   "related": [
+    "watermark",
+    "speech_bubble"
+   ]
+  },
+  {
+   "name": "1girl",
+   "category": "general",
+   "ja_aliases": [
+    "女の子1人",
+    "少女1人"
+   ],
+   "aliases": [
+    "one_girl"
+   ],
+   "related": [
+    "solo",
+    "2girls",
+    "looking_at_viewer"
+   ]
+  },
+  {
+   "name": "1boy",
+   "category": "general",
+   "ja_aliases": [
+    "男の子1人",
+    "少年1人"
+   ],
+   "aliases": [
+    "one_boy"
+   ],
+   "related": [
+    "solo",
+    "2boys"
+   ]
+  },
+  {
+   "name": "2girls",
+   "category": "general",
+   "ja_aliases": [
+    "女の子2人"
+   ],
+   "aliases": [],
+   "related": [
+    "multiple_girls",
+    "1girl",
+    "yuri"
+   ]
+  },
+  {
+   "name": "2boys",
+   "category": "general",
+   "ja_aliases": [
+    "男の子2人"
+   ],
+   "aliases": [],
+   "related": [
+    "multiple_boys",
+    "1boy"
+   ]
+  },
+  {
+   "name": "multiple_girls",
+   "category": "general",
+   "ja_aliases": [
+    "複数の女の子"
+   ],
+   "aliases": [],
+   "related": [
+    "2girls",
+    "3girls"
+   ]
+  },
+  {
+   "name": "3girls",
+   "category": "general",
+   "ja_aliases": [
+    "女の子3人"
+   ],
+   "aliases": [],
+   "related": [
+    "multiple_girls"
+   ]
+  },
+  {
+   "name": "solo",
+   "category": "general",
+   "ja_aliases": [
+    "ソロ",
+    "単独"
+   ],
+   "aliases": [],
+   "related": [
+    "1girl",
+    "1boy",
+    "looking_at_viewer"
+   ]
+  },
+  {
+   "name": "looking_at_viewer",
+   "category": "general",
+   "ja_aliases": [
+    "カメラ目線",
+    "こちらを見る"
+   ],
+   "aliases": [
+    "eye_contact"
+   ],
+   "related": [
+    "smile",
+    "upper_body",
+    "solo"
+   ]
+  },
+  {
+   "name": "looking_away",
+   "category": "general",
+   "ja_aliases": [
+    "よそ見"
+   ],
+   "aliases": [],
+   "related": [
+    "looking_to_the_side",
+    "profile"
+   ]
+  },
+  {
+   "name": "looking_back",
+   "category": "general",
+   "ja_aliases": [
+    "振り返る"
+   ],
+   "aliases": [],
+   "related": [
+    "from_behind",
+    "over_shoulder"
+   ]
+  },
+  {
+   "name": "smile",
+   "category": "general",
+   "ja_aliases": [
+    "笑顔",
+    "微笑み"
+   ],
+   "aliases": [
+    "smiling"
+   ],
+   "related": [
+    "open_mouth",
+    "closed_eyes",
+    "blush",
+    "happy"
+   ]
+  },
+  {
+   "name": "open_mouth",
+   "category": "general",
+   "ja_aliases": [
+    "口を開ける"
+   ],
+   "aliases": [
+    "mouth_open"
+   ],
+   "related": [
+    "smile",
+    ":d",
+    "teeth"
+   ]
+  },
+  {
+   "name": "closed_mouth",
+   "category": "general",
+   "ja_aliases": [
+    "口を閉じる"
+   ],
+   "aliases": [],
+   "related": [
+    "smile",
+    "expressionless"
+   ]
+  },
+  {
+   "name": "blush",
+   "category": "general",
+   "ja_aliases": [
+    "赤面",
+    "照れ"
+   ],
+   "aliases": [
+    "blushing"
+   ],
+   "related": [
+    "smile",
+    "embarrassed",
+    "nose_blush"
+   ]
+  },
+  {
+   "name": "embarrassed",
+   "category": "general",
+   "ja_aliases": [
+    "恥ずかしい"
+   ],
+   "aliases": [],
+   "related": [
+    "blush",
+    "looking_away"
+   ]
+  },
+  {
+   "name": "closed_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "目を閉じる"
+   ],
+   "aliases": [
+    "eyes_closed"
+   ],
+   "related": [
+    "smile",
+    "sleeping"
+   ]
+  },
+  {
+   "name": "crying",
+   "category": "general",
+   "ja_aliases": [
+    "泣く"
+   ],
+   "aliases": [],
+   "related": [
+    "tears",
+    "sad"
+   ]
+  },
+  {
+   "name": "tears",
+   "category": "general",
+   "ja_aliases": [
+    "涙"
+   ],
+   "aliases": [],
+   "related": [
+    "crying",
+    "sad"
+   ]
+  },
+  {
+   "name": "angry",
+   "category": "general",
+   "ja_aliases": [
+    "怒り"
+   ],
+   "aliases": [],
+   "related": [
+    "frown",
+    "v-shaped_eyebrows"
+   ]
+  },
+  {
+   "name": "sad",
+   "category": "general",
+   "ja_aliases": [
+    "悲しい"
+   ],
+   "aliases": [],
+   "related": [
+    "tears",
+    "frown"
+   ]
+  },
+  {
+   "name": "surprised",
+   "category": "general",
+   "ja_aliases": [
+    "驚き"
+   ],
+   "aliases": [],
+   "related": [
+    "open_mouth",
+    "wide-eyed"
+   ]
+  },
+  {
+   "name": "expressionless",
+   "category": "general",
+   "ja_aliases": [
+    "無表情"
+   ],
+   "aliases": [],
+   "related": [
+    "closed_mouth",
+    "jitome"
+   ]
+  },
+  {
+   "name": "jitome",
+   "category": "general",
+   "ja_aliases": [
+    "ジト目"
+   ],
+   "aliases": [],
+   "related": [
+    "expressionless",
+    "half-closed_eyes"
+   ]
+  },
+  {
+   "name": "wink",
+   "category": "general",
+   "ja_aliases": [
+    "ウインク"
+   ],
+   "aliases": [
+    "one_eye_closed"
+   ],
+   "related": [
+    "smile",
+    "v"
+   ]
+  },
+  {
+   "name": ":d",
+   "category": "general",
+   "ja_aliases": [
+    "満面の笑み"
+   ],
+   "aliases": [
+    ":D"
+   ],
+   "related": [
+    "smile",
+    "open_mouth"
+   ]
+  },
+  {
+   "name": ">_<",
+   "category": "general",
+   "ja_aliases": [
+    "><顔"
+   ],
+   "aliases": [],
+   "related": [
+    "closed_eyes",
+    "embarrassed"
+   ]
+  },
+  {
+   "name": "long_hair",
+   "category": "general",
+   "ja_aliases": [
+    "ロングヘア",
+    "長髪"
+   ],
+   "aliases": [],
+   "related": [
+    "very_long_hair",
+    "straight_hair",
+    "bangs"
+   ]
+  },
+  {
+   "name": "very_long_hair",
+   "category": "general",
+   "ja_aliases": [
+    "超ロングヘア"
+   ],
+   "aliases": [],
+   "related": [
+    "long_hair",
+    "absurdly_long_hair"
+   ]
+  },
+  {
+   "name": "short_hair",
+   "category": "general",
+   "ja_aliases": [
+    "ショートヘア",
+    "短髪"
+   ],
+   "aliases": [],
+   "related": [
+    "bob_cut",
+    "bangs"
+   ]
+  },
+  {
+   "name": "medium_hair",
+   "category": "general",
+   "ja_aliases": [
+    "ミディアムヘア"
+   ],
+   "aliases": [],
+   "related": [
+    "long_hair",
+    "short_hair"
+   ]
+  },
+  {
+   "name": "bob_cut",
+   "category": "general",
+   "ja_aliases": [
+    "ボブカット"
+   ],
+   "aliases": [],
+   "related": [
+    "short_hair",
+    "bangs"
+   ]
+  },
+  {
+   "name": "ponytail",
+   "category": "general",
+   "ja_aliases": [
+    "ポニーテール"
+   ],
+   "aliases": [],
+   "related": [
+    "high_ponytail",
+    "hair_ribbon",
+    "sidelocks"
+   ]
+  },
+  {
+   "name": "twintails",
+   "category": "general",
+   "ja_aliases": [
+    "ツインテール"
+   ],
+   "aliases": [
+    "twin_tails"
+   ],
+   "related": [
+    "hair_ribbon",
+    "hair_bow",
+    "long_hair"
+   ]
+  },
+  {
+   "name": "braid",
+   "category": "general",
+   "ja_aliases": [
+    "三つ編み"
+   ],
+   "aliases": [],
+   "related": [
+    "single_braid",
+    "twin_braids",
+    "french_braid"
+   ]
+  },
+  {
+   "name": "bangs",
+   "category": "general",
+   "ja_aliases": [
+    "前髪"
+   ],
+   "aliases": [
+    "fringe"
+   ],
+   "related": [
+    "blunt_bangs",
+    "swept_bangs",
+    "hair_between_eyes"
+   ]
+  },
+  {
+   "name": "blunt_bangs",
+   "category": "general",
+   "ja_aliases": [
+    "ぱっつん前髪"
+   ],
+   "aliases": [],
+   "related": [
+    "bangs",
+    "hime_cut"
+   ]
+  },
+  {
+   "name": "ahoge",
+   "category": "general",
+   "ja_aliases": [
+    "アホ毛"
+   ],
+   "aliases": [],
+   "related": [
+    "hair_between_eyes",
+    "bangs"
+   ]
+  },
+  {
+   "name": "black_hair",
+   "category": "general",
+   "ja_aliases": [
+    "黒髪"
+   ],
+   "aliases": [],
+   "related": [
+    "long_hair",
+    "brown_eyes"
+   ]
+  },
+  {
+   "name": "brown_hair",
+   "category": "general",
+   "ja_aliases": [
+    "茶髪"
+   ],
+   "aliases": [],
+   "related": [
+    "brown_eyes"
+   ]
+  },
+  {
+   "name": "blonde_hair",
+   "category": "general",
+   "ja_aliases": [
+    "金髪"
+   ],
+   "aliases": [
+    "yellow_hair"
+   ],
+   "related": [
+    "blue_eyes",
+    "long_hair"
+   ]
+  },
+  {
+   "name": "silver_hair",
+   "category": "general",
+   "ja_aliases": [
+    "銀髪"
+   ],
+   "aliases": [
+    "grey_hair"
+   ],
+   "related": [
+    "white_hair",
+    "red_eyes"
+   ]
+  },
+  {
+   "name": "white_hair",
+   "category": "general",
+   "ja_aliases": [
+    "白髪"
+   ],
+   "aliases": [],
+   "related": [
+    "silver_hair",
+    "red_eyes"
+   ]
+  },
+  {
+   "name": "blue_hair",
+   "category": "general",
+   "ja_aliases": [
+    "青髪"
+   ],
+   "aliases": [],
+   "related": [
+    "blue_eyes",
+    "long_hair"
+   ]
+  },
+  {
+   "name": "pink_hair",
+   "category": "general",
+   "ja_aliases": [
+    "ピンク髪",
+    "桃色の髪"
+   ],
+   "aliases": [],
+   "related": [
+    "pink_eyes",
+    "twintails"
+   ]
+  },
+  {
+   "name": "red_hair",
+   "category": "general",
+   "ja_aliases": [
+    "赤髪"
+   ],
+   "aliases": [],
+   "related": [
+    "red_eyes",
+    "green_eyes"
+   ]
+  },
+  {
+   "name": "purple_hair",
+   "category": "general",
+   "ja_aliases": [
+    "紫髪"
+   ],
+   "aliases": [],
+   "related": [
+    "purple_eyes"
+   ]
+  },
+  {
+   "name": "green_hair",
+   "category": "general",
+   "ja_aliases": [
+    "緑髪"
+   ],
+   "aliases": [],
+   "related": [
+    "green_eyes"
+   ]
+  },
+  {
+   "name": "multicolored_hair",
+   "category": "general",
+   "ja_aliases": [
+    "メッシュ",
+    "多色の髪"
+   ],
+   "aliases": [],
+   "related": [
+    "streaked_hair",
+    "gradient_hair"
+   ]
+  },
+  {
+   "name": "blue_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "青い目",
+    "碧眼"
+   ],
+   "aliases": [],
+   "related": [
+    "blonde_hair",
+    "blue_hair"
+   ]
+  },
+  {
+   "name": "red_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "赤い目",
+    "赤目"
+   ],
+   "aliases": [],
+   "related": [
+    "white_hair",
+    "silver_hair"
+   ]
+  },
+  {
+   "name": "green_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "緑の目"
+   ],
+   "aliases": [],
+   "related": [
+    "red_hair"
+   ]
+  },
+  {
+   "name": "brown_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "茶色の目"
+   ],
+   "aliases": [],
+   "related": [
+    "brown_hair",
+    "black_hair"
+   ]
+  },
+  {
+   "name": "purple_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "紫の目"
+   ],
+   "aliases": [],
+   "related": [
+    "purple_hair"
+   ]
+  },
+  {
+   "name": "yellow_eyes",
+   "category": "general",
+   "ja_aliases": [
+    "黄色い目",
+    "金眼"
+   ],
+   "aliases": [],
+   "related": [
+    "slit_pupils"
+   ]
+  },
+  {
+   "name": "heterochromia",
+   "category": "general",
+   "ja_aliases": [
+    "オッドアイ"
+   ],
+   "aliases": [],
+   "related": [
+    "blue_eyes",
+    "red_eyes"
+   ]
+  },
+  {
+   "name": "hair_ornament",
+   "category": "general",
+   "ja_aliases": [
+    "髪飾り"
+   ],
+   "aliases": [],
+   "related": [
+    "hairclip",
+    "hair_flower",
+    "hair_ribbon"
+   ]
+  },
+  {
+   "name": "hair_ribbon",
+   "category": "general",
+   "ja_aliases": [
+    "髪のリボン"
+   ],
+   "aliases": [],
+   "related": [
+    "ribbon",
+    "twintails",
+    "ponytail"
+   ]
+  },
+  {
+   "name": "hair_bow",
+   "category": "general",
+   "ja_aliases": [
+    "髪のリボン結び"
+   ],
+   "aliases": [],
+   "related": [
+    "bow",
+    "twintails"
+   ]
+  },
+  {
+   "name": "hairband",
+   "category": "general",
+   "ja_aliases": [
+    "カチューシャ",
+    "ヘアバンド"
+   ],
+   "aliases": [],
+   "related": [
+    "hair_ornament"
+   ]
+  },
+  {
+   "name": "animal_ears",
+   "category": "general",
+   "ja_aliases": [
+    "獣耳",
+    "ケモミミ"
+   ],
+   "aliases": [],
+   "related": [
+    "cat_ears",
+    "fox_ears",
+    "tail"
+   ]
+  },
+  {
+   "name": "cat_ears",
+   "category": "general",
+   "ja_aliases": [
+    "猫耳"
+   ],
+   "aliases": [],
+   "related": [
+    "animal_ears",
+    "cat_tail"
+   ]
+  },
+  {
+   "name": "fox_ears",
+   "category": "general",
+   "ja_aliases": [
+    "狐耳"
+   ],
+   "aliases": [],
+   "related": [
+    "animal_ears",
+    "fox_tail"
+   ]
+  },
+  {
+   "name": "tail",
+   "category": "general",
+   "ja_aliases": [
+    "尻尾"
+   ],
+   "aliases": [],
+   "related": [
+    "animal_ears"
+   ]
+  },
+  {
+   "name": "glasses",
+   "category": "general",
+   "ja_aliases": [
+    "眼鏡",
+    "メガネ"
+   ],
+   "aliases": [],
+   "related": [
+    "round_eyewear",
+    "semi-rimless_eyewear"
+   ]
+  },
+  {
+   "name": "school_uniform",
+   "category": "general",
+   "ja_aliases": [
+    "制服",
+    "学生服"
+   ],
+   "aliases": [],
+   "related": [
+    "serafuku",
+    "pleated_skirt",
+    "necktie"
+   ]
+  },
+  {
+   "name": "serafuku",
+   "category": "general",
+   "ja_aliases": [
+    "セーラー服"
+   ],
+   "aliases": [
+    "sailor_uniform"
+   ],
+   "related": [
+    "sailor_collar",
+    "neckerchief",
+    "pleated_skirt"
+   ]
+  },
+  {
+   "name": "blazer",
+   "category": "general",
+   "ja_aliases": [
+    "ブレザー"
+   ],
+   "aliases": [],
+   "related": [
+    "school_uniform",
+    "necktie"
+   ]
+  },
+  {
+   "name": "shirt",
+   "category": "general",
+   "ja_aliases": [
+    "シャツ"
+   ],
+   "aliases": [],
+   "related": [
+    "white_shirt",
+    "collared_shirt"
+   ]
+  },
+  {
+   "name": "white_shirt",
+   "category": "general",
+   "ja_aliases": [
+    "白シャツ"
+   ],
+   "aliases": [],
+   "related": [
+    "collared_shirt",
+    "shirt"
+   ]
+  },
+  {
+   "name": "dress",
+   "category": "general",
+   "ja_aliases": [
+    "ドレス",
+    "ワンピース"
+   ],
+   "aliases": [],
+   "related": [
+    "white_dress",
+    "frills",
+    "sleeveless_dress"
+   ]
+  },
+  {
+   "name": "skirt",
+   "category": "general",
+   "ja_aliases": [
+    "スカート"
+   ],
+   "aliases": [],
+   "related": [
+    "pleated_skirt",
+    "miniskirt"
+   ]
+  },
+  {
+   "name": "pleated_skirt",
+   "category": "general",
+   "ja_aliases": [
+    "プリーツスカート"
+   ],
+   "aliases": [],
+   "related": [
+    "school_uniform",
+    "miniskirt"
+   ]
+  },
+  {
+   "name": "thighhighs",
+   "category": "general",
+   "ja_aliases": [
+    "ニーハイ",
+    "サイハイ"
+   ],
+   "aliases": [],
+   "related": [
+    "zettai_ryouiki",
+    "black_thighhighs"
+   ]
+  },
+  {
+   "name": "pantyhose",
+   "category": "general",
+   "ja_aliases": [
+    "パンスト",
+    "タイツ"
+   ],
+   "aliases": [],
+   "related": [
+    "black_pantyhose"
+   ]
+  },
+  {
+   "name": "kimono",
+   "category": "general",
+   "ja_aliases": [
+    "着物"
+   ],
+   "aliases": [],
+   "related": [
+    "yukata",
+    "obi",
+    "floral_print"
+   ]
+  },
+  {
+   "name": "yukata",
+   "category": "general",
+   "ja_aliases": [
+    "浴衣"
+   ],
+   "aliases": [],
+   "related": [
+    "kimono",
+    "festival"
+   ]
+  },
+  {
+   "name": "maid",
+   "category": "general",
+   "ja_aliases": [
+    "メイド"
+   ],
+   "aliases": [],
+   "related": [
+    "maid_headdress",
+    "apron",
+    "frills"
+   ]
+  },
+  {
+   "name": "swimsuit",
+   "category": "general",
+   "ja_aliases": [
+    "水着"
+   ],
+   "aliases": [],
+   "related": [
+    "bikini",
+    "one-piece_swimsuit",
+    "beach"
+   ]
+  },
+  {
+   "name": "bikini",
+   "category": "general",
+   "ja_aliases": [
+    "ビキニ"
+   ],
+   "aliases": [],
+   "related": [
+    "swimsuit",
+    "beach"
+   ]
+  },
+  {
+   "name": "hoodie",
+   "category": "general",
+   "ja_aliases": [
+    "パーカー"
+   ],
+   "aliases": [],
+   "related": [
+    "hood",
+    "casual"
+   ]
+  },
+  {
+   "name": "jacket",
+   "category": "general",
+   "ja_aliases": [
+    "ジャケット"
+   ],
+   "aliases": [],
+   "related": [
+    "open_jacket",
+    "coat"
+   ]
+  },
+  {
+   "name": "gloves",
+   "category": "general",
+   "ja_aliases": [
+    "手袋"
+   ],
+   "aliases": [],
+   "related": [
+    "white_gloves",
+    "black_gloves",
+    "fingerless_gloves"
+   ]
+  },
+  {
+   "name": "hat",
+   "category": "general",
+   "ja_aliases": [
+    "帽子"
+   ],
+   "aliases": [],
+   "related": [
+    "witch_hat",
+    "beret",
+    "sun_hat"
+   ]
+  },
+  {
+   "name": "standing",
+   "category": "general",
+   "ja_aliases": [
+    "立ち"
+   ],
+   "aliases": [],
+   "related": [
+    "full_body",
+    "contrapposto"
+   ]
+  },
+  {
+   "name": "sitting",
+   "category": "general",
+   "ja_aliases": [
+    "座る"
+   ],
+   "aliases": [
+    "seated"
+   ],
+   "related": [
+    "on_chair",
+    "crossed_legs",
+    "seiza"
+   ]
+  },
+  {
+   "name": "lying",
+   "category": "general",
+   "ja_aliases": [
+    "寝そべる"
+   ],
+   "aliases": [
+    "lying_down"
+   ],
+   "related": [
+    "on_back",
+    "on_stomach",
+    "on_bed"
+   ]
+  },
+  {
+   "name": "kneeling",
+   "category": "general",
+   "ja_aliases": [
+    "膝立ち",
+    "ひざまずく"
+   ],
+   "aliases": [],
+   "related": [
+    "on_knees",
+    "seiza"
+   ]
+  },
+  {
+   "name": "squatting",
+   "category": "general",
+   "ja_aliases": [
+    "しゃがむ"
+   ],
+   "aliases": [],
+   "related": [
+    "knees_up"
+   ]
+  },
+  {
+   "name": "walking",
+   "category": "general",
+   "ja_aliases": [
+    "歩く"
+   ],
+   "aliases": [],
+   "related": [
+    "running",
+    "outdoors"
+   ]
+  },
+  {
+   "name": "running",
+   "category": "general",
+   "ja_aliases": [
+    "走る"
+   ],
+   "aliases": [],
+   "related": [
+    "motion_lines",
+    "walking"
+   ]
+  },
+  {
+   "name": "arms_up",
+   "category": "general",
+   "ja_aliases": [
+    "両手を上げる"
+   ],
+   "aliases": [],
+   "related": [
+    "stretching",
+    "arms_behind_head"
+   ]
+  },
+  {
+   "name": "arms_behind_back",
+   "category": "general",
+   "ja_aliases": [
+    "後ろ手"
+   ],
+   "aliases": [],
+   "related": [
+    "standing",
+    "looking_at_viewer"
+   ]
+  },
+  {
+   "name": "hand_on_hip",
+   "category": "general",
+   "ja_aliases": [
+    "腰に手"
+   ],
+   "aliases": [],
+   "related": [
+    "standing",
+    "smug"
+   ]
+  },
+  {
+   "name": "peace_sign",
+   "category": "general",
+   "ja_aliases": [
+    "ピースサイン"
+   ],
+   "aliases": [
+    "v"
+   ],
+   "related": [
+    "smile",
+    "wink"
+   ]
+  },
+  {
+   "name": "outstretched_arm",
+   "category": "general",
+   "ja_aliases": [
+    "手を伸ばす"
+   ],
+   "aliases": [],
+   "related": [
+    "reaching_towards_viewer",
+    "pov"
+   ]
+  },
+  {
+   "name": "upper_body",
+   "category": "general",
+   "ja_aliases": [
+    "上半身"
+   ],
+   "aliases": [
+    "bust_shot"
+   ],
+   "related": [
+    "portrait",
+    "looking_at_viewer"
+   ]
+  },
+  {
+   "name": "cowboy_shot",
+   "category": "general",
+   "ja_aliases": [
+    "カウボーイショット",
+    "膝上"
+   ],
+   "aliases": [],
+   "related": [
+    "standing",
+    "upper_body"
+   ]
+  },
+  {
+   "name": "full_body",
+   "category": "general",
+   "ja_aliases": [
+    "全身"
+   ],
+   "aliases": [
+    "whole_body"
+   ],
+   "related": [
+    "standing",
+    "shoes"
+   ]
+  },
+  {
+   "name": "portrait",
+   "category": "general",
+   "ja_aliases": [
+    "ポートレート",
+    "顔アップ"
+   ],
+   "aliases": [
+    "face_focus"
+   ],
+   "related": [
+    "close-up",
+    "upper_body"
+   ]
+  },
+  {
+   "name": "close-up",
+   "category": "general",
+   "ja_aliases": [
+    "クローズアップ"
+   ],
+   "aliases": [
+    "closeup"
+   ],
+   "related": [
+    "portrait",
+    "face"
+   ]
+  },
+  {
+   "name": "from_above",
+   "category": "general",
+   "ja_aliases": [
+    "俯瞰",
+    "上から"
+   ],
+   "aliases": [
+    "high_angle"
+   ],
+   "related": [
+    "from_below",
+    "looking_up"
+   ]
+  },
+  {
+   "name": "from_below",
+   "category": "general",
+   "ja_aliases": [
+    "煽り",
+    "下から"
+   ],
+   "aliases": [
+    "low_angle"
+   ],
+   "related": [
+    "from_above",
+    "looking_down"
+   ]
+  },
+  {
+   "name": "from_side",
+   "category": "general",
+   "ja_aliases": [
+    "横から"
+   ],
+   "aliases": [
+    "side_view"
+   ],
+   "related": [
+    "profile"
+   ]
+  },
+  {
+   "name": "from_behind",
+   "category": "general",
+   "ja_aliases": [
+    "後ろから",
+    "背後"
+   ],
+   "aliases": [
+    "back_view"
+   ],
+   "related": [
+    "looking_back"
+   ]
+  },
+  {
+   "name": "dutch_angle",
+   "category": "general",
+   "ja_aliases": [
+    "ダッチアングル",
+    "斜め構図"
+   ],
+   "aliases": [],
+   "related": [
+    "dynamic_angle"
+   ]
+  },
+  {
+   "name": "pov",
+   "category": "general",
+   "ja_aliases": [
+    "主観視点",
+    "POV"
+   ],
+   "aliases": [],
+   "related": [
+    "outstretched_arm",
+    "looking_at_viewer"
+   ]
+  },
+  {
+   "name": "depth_of_field",
+   "category": "general",
+   "ja_aliases": [
+    "被写界深度",
+    "ボケ"
+   ],
+   "aliases": [],
+   "related": [
+    "blurry_background",
+    "bokeh"
+   ]
+  },
+  {
+   "name": "simple_background",
+   "category": "general",
+   "ja_aliases": [
+    "シンプル背景"
+   ],
+   "aliases": [],
+   "related": [
+    "white_background",
+    "grey_background"
+   ]
+  },
+  {
+   "name": "white_background",
+   "category": "general",
+   "ja_aliases": [
+    "白背景"
+   ],
+   "aliases": [],
+   "related": [
+    "simple_background"
+   ]
+  },
+  {
+   "name": "outdoors",
+   "category": "general",
+   "ja_aliases": [
+    "屋外"
+   ],
+   "aliases": [],
+   "related": [
+    "sky",
+    "day",
+    "tree"
+   ]
+  },
+  {
+   "name": "indoors",
+   "category": "general",
+   "ja_aliases": [
+    "屋内"
+   ],
+   "aliases": [],
+   "related": [
+    "bedroom",
+    "classroom",
+    "window"
+   ]
+  },
+  {
+   "name": "sky",
+   "category": "general",
+   "ja_aliases": [
+    "空"
+   ],
+   "aliases": [],
+   "related": [
+    "cloud",
+    "blue_sky",
+    "outdoors"
+   ]
+  },
+  {
+   "name": "cloud",
+   "category": "general",
+   "ja_aliases": [
+    "雲"
+   ],
+   "aliases": [],
+   "related": [
+    "sky",
+    "blue_sky"
+   ]
+  },
+  {
+   "name": "night",
+   "category": "general",
+   "ja_aliases": [
+    "夜"
+   ],
+   "aliases": [],
+   "related": [
+    "night_sky",
+    "moon",
+    "starry_sky"
+   ]
+  },
+  {
+   "name": "night_sky",
+   "category": "general",
+   "ja_aliases": [
+    "夜空"
+   ],
+   "aliases": [],
+   "related": [
+    "starry_sky",
+    "moon",
+    "night"
+   ]
+  },
+  {
+   "name": "sunset",
+   "category": "general",
+   "ja_aliases": [
+    "夕焼け",
+    "夕暮れ"
+   ],
+   "aliases": [],
+   "related": [
+    "orange_sky",
+    "evening"
+   ]
+  },
+  {
+   "name": "day",
+   "category": "general",
+   "ja_aliases": [
+    "昼"
+   ],
+   "aliases": [],
+   "related": [
+    "sky",
+    "sunlight"
+   ]
+  },
+  {
+   "name": "rain",
+   "category": "general",
+   "ja_aliases": [
+    "雨"
+   ],
+   "aliases": [],
+   "related": [
+    "umbrella",
+    "wet"
+   ]
+  },
+  {
+   "name": "snow",
+   "category": "general",
+   "ja_aliases": [
+    "雪"
+   ],
+   "aliases": [],
+   "related": [
+    "winter",
+    "snowing"
+   ]
+  },
+  {
+   "name": "cherry_blossoms",
+   "category": "general",
+   "ja_aliases": [
+    "桜"
+   ],
+   "aliases": [],
+   "related": [
+    "petals",
+    "spring",
+    "tree"
+   ]
+  },
+  {
+   "name": "beach",
+   "category": "general",
+   "ja_aliases": [
+    "ビーチ",
+    "海辺"
+   ],
+   "aliases": [],
+   "related": [
+    "ocean",
+    "swimsuit",
+    "sand"
+   ]
+  },
+  {
+   "name": "ocean",
+   "category": "general",
+   "ja_aliases": [
+    "海"
+   ],
+   "aliases": [
+    "sea"
+   ],
+   "related": [
+    "beach",
+    "horizon"
+   ]
+  },
+  {
+   "name": "city",
+   "category": "general",
+   "ja_aliases": [
+    "街",
+    "都市"
+   ],
+   "aliases": [],
+   "related": [
+    "cityscape",
+    "street",
+    "building"
+   ]
+  },
+  {
+   "name": "classroom",
+   "category": "general",
+   "ja_aliases": [
+    "教室"
+   ],
+   "aliases": [],
+   "related": [
+    "school",
+    "desk",
+    "chalkboard"
+   ]
+  },
+  {
+   "name": "bedroom",
+   "category": "general",
+   "ja_aliases": [
+    "寝室",
+    "ベッドルーム"
+   ],
+   "aliases": [],
+   "related": [
+    "bed",
+    "indoors",
+    "window"
+   ]
+  },
+  {
+   "name": "forest",
+   "category": "general",
+   "ja_aliases": [
+    "森"
+   ],
+   "aliases": [],
+   "related": [
+    "tree",
+    "nature",
+    "outdoors"
+   ]
+  },
+  {
+   "name": "sunlight",
+   "category": "general",
+   "ja_aliases": [
+    "日光",
+    "陽光"
+   ],
+   "aliases": [],
+   "related": [
+    "light_rays",
+    "dappled_sunlight"
+   ]
+  },
+  {
+   "name": "backlighting",
+   "category": "general",
+   "ja_aliases": [
+    "逆光"
+   ],
+   "aliases": [],
+   "related": [
+    "sunlight",
+    "rim_lighting"
+   ]
+  },
+  {
+   "name": "light_rays",
+   "category": "general",
+   "ja_aliases": [
+    "光線"
+   ],
+   "aliases": [
+    "god_rays"
+   ],
+   "related": [
+    "sunlight",
+    "backlighting"
+   ]
+  },
+  {
+   "name": "cinematic_lighting",
+   "category": "general",
+   "ja_aliases": [
+    "映画的ライティング"
+   ],
+   "aliases": [],
+   "related": [
+    "dramatic_lighting",
+    "rim_lighting"
+   ]
+  },
+  {
+   "name": "holding",
+   "category": "general",
+   "ja_aliases": [
+    "持つ"
+   ],
+   "aliases": [],
+   "related": [
+    "holding_weapon",
+    "holding_cup",
+    "holding_umbrella"
+   ]
+  },
+  {
+   "name": "umbrella",
+   "category": "general",
+   "ja_aliases": [
+    "傘"
+   ],
+   "aliases": [],
+   "related": [
+    "rain",
+    "holding_umbrella"
+   ]
+  },
+  {
+   "name": "flower",
+   "category": "general",
+   "ja_aliases": [
+    "花"
+   ],
+   "aliases": [],
+   "related": [
+    "hair_flower",
+    "petals",
+    "rose"
+   ]
+  },
+  {
+   "name": "petals",
+   "category": "general",
+   "ja_aliases": [
+    "花びら"
+   ],
+   "aliases": [],
+   "related": [
+    "cherry_blossoms",
+    "falling_petals"
+   ]
+  },
+  {
+   "name": "sword",
+   "category": "general",
+   "ja_aliases": [
+    "剣"
+   ],
+   "aliases": [],
+   "related": [
+    "holding_sword",
+    "katana",
+    "weapon"
+   ]
+  },
+  {
+   "name": "weapon",
+   "category": "general",
+   "ja_aliases": [
+    "武器"
+   ],
+   "aliases": [],
+   "related": [
+    "sword",
+    "gun"
+   ]
+  },
+  {
+   "name": "chibi",
+   "category": "general",
+   "ja_aliases": [
+    "ちびキャラ",
+    "デフォルメ"
+   ],
+   "aliases": [],
+   "related": [
+    "cute"
+   ]
+  },
+  {
+   "name": "monochrome",
+   "category": "general",
+   "ja_aliases": [
+    "モノクロ"
+   ],
+   "aliases": [],
+   "related": [
+    "greyscale",
+    "sketch"
+   ]
+  },
+  {
+   "name": "greyscale",
+   "category": "general",
+   "ja_aliases": [
+    "グレースケール"
+   ],
+   "aliases": [
+    "grayscale"
+   ],
+   "related": [
+    "monochrome"
+   ]
+  },
+  {
+   "name": "sketch",
+   "category": "general",
+   "ja_aliases": [
+    "スケッチ",
+    "ラフ"
+   ],
+   "aliases": [],
+   "related": [
+    "lineart",
+    "monochrome"
+   ]
+  },
+  {
+   "name": "lineart",
+   "category": "general",
+   "ja_aliases": [
+    "線画"
+   ],
+   "aliases": [
+    "line_art"
+   ],
+   "related": [
+    "sketch",
+    "monochrome"
+   ]
+  },
+  {
+   "name": "watercolor_(medium)",
+   "category": "general",
+   "ja_aliases": [
+    "水彩"
+   ],
+   "aliases": [
+    "watercolor"
+   ],
+   "related": [
+    "traditional_media"
+   ]
+  },
+  {
+   "name": "comic",
+   "category": "general",
+   "ja_aliases": [
+    "漫画",
+    "コミック"
+   ],
+   "aliases": [
+    "manga"
+   ],
+   "related": [
+    "speech_bubble",
+    "panels"
+   ]
+  },
+  {
+   "name": "speech_bubble",
+   "category": "general",
+   "ja_aliases": [
+    "吹き出し"
+   ],
+   "aliases": [],
+   "related": [
+    "comic",
+    "text"
+   ]
+  },
+  {
+   "name": "general",
+   "category": "rating",
+   "ja_aliases": [
+    "全年齢"
+   ],
+   "aliases": [
+    "safe"
+   ],
+   "related": [
+    "sensitive"
+   ]
+  },
+  {
+   "name": "sensitive",
+   "category": "rating",
+   "ja_aliases": [
+    "センシティブ"
+   ],
+   "aliases": [],
+   "related": [
+    "general"
+   ]
+  }
+ ]
+}

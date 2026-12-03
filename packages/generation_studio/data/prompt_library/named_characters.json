@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "role": "character",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "kotonoha-aoi",
+      "label": "琴葉葵",
+      "category": "named",
+      "prompt": "琴葉葵, kotonoha aoi, voiceroid, 1girl, red eyes, blue hair, long hair, very long hair, sidelocks, blunt bangs, hair ribbon, blue ribbon, 1.5::flat chest::",
+      "provides": [
+        "named",
+        "kotonoha-aoi"
+      ]
+    },
+    {
+      "slug": "kotonoha-akane",
+      "label": "琴葉茜",
+      "category": "named",
+      "prompt": "琴葉茜, kotonoha akane, voiceroid, 1girl, red eyes, pink eyes, pink hair, long hair, very long hair, blunt bangs, sidelocks, hair ribbon, small breasts, red ribbon, 1.5::flat chest::",
+      "provides": [
+        "named",
+        "kotonoha-akane"
+      ]
+    },
+    {
+      "slug": "shikoku-metan",
+      "label": "四国めたん",
+      "category": "named",
+      "prompt": "四国めたん, shikoku metan, 1girl, voicevox, cyan eyes, pink hair, magenta hair, long hair, twin drills, drill hair, curled hair, twintails, heart-shaped hair ornament",
+      "provides": [
+        "named",
+        "shikoku-metan"
+      ]
+    },
+    {
+      "slug": "meika-hime",
+      "label": "鳴花ヒメ",
+      "category": "named",
+      "prompt": "鳴花ヒメ, meika hime, vocaloid, 1other, horns, blue eyes, thick eyebrows, pink hair, very long hair, streaked hair, black hair, gradient hair, blue hair, hair flaps, low twintails, twintails, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "meika-hime"
+      ]
+    },
+    {
+      "slug": "meika-mikoto",
+      "label": "鳴花ミコト",
+      "category": "named",
+      "prompt": "鳴花ミコト, meika mikoto, vocaloid, 1other, horns, pink eyes, red eyes, blue hair, streaked hair, long hair, pink hair, black hair, gradient hair, purple hair, hair flaps, braid, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "meika-mikoto"
+      ]
+    },
+    {
+      "slug": "sato-sasara",
+      "label": "さとうささら",
+      "category": "named",
+      "prompt": "さとうささら, sato sasara, cevio, 1girl, brown eyes, brown hair, long hair, single hair bun, side ponytail, single side bun, sidelocks, large breasts",
+      "provides": [
+        "named",
+        "sato-sasara"
+      ]
+    },
+    {
+      "slug": "suzuki-tsudumi",
+      "label": "すずきつづみ",
+      "category": "named",
+      "prompt": "すずきつづみ, suzuki tsudumi, cevio, 1girl, blue eyes, short hair, blue hair, blue hairband, blue ribbon",
+      "provides": [
+        "named",
+        "suzuki-tsudumi"
+      ]
+    },
+    {
+      "slug": "kyomachi-seika",
+      "label": "京町セイカ",
+      "category": "named",
+      "prompt": "京町セイカ, kyoumachi seika, 1girl, voiceroid, green eyes, hair between eyes, thick eyebrows, short eyebrows, black hair, short hair, large breasts",
+      "provides": [
+        "named",
+        "kyomachi-seika"
+      ]
+    },
+    {
+      "slug": "meimei-himari",
+      "label": "冥鳴ひまり",
+      "category": "named",
+      "prompt": "冥鳴ひまり, meimei himari, 1girl, voicevox, purple eyes, grey hair, ash brown hair, long hair, wavy hair, sidelocks, purple rose hair ornament, flower hair ornament",
+      "provides": [
+        "named",
+        "meimei-himari"
+      ]
+    },
+    {
+      "slug": "futaba-minato",
+      "label": "双葉湊音",
+      "category": "named",
+      "prompt": "双葉湊音, futaba minato, cevio, 1girl, floating hair, blue eyes, blue hair, colored inner hair, black hair, long hair, swept bangs, hairclip, blue ribbon, 1.5::flat chest::",
+      "provides": [
+        "named",
+        "futaba-minato"
+      ]
+    },
+    {
+      "slug": "kafu",
+      "label": "可不",
+      "category": "named",
+      "prompt": "可不, kafu, cevio, 1girl, blue eyes, multicolored eyes, purple eyes, white pupils, white hair, long hair, diamond hair ornament, low twintails, blunt bangs, hair over shoulder, hair ornament",
+      "provides": [
+        "named",
+        "kafu"
+      ]
+    },
+    {
+      "slug": "natsuki-karin",
+      "label": "夏色花梨",
+      "category": "named",
+      "prompt": "夏色花梨, natsuki karin, cevio, 1girl, purple eyes, mole under eye, long hair, brown hair, red hair, twintails, hair ribbon, large breasts, black ribbon",
+      "provides": [
+        "named",
+        "natsuki-karin"
+      ]
+    },
+    {
+      "slug": "tsukuyomi-ai",
+      "label": "月読アイ",
+      "category": "named",
+      "prompt": "月読アイ, tsukuyomi ai, voiceroid, 1girl, purple eyes, hair between eyes, brown hair, very long hair, low twintails, school hat, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "tsukuyomi-ai"
+      ]
+    },
+    {
+      "slug": "ouka-miko",
+      "label": "櫻歌ミコ",
+      "category": "named",
+      "prompt": "櫻歌ミコ, ouka miko, 1girl, voicevox, utau, red eyes, blonde hair, light orange hair, medium hair, wavy hair, curled sidelocks, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "ouka-miko"
+      ]
+    },
+    {
+      "slug": "tsumunose-kotone",
+      "label": "紡乃世詞音",
+      "category": "named",
+      "prompt": "紡乃世詞音, tsunose kotone, 1girl, a.i. voice, green eyes, grey hair, silver hair, short hair, short hair with long locks, multicolored hair, streaked hair, yellow hair streak, single hair intake, side braid, hairclip",
+      "provides": [
+        "named",
+        "tsumunose-kotone"
+      ]
+    },
+    {
+      "slug": "yuzuki-yukari",
+      "label": "結月ゆかり",
+      "category": "named",
+      "prompt": "結月ゆかり, yuzuki yukari, voiceroid, 1girl, purple eyes, purple hair, short hair with long locks, long hair, sidelocks, hair ornament, small breasts, 1.5::flat chest::",
+      "provides": [
+        "named",
+        "yuzuki-yukari"
+      ]
+    },
+    {
+      "slug": "ia",
+      "label": "IA",
+      "category": "named",
+      "prompt": "IA, ia (vocaloid), vocaloid, 1girl, blue eyes, hair between eyes, very long hair, grey hair, blonde hair, pink hair, long hair, twin braids, ahoge",
+      "provides": [
+        "named",
+        "ia"
+      ]
+    },
+    {
+      "slug": "zundamon",
+      "label": "ずんだもん",
+      "category": "named",
+      "prompt": "ずんだもん, zundamon, voicevox, 1girl, yellow eyes, hair between eyes, green hair, long hair, low ponytail, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "zundamon"
+      ]
+    },
+    {
+      "slug": "miyamai-moca",
+      "label": "宮舞モカ",
+      "category": "named",
+      "prompt": "宮舞モカ, miyamai moka, 1girl, voicepeak, ah-soft, aqua eyes, teal eyes, black hair, dark brown hair, medium hair, shoulder-length hair, teal inner hair, blue hair highlights, multicolored hair, two-tone hair, sidelocks, side hair ornament, blue bow hair ornament, gold hair ornament",
+      "provides": [
+        "named",
+        "miyamai-moca"
+      ]
+    },
+    {
+      "slug": "sayo",
+      "label": "小夜",
+      "category": "named",
+      "prompt": "小夜, sayo (voicevox), 1girl, voicevox, cat girl, cat ears, cat tail, animal ear fluff, pink eyes, grey hair, colored inner hair, pink hair, short hair, medium hair, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "sayo"
+      ]
+    },
+    {
+      "slug": "ayasumi-shuo",
+      "label": "彩澄しゅお",
+      "category": "named",
+      "prompt": "彩澄しゅお, asumi shuo, 1girl, voicepeak, ah-soft, blue eyes, pale blonde hair, light pink blonde hair, double buns, side braid, cherry hair ornaments, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "ayasumi-shuo"
+      ]
+    },
+    {
+      "slug": "chugoku-usagi",
+      "label": "中国うさぎ",
+      "category": "named",
+      "prompt": "中国うさぎ, chuugoku usagi, 1girl, voicevox, grey eyes, dark grey eyes, black hair, very long hair, long sidelocks, hair over one eye, hime cut, blunt bangs, sleepy eyes, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "chugoku-usagi"
+      ]
+    },
+    {
+      "slug": "arial",
+      "label": "アリアル",
+      "category": "named",
+      "prompt": "アリアル, allial (coefont), 1girl, coefont, grey eyes, hair between eyes, white hair, long hair, black hair, grey hair, very long hair, gradient hair, sidelocks, side ponytail, hairclip, one side up",
+      "provides": [
+        "named",
+        "arial"
+      ]
+    },
+    {
+      "slug": "mirial",
+      "label": "ミリアル",
+      "category": "named",
+      "prompt": "ミリアル, millial (coefont), 1girl, coefont, grey eyes, hair between eyes, black hair, white hair, very long hair, multicolored hair, two-tone hair, gradient hair, sidelocks, side ponytail, one side up, hairclip, white ribbon",
+      "provides": [
+        "named",
+        "mirial"
+      ]
+    },
+    {
+      "slug": "fee",
+      "label": "フィー",
+      "category": "named",
+      "prompt": "フィー, fee-chan, 1girl, cevio ai, purple eyes, pink hair, light pink hair, long hair, long sidelocks, floating sidelocks, hair over one eye, hairclip, futuristic headset, microphone headset, android, robot girl",
+      "provides": [
+        "named",
+        "fee"
+      ]
+    },
+    {
+      "slug": "tohoku-kiritan",
+      "label": "東北きりたん",
+      "category": "named",
+      "prompt": "東北きりたん, touhoku kiritan, voiceroid, 1girl, red eyes, brown hair, short hair, ahoge, twintails, blunt bangs, headgear, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "tohoku-kiritan"
+      ]
+    },
+    {
+      "slug": "tohoku-zunko",
+      "label": "東北ずん子",
+      "category": "named",
+      "prompt": "東北ずん子, tohoku zunko, voiceroid, 1girl, yellow eyes, green hair, very long hair, long hair, green hairband, ahoge",
+      "provides": [
+        "named",
+        "tohoku-zunko"
+      ]
+    },
+    {
+      "slug": "kaai-yuki",
+      "label": "歌愛ユキ",
+      "category": "named",
+      "prompt": "歌愛ユキ, kaai yuki, vocaloid, 1girl, brown eyes, black hair, short hair, low twintails, short twintails, hair bobbles, flute, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "kaai-yuki"
+      ]
+    },
+    {
+      "slug": "kizuna-akari",
+      "label": "紲星あかり",
+      "category": "named",
+      "prompt": "紲星あかり, kizuna akari, voiceroid, 1girl, blue eyes, hair between eyes, very long hair, grey hair, white hair, twin braids, ahoge, hair ornament, large breasts, 1.5::flat chest::",
+      "provides": [
+        "named",
+        "kizuna-akari"
+      ]
+    },
+    {
+      "slug": "otomachi-una",
+      "label": "音街ウナ",
+      "category": "named",
+      "prompt": "音街ウナ, otomachi una, vocaloid, 1girl, skin fang, blue eyes, blue hair, very long hair, low-braided long hair, low-tied long hair, gradient hair, purple hair, ahoge, twintails, low twintails, twin braids, eel hat, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "otomachi-una"
+      ]
+    },
+    {
+      "slug": "kizuna-akari-tsubomi",
+      "label": "紲星あかり(蕾)",
+      "category": "named",
+      "prompt": "紲星あかり(蕾), kizuna akari (tsubomi), 1girl, voiceroid, blue eyes, white hair, long hair, grey hair, very long hair, sparkle hair ornament, star hair ornament, blunt bangs, side braid, ahoge, 1.5::loli, flat chest::",
+      "provides": [
+        "named",
+        "kizuna-akari-tsubomi"
+      ]
+    }
+  ]
+}

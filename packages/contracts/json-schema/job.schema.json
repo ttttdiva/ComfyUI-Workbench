@@ -1,0 +1,1286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/job.schema.json",
+  "title": "Hydrated Core Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_id",
+    "workspace_id",
+    "project_id",
+    "status",
+    "progress",
+    "created_at",
+    "updated_at",
+    "attempt",
+    "cancel_requested",
+    "output_asset_ids",
+    "output_asset_urls",
+    "output_version_ids",
+    "pattern_version_id",
+    "identity_version_id",
+    "source"
+  ],
+  "properties": {
+    "job_id": {
+      "$ref": "#/$defs/RunId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "queued",
+        "claimed",
+        "running",
+        "output_pending",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "quarantined"
+      ]
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "output_asset_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/AssetId"
+      }
+    },
+    "output_asset_urls": {
+      "description": "Server-issued relative content routes, positionally aligned with output_asset_ids.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$",
+        "maxLength": 192
+      },
+      "x-aligned-with": "output_asset_ids"
+    },
+    "output_version_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/OutputVersionId"
+      }
+    },
+    "pattern_version_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PatternVersionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity_version_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IdentityVersionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OutputSourceMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "purpose": {
+      "anyOf": [
+        {
+          "enum": [
+            "h3_base",
+            "h3_reference",
+            "video_prompt",
+            "image_generation",
+            "h3_production"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "image",
+            "video",
+            "audio"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "executor_kind": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "comfy",
+        "remote_image",
+        null
+      ]
+    },
+    "input_asset_ids": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/AssetId"
+      }
+    },
+    "h3_application_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^h3a_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "h3_revision_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^h3r_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "h3_plan_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^h3p_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "video_plan_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VideoPlanId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "video_application_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VideoApplicationId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "video_job_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VideoJobId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "generation_failed",
+            "auto_mosaic_detection_failed",
+            "auto_mosaic_apply_failed"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generation_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ImageGenerationSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "RunId": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "AssetId": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputVersionId": {
+      "type": "string",
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternVersionId": {
+      "type": "string",
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityVersionId": {
+      "type": "string",
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ManifestId": {
+      "type": "string",
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputSourceMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "manifest_id"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "batch",
+            "reroll",
+            "retry",
+            "workflow_proposal",
+            "compose",
+            "direct",
+            "h3_application"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^(?:bti|run|wfp|cmp|h3a)_[A-Za-z0-9_-]{8,160}$"
+        },
+        "manifest_id": {
+          "$ref": "#/$defs/ManifestId"
+        },
+        "parent_run_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "batch"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^bti_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "reroll"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "retry"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "workflow_proposal"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^wfp_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "compose"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^cmp_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "direct"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "h3_application"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^h3a_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ImageGenerationSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_selection_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ims_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preset_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^pst_[A-Za-z0-9_-]{8,160}$"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "negative_prompt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draft_positive_prompt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draft_negative_prompt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "image_semantics": {
+          "anyOf": [
+            {
+              "$ref": "image-generation-semantics.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_patch_identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageReferencePatchIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lora_selections": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ImageHistoryLoraSelection"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommendation_trace": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ImageHistoryRecommendationTrace"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommendation_preset_refs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ImageHistoryRecommendationPresetRef"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommendation_switches": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageRecommendationSwitchesSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "postprocess": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImagePostprocessSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ImagePostprocessSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "type": ["string", "null"],
+          "maxLength": 80
+        },
+        "status": {
+          "type": ["string", "null"],
+          "enum": ["applied", "no_mask", "disabled", null]
+        },
+        "detector": {
+          "type": ["string", "null"],
+          "maxLength": 160
+        },
+        "preset_id": {
+          "type": ["string", "null"],
+          "maxLength": 160
+        },
+        "block_size": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "source_checksum": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "output_checksum": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "step_order": {
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ImageRecommendationSwitchesSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/ImageRecommendationSwitchSnapshot"
+        },
+        "loras": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ImageRecommendationSwitchSnapshot"
+          }
+        }
+      }
+    },
+    "ImageRecommendationSwitchSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "settings_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prompt_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "ImageReferencePatchIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "patch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cond_in_channels": {
+          "const": 4
+        },
+        "inpaint_masked_input": {
+          "const": true
+        }
+      }
+    },
+    "ImageHistoryLoraSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter_id"
+      ],
+      "properties": {
+        "adapter_id": {
+          "type": "string",
+          "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ImageHistoryRecommendationTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_kind",
+        "resource_id"
+      ],
+      "properties": {
+        "resource_kind": {
+          "enum": [
+            "model",
+            "lora"
+          ]
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^(?:ims|imd|wad)_[A-Za-z0-9_.:-]{8,199}$"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!.*(?:token|secret|password|credential|authorization|cookie|api[_-]?key|session))[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_settings_enabled": {
+          "type": "boolean"
+        },
+        "effective_prompt_enabled": {
+          "type": "boolean"
+        },
+        "settings_applied": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "ignored_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      }
+    },
+    "ImageHistoryRecommendationPresetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset_id",
+        "revision",
+        "revision_id",
+        "checksum"
+      ],
+      "properties": {
+        "preset_id": {
+          "type": "string",
+          "pattern": "^pst_[A-Za-z0-9_-]{8,160}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision_id": {
+          "type": "string",
+          "pattern": "^psr_[A-Za-z0-9_-]{8,160}$"
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "VideoPlanId": {
+      "type": "string",
+      "pattern": "^vpl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "VideoApplicationId": {
+      "type": "string",
+      "pattern": "^vapp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "VideoJobId": {
+      "type": "string",
+      "pattern": "^vjob_[A-Za-z0-9_-]{8,160}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "succeeded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "output_version_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/OutputVersionId"
+            }
+          },
+          "source": {
+            "$ref": "#/$defs/OutputSourceMetadata"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "type": "object",
+            "properties": {
+              "source_type": {
+                "const": "h3_application"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "required": [
+          "purpose",
+          "output_kind",
+          "h3_application_id",
+          "h3_revision_id",
+          "h3_plan_id"
+        ],
+        "properties": {
+          "purpose": {
+            "enum": [
+              "h3_base",
+              "h3_reference"
+            ]
+          },
+          "output_kind": {
+            "const": "video"
+          },
+          "h3_application_id": {
+            "type": "string",
+            "pattern": "^h3a_[A-Za-z0-9_-]{8,160}$"
+          },
+          "h3_revision_id": {
+            "type": "string",
+            "pattern": "^h3r_[A-Za-z0-9_-]{8,160}$"
+          },
+          "h3_plan_id": {
+            "type": "string",
+            "pattern": "^h3p_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "h3_application_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "h3_application_id"
+            ]
+          },
+          {
+            "properties": {
+              "h3_revision_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "h3_revision_id"
+            ]
+          },
+          {
+            "properties": {
+              "h3_plan_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "h3_plan_id"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "purpose",
+          "output_kind",
+          "h3_application_id",
+          "h3_revision_id",
+          "h3_plan_id",
+          "source"
+        ],
+        "properties": {
+          "purpose": {
+            "enum": [
+              "h3_base",
+              "h3_reference"
+            ]
+          },
+          "output_kind": {
+            "const": "video"
+          },
+          "h3_application_id": {
+            "type": "string",
+            "pattern": "^h3a_[A-Za-z0-9_-]{8,160}$"
+          },
+          "h3_revision_id": {
+            "type": "string",
+            "pattern": "^h3r_[A-Za-z0-9_-]{8,160}$"
+          },
+          "h3_plan_id": {
+            "type": "string",
+            "pattern": "^h3p_[A-Za-z0-9_-]{8,160}$"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "source_type": {
+                "const": "h3_application"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "video_prompt"
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "required": [
+          "purpose",
+          "output_kind",
+          "video_plan_id",
+          "video_application_id",
+          "video_job_id"
+        ],
+        "properties": {
+          "purpose": {
+            "const": "video_prompt"
+          },
+          "output_kind": {
+            "const": "video"
+          },
+          "video_plan_id": {
+            "$ref": "#/$defs/VideoPlanId"
+          },
+          "video_application_id": {
+            "$ref": "#/$defs/VideoApplicationId"
+          },
+          "video_job_id": {
+            "$ref": "#/$defs/VideoJobId"
+          },
+          "h3_application_id": {
+            "type": "null"
+          },
+          "h3_revision_id": {
+            "type": "null"
+          },
+          "h3_plan_id": {
+            "type": "null"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "source_type": {
+                "const": "direct"
+              },
+              "source_id": {
+                "$ref": "#/$defs/RunId"
+              },
+              "manifest_id": {
+                "$ref": "#/$defs/ManifestId"
+              }
+            },
+            "required": [
+              "source_type",
+              "source_id",
+              "manifest_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "video_plan_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "video_plan_id"
+            ]
+          },
+          {
+            "properties": {
+              "video_application_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "video_application_id"
+            ]
+          },
+          {
+            "properties": {
+              "video_job_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "video_job_id"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "purpose",
+          "output_kind",
+          "video_plan_id",
+          "video_application_id",
+          "video_job_id"
+        ],
+        "properties": {
+          "purpose": {
+            "const": "video_prompt"
+          },
+          "output_kind": {
+            "const": "video"
+          },
+          "video_plan_id": {
+            "$ref": "#/$defs/VideoPlanId"
+          },
+          "video_application_id": {
+            "$ref": "#/$defs/VideoApplicationId"
+          },
+          "video_job_id": {
+            "$ref": "#/$defs/VideoJobId"
+          },
+          "h3_application_id": {
+            "type": "null"
+          },
+          "h3_revision_id": {
+            "type": "null"
+          },
+          "h3_plan_id": {
+            "type": "null"
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "source_type": {
+                "const": "direct"
+              },
+              "source_id": {
+                "$ref": "#/$defs/RunId"
+              },
+              "manifest_id": {
+                "$ref": "#/$defs/ManifestId"
+              }
+            },
+            "required": [
+              "source_type",
+              "source_id",
+              "manifest_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "image_generation"
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "required": [
+          "purpose",
+          "output_kind",
+          "executor_kind"
+        ],
+        "properties": {
+          "purpose": {
+            "const": "image_generation"
+          },
+          "output_kind": {
+            "const": "image"
+          },
+          "executor_kind": {
+            "const": "remote_image"
+          },
+          "input_asset_ids": {
+            "type": "array",
+            "maxItems": 18
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "h3_production"
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "required": [
+          "output_kind",
+          "executor_kind"
+        ],
+        "properties": {
+          "output_kind": {
+            "const": "video"
+          },
+          "executor_kind": {
+            "const": "comfy"
+          }
+        }
+      }
+    }
+  ]
+}

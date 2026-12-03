@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schemas/variation-style-binding.v1.json",
+  "$defs": {
+    "PresetPin": {
+      "additionalProperties": false,
+      "properties": {
+        "preset_id": {
+          "pattern": "^pst_[A-Za-z0-9_-]{8,160}$",
+          "title": "Preset Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "checksum": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Checksum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "preset_id",
+        "revision",
+        "checksum"
+      ],
+      "title": "PresetPin",
+      "type": "object"
+    },
+    "StyleLora": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_id": {
+          "pattern": "^ila_[A-Za-z0-9_-]{8,160}$",
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "checksum": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Checksum",
+          "type": "string"
+        },
+        "strength_model": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": -2,
+          "title": "Strength Model",
+          "type": "number"
+        },
+        "strength_clip": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": -2,
+          "title": "Strength Clip",
+          "type": "number"
+        }
+      },
+      "required": [
+        "adapter_id",
+        "checksum"
+      ],
+      "title": "StyleLora",
+      "type": "object"
+    },
+    "StyleReference": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[A-Za-z0-9_-]{8,160}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "checksum": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Checksum",
+          "type": "string"
+        },
+        "role": {
+          "default": "vibe",
+          "enum": [
+            "vibe",
+            "style"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "strength": {
+          "default": 0.6,
+          "maximum": 1,
+          "minimum": 0.01,
+          "title": "Strength",
+          "type": "number"
+        },
+        "information_extracted": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0.01,
+          "title": "Information Extracted",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_id",
+        "checksum"
+      ],
+      "title": "StyleReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "style-binding.v1",
+      "default": "style-binding.v1",
+      "title": "Version",
+      "type": "string"
+    },
+    "preset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PresetPin"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "image_model_selection_id": {
+      "anyOf": [
+        {
+          "pattern": "^(ims|imd|ien)_[A-Za-z0-9_-]{8,160}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Image Model Selection Id"
+    },
+    "references": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/StyleReference"
+      },
+      "maxItems": 16,
+      "title": "References",
+      "type": "array"
+    },
+    "loras": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/StyleLora"
+      },
+      "maxItems": 4,
+      "title": "Loras",
+      "type": "array"
+    }
+  },
+  "title": "StyleBinding",
+  "type": "object"
+}

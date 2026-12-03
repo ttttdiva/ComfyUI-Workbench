@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/case-source-ref.schema.json",
+  "title": "Case Source Ref",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_type",
+    "source_ref_version_id",
+    "checksum",
+    "role"
+  ],
+  "properties": {
+    "source_type": {
+      "enum": [
+        "asset",
+        "output_version",
+        "identity_version",
+        "pattern_version"
+      ]
+    },
+    "source_ref_version_id": {
+      "type": "string",
+      "pattern": "^(?:ast|outv|idv|ptv)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "role": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\x00\\r\\n]{1,80}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "asset"
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ref_version_id": {
+            "type": "string",
+            "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "output_version"
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ref_version_id": {
+            "type": "string",
+            "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "identity_version"
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ref_version_id": {
+            "type": "string",
+            "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_type": {
+            "const": "pattern_version"
+          }
+        },
+        "required": [
+          "source_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ref_version_id": {
+            "type": "string",
+            "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    }
+  ]
+}

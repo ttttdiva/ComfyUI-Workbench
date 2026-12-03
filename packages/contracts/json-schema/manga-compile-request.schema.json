@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/manga-compile-request.schema.json",
+  "title": "NovelAI V5 Manga Compile Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "project_id", "manifest"],
+  "properties": {
+    "workspace_id": { "type": ["string", "null"], "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$" },
+    "project_id": { "type": ["string", "null"], "pattern": "^prj_[A-Za-z0-9_-]{8,160}$" },
+    "manifest": { "$ref": "https://generation-studio.local/contracts/manga-generation-manifest.schema.json" }
+  }
+}

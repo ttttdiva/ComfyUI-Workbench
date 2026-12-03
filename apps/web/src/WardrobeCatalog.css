@@ -1,0 +1,19 @@
+.wardrobe-catalog { border: 1px solid var(--border, #7775); border-radius: 10px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.wardrobe-header, .wardrobe-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.wardrobe-header strong { font-size: 1.05rem; }
+.wardrobe-header small, .wardrobe-section-head small { opacity: .75; font-weight: normal; }
+.wardrobe-section { min-width: 0; display: grid; gap: 8px; }
+.wardrobe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(88px, 100%), 1fr)); gap: 8px; max-height: 370px; overflow-y: auto; }
+.wardrobe-card { min-width: 0; border: 1px solid var(--border, #8886); border-radius: 8px; overflow: hidden; position: relative; }
+.wardrobe-card.selected { outline: 2px solid var(--accent, #818cf8); outline-offset: -2px; }
+.wardrobe-select { display: grid; grid-template-rows: auto 1fr; text-align: left; width: 100%; padding: 0; background: transparent; color: inherit; border: 0; cursor: pointer; }
+.wardrobe-select:disabled { cursor: not-allowed; opacity: .6; }
+.wardrobe-thumb { display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; background: #8881; }
+.wardrobe-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.wardrobe-label { padding: 5px 6px; font-size: .8rem; overflow-wrap: anywhere; }
+.wardrobe-edit { display: block; margin: 2px 5px 4px auto; font-size: .72rem; }
+.wardrobe-add { position: relative; display: grid; align-content: center; justify-items: center; gap: 4px; border: 1px dashed #888a; border-radius: 8px; text-align: center; cursor: pointer; min-height: 125px; padding: 6px; }
+.wardrobe-add > span { font-size: 1.5rem; } .wardrobe-add > small { font-size: .68rem; opacity: .75; } .wardrobe-add > strong { font-size: .8rem; }
+.wardrobe-add input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.wardrobe-add:focus-within, .wardrobe-select:focus-visible { outline: 2px solid var(--accent, #818cf8); outline-offset: -2px; }
+.wardrobe-add.busy { opacity: .6; }

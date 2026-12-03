@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-plan-requests.schema.json",
+  "title": "Video Plan Requests",
+  "description": "Natural-language and manual video_prompt request union.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "project_id",
+        "purpose",
+        "mode",
+        "natural_request",
+        "version_refs",
+        "workflow_selection",
+        "asset_bindings",
+        "media_settings",
+        "idempotency_key"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+        },
+        "purpose": {
+          "const": "video_prompt"
+        },
+        "provider_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "llp_local_openai",
+          "description": "Optional wire override. The server defaults video planning to the server-owned local OpenAI-compatible provider."
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "lmd_qwen3_8_27b",
+          "description": "Optional wire override. The server defaults video planning to the server-owned Qwen profile when available."
+        },
+        "workflow_selection": {
+          "$ref": "https://generation-studio.local/contracts/video-workflow-selection.schema.json"
+        },
+        "recommendation_switches": {"type": "object", "additionalProperties": false, "properties": {"model": {"type": "object", "additionalProperties": false, "properties": {"settings_enabled": {"type": ["boolean", "null"]}, "prompt_enabled": {"type": ["boolean", "null"]}}}, "loras": {"type": "object", "propertyNames": {"pattern": "^wad_[A-Za-z0-9_-]{8,160}$"}, "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"settings_enabled": {"type": ["boolean", "null"]}, "prompt_enabled": {"type": ["boolean", "null"]}}}}}},
+        "recommendation_preset_refs": {"type": "array", "maxItems": 64, "items": {"type": "object", "additionalProperties": false, "required": ["preset_id"], "properties": {"preset_id": {"type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$"}, "preset_revision": {"type": "integer", "minimum": 1}, "preset_revision_id": {"type": "string", "pattern": "^psr_[A-Za-z0-9_-]{8,160}$"}, "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+        "asset_bindings": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "https://generation-studio.local/contracts/video-asset-binding.schema.json"
+          }
+        },
+        "media_settings": {
+          "$ref": "https://generation-studio.local/contracts/video-media-settings.schema.json"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+        },
+        "mode": {
+          "const": "natural"
+        },
+        "natural_request": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "version_refs": {
+          "$ref": "https://generation-studio.local/contracts/assistant-version-refs.schema.json"
+        },
+        "creation_artifact_pin": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_id",
+                "revision_id",
+                "revision_checksum"
+              ],
+              "properties": {
+                "artifact_id": {
+                  "type": "string",
+                  "pattern": "^(?:art|pdr|vpl)_[A-Za-z0-9_-]{8,160}$"
+                },
+                "revision_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,175}$"
+                },
+                "revision_checksum": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "media": {
+                  "const": "video"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "project_id",
+        "purpose",
+        "mode",
+        "prompt",
+        "version_refs",
+        "workflow_selection",
+        "asset_bindings",
+        "media_settings",
+        "idempotency_key"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+        },
+        "purpose": {
+          "const": "video_prompt"
+        },
+        "provider_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "llp_local_openai",
+          "description": "Optional wire override. The server defaults video planning to the server-owned local OpenAI-compatible provider."
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "lmd_qwen3_8_27b",
+          "description": "Optional wire override. The server defaults video planning to the server-owned Qwen profile when available."
+        },
+        "workflow_selection": {
+          "$ref": "https://generation-studio.local/contracts/video-workflow-selection.schema.json"
+        },
+        "asset_bindings": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "https://generation-studio.local/contracts/video-asset-binding.schema.json"
+          }
+        },
+        "media_settings": {
+          "$ref": "https://generation-studio.local/contracts/video-media-settings.schema.json"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+        },
+        "mode": {
+          "const": "manual"
+        },
+        "recommendation_preset_refs": {"type": "array", "maxItems": 64, "items": {"type": "object", "additionalProperties": false, "required": ["preset_id"], "properties": {"preset_id": {"type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$"}, "preset_revision": {"type": "integer", "minimum": 1}, "preset_revision_id": {"type": "string", "pattern": "^psr_[A-Za-z0-9_-]{8,160}$"}, "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+        "recommendation_switches": {"type": "object", "additionalProperties": false, "properties": {"model": {"type": "object", "additionalProperties": false, "properties": {"settings_enabled": {"type": ["boolean", "null"]}, "prompt_enabled": {"type": ["boolean", "null"]}}}, "loras": {"type": "object", "propertyNames": {"pattern": "^wad_[A-Za-z0-9_-]{8,160}$"}, "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"settings_enabled": {"type": ["boolean", "null"]}, "prompt_enabled": {"type": ["boolean", "null"]}}}}}},
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "version_refs": {
+          "const": null
+        },
+        "creation_artifact_pin": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_id",
+                "revision_id",
+                "revision_checksum"
+              ],
+              "properties": {
+                "artifact_id": {
+                  "type": "string",
+                  "pattern": "^(?:art|pdr|vpl)_[A-Za-z0-9_-]{8,160}$"
+                },
+                "revision_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,175}$"
+                },
+                "revision_checksum": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "media": {
+                  "const": "video"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

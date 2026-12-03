@@ -1,0 +1,40 @@
+{
+  "name": "@generation-studio/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @studio/agent-chat build && vite",
+    "dev:simulation": "pnpm --filter @studio/agent-chat build && vite --mode simulation",
+    "build": "pnpm --filter @studio/agent-chat build && tsc -b && vite build",
+    "typecheck": "pnpm --filter @studio/agent-chat build && tsc -b --pretty false",
+    "lint": "eslint . --max-warnings 0",
+    "test": "pnpm --filter @studio/agent-chat build && vitest run",
+    "test:scan": "node --test scripts/scan-production-bundle.node-test.mjs",
+    "scan:production": "node scripts/scan-production-bundle.mjs",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@studio/agent-chat": "workspace:0.1.0",
+    "@radix-ui/react-select": "^2.3.7",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@xyflow/react": "12.11.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.8"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "jsdom": "^25.0.1",
+    "typescript": "~5.7.2"
+  }
+}

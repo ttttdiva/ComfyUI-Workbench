@@ -1,0 +1,439 @@
+.canvas-selection-node-toolbar {
+  pointer-events: auto;
+}
+
+.canvas-image-branch-dialog .studio-dialog {
+  width: min(760px, calc(100vw - (2 * var(--space-3))));
+  max-height: min(92dvh, 900px);
+}
+
+.canvas-video-branch-dialog .studio-dialog {
+  width: min(680px, calc(100vw - (2 * var(--space-3))));
+}
+
+.canvas-video-branch-panel {
+  min-width: 0;
+}
+
+.canvas-video-branch-evidence {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  background: var(--surface-1);
+}
+
+.canvas-video-branch-evidence strong {
+  color: var(--text-primary);
+}
+
+.canvas-video-branch-evidence small {
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.canvas-branch-recovery-notice {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.canvas-branch-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.canvas-image-branch-panel {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.canvas-image-branch-source {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+.canvas-image-branch-source-preview {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 78px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  background: var(--surface-0);
+  font-size: 10px;
+  text-align: center;
+}
+
+.canvas-image-branch-source-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.canvas-image-branch-source > div:last-child {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.canvas-image-branch-source small,
+.canvas-image-branch-section-heading span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.canvas-image-branch-mask-section,
+.canvas-image-branch-controls {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.canvas-image-branch-mask-section {
+  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+/* The shared editor intentionally fills its parent. Canvas supplies the
+   source-ratio stage here so the intrinsic mask bitmap never collapses to a
+   zero-height rect inside this dialog. */
+.canvas-image-branch-mask-editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.canvas-image-branch-mask-editor .image-mask-editor {
+  height: auto;
+  min-height: 0;
+}
+
+.canvas-image-branch-mask-editor .image-mask-editor-stage {
+  width: 100%;
+  /* Keep the source aspect ratio at narrow widths. The editor is rendered
+     only after decoded dimensions exist, so a 1px floor prevents a collapsed
+     grid track without forcing a taller letterboxed stage. */
+  min-height: 1px;
+  aspect-ratio: var(--canvas-image-branch-source-aspect, 1 / 1);
+}
+
+.canvas-image-branch-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.canvas-image-branch-model-notice {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.canvas-image-branch-model-notice ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+
+.canvas-image-branch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+@media (max-width: 520px) {
+  .canvas-image-branch-source {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .canvas-image-branch-source-preview {
+    width: 80px;
+    height: 64px;
+  }
+
+  .canvas-image-branch-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .canvas-image-branch-actions .studio-button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+.canvas-selection-node-toolbar [role="toolbar"] {
+  display: grid;
+  gap: var(--space-2);
+  max-width: min(760px, calc(100vw - (2 * var(--space-3))));
+  padding: var(--space-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-panel);
+}
+
+.canvas-selection-node-toolbar [role="toolbar"] > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.canvas-selection-node-toolbar [role="toolbar"] .studio-button {
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  white-space: nowrap;
+}
+
+.canvas-materials-tray {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  max-height: min(70vh, 680px);
+  padding: var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-panel);
+}
+
+.canvas-materials-tray-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.canvas-materials-tray-heading h2,
+.canvas-materials-tray-heading p {
+  margin: 0;
+}
+
+.canvas-materials-tray-copy,
+.canvas-materials-tray-hint {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.canvas-materials-tabs {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+}
+
+.canvas-materials-tabs button {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+.canvas-materials-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, .7fr) minmax(120px, .7fr);
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.canvas-materials-filters .studio-input,
+.canvas-materials-filters .studio-select {
+  min-width: 0;
+  min-height: var(--control-height);
+}
+
+.canvas-materials-list {
+  display: grid;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow: auto;
+  contain: content;
+}
+
+.canvas-material-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 64px;
+  padding: var(--space-2);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-md);
+  background: var(--surface-0);
+}
+
+.canvas-material-item:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.canvas-material-item.is-disabled {
+  opacity: .78;
+}
+
+.canvas-material-thumb {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  background: var(--surface-2);
+}
+
+.canvas-material-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.canvas-material-thumbnail-status {
+  padding: var(--space-1);
+  font-size: 10px;
+  text-align: center;
+}
+
+.canvas-material-copy {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.canvas-material-copy strong,
+.canvas-material-copy span,
+.canvas-material-disabled-reason {
+  overflow-wrap: anywhere;
+}
+
+.canvas-material-copy span,
+.canvas-material-disabled-reason {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.canvas-material-disabled-reason {
+  color: var(--warning);
+}
+
+.canvas-material-place {
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+}
+
+.canvas-materials-empty {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.canvas-materials-empty span {
+  font-size: 11px;
+}
+
+.canvas-materials-tray-hint {
+  margin: 0;
+}
+
+.canvas-candidate-actions {
+  /* Keep the review action above the selected tile's keyboard resize affordance.
+     Both controls intentionally occupy the lower-right tile area, but Adopt
+     must remain pointer/keyboard reachable whenever a candidate is present. */
+  position: relative;
+  z-index: 14;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.canvas-candidate-actions .canvas-node-output {
+  margin: 0;
+}
+
+.canvas-candidate-actions button {
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+}
+
+.canvas-candidate-disabled-reason {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--warning);
+  font-size: 11px;
+}
+
+.canvas-node-card:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-panel);
+}
+
+.canvas-node-select-button {
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  font-size: 10px;
+}
+
+.canvas-node-select-button[aria-pressed="true"] {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: var(--surface-2);
+}
+
+.canvas-node-select-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .canvas-materials-tray {
+    position: fixed;
+    inset-inline: var(--space-2);
+    bottom: calc(var(--space-2) + 64px);
+    z-index: 40;
+    max-height: 70dvh;
+    border-radius: var(--radius-lg);
+  }
+
+  .canvas-materials-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .canvas-materials-list {
+    max-height: 44dvh;
+  }
+
+  .canvas-selection-node-toolbar [role="toolbar"] {
+    max-width: calc(100vw - (2 * var(--space-2)));
+  }
+}

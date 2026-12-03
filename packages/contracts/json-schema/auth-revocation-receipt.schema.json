@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-revocation-receipt.schema.json",
+  "title": "Auth Revocation Receipt",
+  "description": "Secret-free receipt for idempotent session or refresh-family revocation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_id",
+    "action",
+    "session_id",
+    "family_id",
+    "revoked",
+    "revoked_at",
+    "generation"
+  ],
+  "properties": {
+    "receipt_id": {
+      "$ref": "#/$defs/receiptId"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "session",
+        "family"
+      ]
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sessionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "family_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/refreshFamilyId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "session"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "session_id": {
+            "$ref": "#/$defs/sessionId"
+          },
+          "family_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "family"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "session_id": {
+            "type": "null"
+          },
+          "family_id": {
+            "$ref": "#/$defs/refreshFamilyId"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "receiptId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^arv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "refreshFamilyId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 176,
+      "pattern": "^rtf_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

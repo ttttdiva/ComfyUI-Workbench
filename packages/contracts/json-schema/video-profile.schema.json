@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-profile.schema.json",
+  "title": "Video Profile",
+  "description": "Server-registered non-H3 video profile; no provider graph or filesystem detail is exposed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_profile_id",
+    "workspace_id",
+    "project_id",
+    "label",
+    "purpose",
+    "workflow_selector_id",
+    "workflow_version_id",
+    "render_profile_id",
+    "generation_model_ids",
+    "adapter_ids",
+    "pipeline_preset_ids",
+    "supported_binding_roles",
+    "supported_codecs",
+    "supports_audio",
+    "supports_poster",
+    "verification",
+    "enabled",
+    "created_at"
+  ],
+  "properties": {
+    "video_profile_id": {
+      "type": "string",
+      "pattern": "^vpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "purpose": {
+      "const": "video_prompt"
+    },
+    "workflow_selector_id": {
+      "type": "string",
+      "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflow_version_id": {
+      "type": "string",
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "render_profile_id": {
+      "type": "string",
+      "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "generation_model_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "adapter_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "pipeline_preset_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ppl_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "supported_binding_roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": ["first_frame", "last_frame", "reference_picture", "reference_video", "reference_audio"]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "media"],
+            "properties": {
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+              },
+              "media": {
+                "enum": ["image", "video", "audio"]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "verification": {
+                "enum": ["verified", "fake", "unverified", "blocked"]
+              },
+              "capability": {
+                "type": "string",
+                "maxLength": 160
+              }
+            }
+          }
+        ]
+      }
+    },
+    "input_roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "media"],
+        "properties": {
+          "role": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 160},
+          "media": {"enum": ["image", "video", "audio"]},
+          "required": {"type": "boolean"},
+          "enabled": {"type": "boolean"},
+          "verification": {"enum": ["verified", "fake", "unverified", "blocked"]},
+          "capability": {"type": "string", "maxLength": 160}
+        }
+      }
+    },
+    "required_binding_roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$"}
+    },
+    "supported_codecs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "h264",
+          "h265",
+          "vp9",
+          "av1",
+          "prores",
+          "webm",
+          "other"
+        ]
+      }
+    },
+    "supports_audio": {
+      "type": "boolean"
+    },
+    "supports_poster": {
+      "type": "boolean"
+    },
+    "postprocess_available": {
+      "type": "boolean",
+      "description": "利用可能なlocal FFmpeg/ffprobeが設定されているか。pathやsecretは含めない。"
+    },
+    "verification": {
+      "enum": [
+        "unverified",
+        "verified",
+        "blocked"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "generation_model_options": {
+      "type": "array",
+      "description": "既存generation_model_ids内の選択可能なモデルの公開名。",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label"],
+        "properties": {"id": {"type": "string", "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"}, "label": {"type": "string", "minLength": 1}}
+      }
+    },
+    "h3_lora_options": {
+      "type": "array",
+      "description": "native H3 profile用の現在インストール済みLoRA。品質や推奨強度を検証済みとはしない。",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label"],
+        "properties": {"id": {"type": "string", "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"}, "label": {"type": "string", "minLength": 1}}
+      }
+    },
+    "h3_lora_default_strength": {"const": 1.0, "description": "アプリ既定値。配布元推奨値ではない。"},
+    "video_vae_id": {"enum": ["official", "seamless_anime"], "description": "検証済みH3プロファイルの動画VAE。"},
+    "h3_denoise_fixed": {"const": 1.0, "description": "通常Videoのnative H3はempty AV latentから生成するため全scheduleで固定。"},
+    "generation_method": {"enum": ["h3", "h3_fast_tail", "pika_h3_flex", "h3_turbo"]},
+    "turbo_dependency_status": {"enum": ["unverified", "verified", "blocked"]},
+    "unavailable_reason": {"type": "string"},
+    "turbo_steps": {"const": [4, 6, 8]},
+    "turbo_default_steps": {"const": 6},
+    "turbo_strength": {"const": 1.0},
+    "turbo_low_vram": {"const": false},
+    "sampling_notice": {"type": "string"},
+    "relay_hires": {"type": "boolean"},
+    "variant_group": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,160}$"},
+    "verified_canvas": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "frame_count", "fps", "final_width", "final_height"],
+      "properties": {"width": {"const": 960}, "height": {"const": 544}, "frame_count": {"const": 124}, "fps": {"const": 24}, "final_width": {"enum": [960, 1920]}, "final_height": {"enum": [544, 1088]}},
+      "oneOf": [{"properties": {"final_width": {"const": 960}, "final_height": {"const": 544}}}, {"properties": {"final_width": {"const": 1920}, "final_height": {"const": 1088}}}]
+    },
+    "pika_sampling": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sampler", "evaluations", "guidance", "lora_strength", "shift_video", "shift_audio"],
+      "properties": {"sampler": {"const": "lcm"}, "evaluations": {"const": 6}, "guidance": {"const": 1}, "lora_strength": {"const": 1}, "shift_video": {"const": 12}, "shift_audio": {"const": 3}}
+    },
+    "feihou_saved_refmod_available": {"type": "boolean"},
+    "local_video_adapter_id": {"type": "string", "pattern": "^wad_local_[A-Za-z0-9_-]{8,160}$"},
+    "width_multiple": {"type": "integer", "minimum": 1},
+    "height_multiple": {"type": "integer", "minimum": 1},
+    "frame_multiple": {"type": "integer", "minimum": 1},
+    "frame_remainder": {"type": "integer", "minimum": 0},
+    "local_lora_options": {
+      "type": "array",
+      "description": "Current Wan-only local Video LoRA enum projection; opaque IDs only.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "stages"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 160},
+          "stages": {"type": "array", "uniqueItems": true, "items": {"enum": ["high", "low", "model"]}}
+        }
+      }
+    },
+    "native_h3": {"type": "boolean"},
+    "mode": {"enum": ["T2VA", "I2VA", "FL2VA", "L2VA", "RF2VA"]},
+    "capability_ids": {"type": "array", "items": {"type": "string", "pattern": "^vcap_[A-Za-z0-9_-]{8,160}$"}},
+    "defaults": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1},
+        "denoise": {"type": "number", "minimum": 0, "maximum": 1},
+        "frame_count": {"type": "integer", "minimum": 1}, "duration_ms": {"type": "integer", "minimum": 1},
+        "fps": {"type": "number", "exclusiveMinimum": 0}, "codec": {"type": "string"},
+        "audio": {"type": "boolean"}, "poster_enabled": {"type": "boolean"}
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

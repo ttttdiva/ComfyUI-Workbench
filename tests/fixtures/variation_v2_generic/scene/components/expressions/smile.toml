@@ -1,0 +1,5 @@
+collection_key = "expression"
+label = "Gentle smile"
+template_source = "gentle smile"
+base_weight = 1.0
+quality_score = 0.5

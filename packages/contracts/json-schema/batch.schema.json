@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/batch.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "batch_id": {
+      "$ref": "#/$defs/BatchId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "compose_plan_id": {
+      "$ref": "#/$defs/ComposePlanId"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "preview",
+        "queued",
+        "running",
+        "partial",
+        "completed",
+        "cancelled",
+        "failed"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/BatchItem"
+      },
+      "x-unique-by": [
+        "pattern_version_id",
+        "seed"
+      ]
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "completed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cancelled": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "batch_id",
+    "workspace_id",
+    "project_id",
+    "compose_plan_id",
+    "status",
+    "items",
+    "total",
+    "completed",
+    "failed",
+    "cancelled",
+    "created_at",
+    "updated_at"
+  ],
+  "$defs": {
+    "RequestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "SessionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PrincipalId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RunId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "AssetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CapabilityId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ManifestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityPackId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternSetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pts_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RenderProfileId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowSelectorId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ComposePlanId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cmp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "BatchId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^bat_[A-Za-z0-9_-]{8,160}$"
+    },
+    "BatchItemId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^bti_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PromptId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^pmt_[A-Za-z0-9_-]{8,160}$"
+    },
+    "GalleryId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^gal_[A-Za-z0-9_-]{8,160}$"
+    },
+    "EvaluationId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^eva_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RevisionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^rev_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PromotionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prm_[A-Za-z0-9_-]{8,160}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "BatchItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batch_item_id",
+        "prompt_id",
+        "pattern_version_id",
+        "identity_version_id",
+        "seed",
+        "status",
+        "output_version_id",
+        "source"
+      ],
+      "properties": {
+        "batch_item_id": {
+          "$ref": "#/$defs/BatchItemId"
+        },
+        "prompt_id": {
+          "$ref": "#/$defs/PromptId"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ManifestId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pattern_version_id": {
+          "$ref": "#/$defs/PatternVersionId"
+        },
+        "identity_version_id": {
+          "$ref": "#/$defs/IdentityVersionId"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "queued",
+            "running",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "ingested"
+          ]
+        },
+        "output_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutputVersionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/$defs/OutputSourceMetadata"
+        }
+      }
+    },
+    "OutputSourceMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "manifest_id"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "batch",
+            "reroll",
+            "retry",
+            "workflow_proposal",
+            "compose",
+            "direct"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^(?:bti|run|wfp|cmp)_[A-Za-z0-9_-]{8,160}$"
+        },
+        "manifest_id": {
+          "$ref": "#/$defs/ManifestId"
+        },
+        "parent_run_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "title": "Batch"
+}

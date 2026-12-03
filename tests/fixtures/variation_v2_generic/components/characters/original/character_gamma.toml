@@ -1,0 +1,14 @@
+component_kind = "selectable"
+role_id = "character"
+namespace_path = "characters/original/character_gamma"
+label = "Synthetic astronomer"
+template_source = "1girl, dark blue hair, braided hair, violet eyes"
+base_weight = 1.0
+quality_score = 0.5
+
+[compatibility]
+provides = ["character:astronomer", "person:female"]
+
+[metadata]
+kind = "character"
+allow_duplicate_in_scene = false

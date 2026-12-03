@@ -1,0 +1,630 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/evaluation-receipt.schema.json",
+  "title": "EvaluationWinnerReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_id",
+    "compare_id",
+    "workspace_id",
+    "project_id",
+    "evaluator_principal_id",
+    "gallery_ids",
+    "source_snapshots",
+    "comparison_checksum",
+    "expected_comparison_checksum",
+    "winner_gallery_id",
+    "winner_source_snapshot",
+    "evaluation_id",
+    "idempotency_key",
+    "request_digest",
+    "decision_sequence",
+    "immutable",
+    "created_at"
+  ],
+  "properties": {
+    "receipt_id": {
+      "$ref": "#/$defs/CompareReceiptId"
+    },
+    "compare_id": {
+      "$ref": "#/$defs/CompareId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "evaluator": {
+      "$ref": "#/$defs/PrincipalId"
+    },
+    "evaluator_principal_id": {
+      "$ref": "#/$defs/PrincipalId"
+    },
+    "source_snapshots": {
+      "$ref": "#/$defs/SourceSnapshots"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/SourceSnapshot"
+      }
+    },
+    "comparison_checksum": {
+      "$ref": "#/$defs/Sha256"
+    },
+    "winner_gallery_id": {
+      "$ref": "#/$defs/GalleryId"
+    },
+    "winner": {
+      "$ref": "#/$defs/SourceSnapshot"
+    },
+    "winner_snapshot": {
+      "$ref": "#/$defs/SourceSnapshot"
+    },
+    "evaluation_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvaluationId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "idempotency_key": {
+      "$ref": "#/$defs/IdempotencyKey"
+    },
+    "request_digest": {
+      "$ref": "#/$defs/Sha256"
+    },
+    "decision_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "immutable": {
+      "const": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "gallery_ids": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/GalleryId"
+      }
+    },
+    "expected_comparison_checksum": {
+      "$ref": "#/$defs/Sha256"
+    },
+    "winner_source_snapshot": {
+      "$ref": "#/$defs/SourceSnapshot"
+    },
+    "winner_source": {
+      "$ref": "#/$defs/SourceSnapshot"
+    },
+    "winner_checksum": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workspace_id",
+            "project_id"
+          ],
+          "properties": {
+            "workspace_id": {
+              "$ref": "#/$defs/WorkspaceId"
+            },
+            "project_id": {
+              "$ref": "#/$defs/ProjectId"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "AssetId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RunId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "StageRunId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ManifestId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternVersionId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "GalleryId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^gal_[A-Za-z0-9_-]{8,160}$"
+    },
+    "EvaluationId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^eva_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CompareId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^(?:cmpr|cpr)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CompareReceiptId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^cwr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "IdempotencyKey": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "StageId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^(?:stg|stage|sgr|run)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "SourceId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^[A-Za-z0-9_-]{8,160}$"
+    },
+    "SourceSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "checksum",
+        "workspace_id",
+        "project_id",
+        "immutable"
+      ],
+      "properties": {
+        "gallery_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GalleryId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "asset",
+            "output_version",
+            "stage",
+            "pattern_version"
+          ]
+        },
+        "source_id": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "checksum": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "project_id": {
+          "$ref": "#/$defs/ProjectId"
+        },
+        "immutable": {
+          "const": true
+        },
+        "backing_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backing_asset_checksum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutputVersionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pipeline_output_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ManifestId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pattern_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PatternVersionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ready",
+                "quarantined",
+                "trashed",
+                "archived"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "picture",
+                "video",
+                "audio"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*/[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "thumbnail_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/thumbnail$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "poster_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/poster$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/api/v1/assets/ast_[A-Za-z0-9_-]{8,160}/content$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/AssetId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/OutputVersionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "stage"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/StageId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "pattern_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "$ref": "#/$defs/PatternVersionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "backing_asset_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "backing_asset_id"
+            ]
+          },
+          "then": {
+            "required": [
+              "backing_asset_checksum"
+            ]
+          }
+        }
+      ]
+    },
+    "SourceSnapshots": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/SourceSnapshot"
+      },
+      "description": "Ordered immutable source snapshots; array order is part of comparison_checksum."
+    },
+    "PrincipalId": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 176,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    }
+  }
+}

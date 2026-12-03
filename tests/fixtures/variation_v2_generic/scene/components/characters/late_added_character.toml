@@ -1,0 +1,8 @@
+# This file is intentionally independent. Importing only this Candidate must
+# make it available without revising the Character Scene Program/Profile.
+collection_key = "character"
+label = "Synthetic astronomer"
+template_source = "1girl, dark blue hair, braided hair, violet eyes"
+provides_labels = ["character:astronomer", "person:female"]
+base_weight = 1.0
+quality_score = 0.5

@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-stage-run.schema.json",
+  "title": "Pipeline Stage Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage_run_id",
+    "pipeline_run_id",
+    "run_id",
+    "stage_index",
+    "stage_type",
+    "contract",
+    "input_refs",
+    "output_refs",
+    "manifest_id",
+    "status",
+    "attempt",
+    "fencing_token",
+    "lease_owner",
+    "lease_expires_at",
+    "cancel_requested",
+    "error_code",
+    "error_detail",
+    "skipped",
+    "pinned_intermediate",
+    "reused_from_stage_run_id",
+    "invalidated_reason"
+  ],
+  "properties": {
+    "stage_run_id": {
+      "type": "string",
+      "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "pipeline_run_id": {
+      "type": "string",
+      "pattern": "^prun_[A-Za-z0-9_-]{8,160}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "stage_index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "stage_type": {
+      "enum": [
+        "composition",
+        "identity_replace",
+        "img2img",
+        "inpaint",
+        "repair",
+        "upscale",
+        "external_handoff",
+        "custom"
+      ]
+    },
+    "contract": {
+      "$ref": "https://generation-studio.local/contracts/pipeline-stage-contract.schema.json"
+    },
+    "input_refs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "https://generation-studio.local/contracts/pipeline-binding.schema.json"
+          },
+          {
+            "$ref": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json"
+          }
+        ]
+      }
+    },
+    "output_refs": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json"
+      }
+    },
+    "manifest_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "claimed",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "quarantined",
+        "skipped",
+        "invalidated"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fencing_token": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lease_owner": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^wrk_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lease_expires_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_detail": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "skipped": {
+      "type": "boolean"
+    },
+    "pinned_intermediate": {
+      "type": "boolean"
+    },
+    "reused_from_stage_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "invalidated_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+category_order = ["count", "character", "outfit", "expression", "pose", "camera", "lighting", "background"]
+
+[[tags]]
+id = "one_person"
+prompt = "1girl"
+category = "count"
+
+[[tags]]
+id = "two_people"
+prompt = "2girls"
+category = "count"
+
+[[tags]]
+id = "standing"
+prompt = "standing"
+category = "pose"
+
+[[tags]]
+id = "selfie"
+prompt = "selfie"
+category = "pose"
+
+[[tags]]
+id = "full_body"
+prompt = "full body"
+category = "camera"
+
+[[tags]]
+id = "upper_body"
+prompt = "upper body"
+category = "camera"
+
+[[tags]]
+id = "white_blouse"
+prompt = "white blouse"
+category = "outfit"
+
+[[tags]]
+id = "open_blouse"
+prompt = "open blouse"
+category = "outfit"
+
+[[tags]]
+id = "pleated_skirt"
+prompt = "pleated skirt"
+category = "outfit"

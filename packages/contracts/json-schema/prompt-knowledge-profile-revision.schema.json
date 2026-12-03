@@ -1,0 +1,23 @@
+{
+  "$id": "https://generation-studio.local/contracts/prompt-knowledge-profile-revision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt Knowledge Profile Revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_revision_id", "profile_id", "workspace_id", "project_id", "revision", "parent_revision_id", "label", "description", "generic_only", "guide_ids", "checksum", "immutable", "created_at"],
+  "properties": {
+    "profile_revision_id": {"type": "string", "pattern": "^pkr_[A-Za-z0-9_-]{8,160}$"},
+    "profile_id": {"type": "string", "pattern": "^pkp_[A-Za-z0-9_-]{8,160}$"},
+    "workspace_id": {"type": "string", "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"},
+    "project_id": {"type": "string", "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "parent_revision_id": {"type": ["string", "null"], "pattern": "^pkr_[A-Za-z0-9_-]{8,160}$"},
+    "label": {"type": "string", "minLength": 1, "maxLength": 160},
+    "description": {"type": "string", "maxLength": 4000},
+    "generic_only": {"type": "boolean"},
+    "guide_ids": {"type": "array", "maxItems": 128, "uniqueItems": true, "items": {"type": "string", "pattern": "^pgg_[A-Za-z0-9_-]{8,160}$"}},
+    "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "immutable": {"const": true},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

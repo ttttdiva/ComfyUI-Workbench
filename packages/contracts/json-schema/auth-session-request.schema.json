@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/auth-session-request.schema.json",
+  "title": "Auth Session Issue Request",
+  "description": "Bootstrap-only session issuance input. The bootstrap credential is accepted once and is never persisted or echoed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_type",
+    "bootstrap_token"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "grant_type": {
+      "const": "bootstrap_token"
+    },
+    "bootstrap_token": {
+      "type": "string",
+      "pattern": "^bst_[A-Za-z0-9_-]{16,256}$",
+      "writeOnly": true
+    }
+  }
+}

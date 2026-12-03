@@ -1,0 +1,51 @@
+.shared-characters-dialog {
+  width: min(56rem, 100%);
+}
+
+.shared-characters-dialog section {
+  min-width: 0;
+  margin-block: var(--space-4);
+}
+
+.shared-characters-dialog article,
+.shared-characters-dialog label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+
+.shared-characters-columns,
+.shared-characters-diff {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-3);
+}
+
+.shared-characters-diff > div {
+  min-width: 0;
+  border: 1px solid var(--border-default, var(--line));
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.shared-characters-version {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.shared-characters-version input {
+  width: 6.5rem;
+}
+
+.shared-characters-snapshot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-1);
+}

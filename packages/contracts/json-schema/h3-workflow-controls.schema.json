@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-workflow-controls.schema.json",
+  "title": "H3 Typed Workflow Controls",
+  "description": "Semantic controls only. IDs are server-issued and must be allowlisted by the selected verified workflow selector; no raw graph, model path, or provider secret is accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "variation",
+    "strength",
+    "denoise",
+    "seed",
+    "reference_strength",
+    "pipeline_preset_id",
+    "generation_model_id",
+    "adapter_id",
+    "duration_seconds",
+    "adapter_strength",
+    "stage_settings"
+  ],
+  "properties": {
+    "planner_external_egress_approved": {"type": "boolean", "default": false},
+    "runtime_kind": {
+      "type": "string",
+      "enum": [
+        "local_comfy",
+        "minimax_api_v2"
+      ],
+      "default": "local_comfy"
+    },
+    "variation": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "strength": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "denoise": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reference_strength": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pipeline_preset_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^ppl_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generation_model_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adapter_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_seconds": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adapter_strength": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stage_settings": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "enabled",
+          "strength",
+          "denoise",
+          "generation_model_id",
+          "adapter_id"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "composition",
+              "identity_replace",
+              "repair"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "denoise": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "generation_model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "adapter_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "x-unique-by": [
+        "stage"
+      ]
+    },
+    "h3_upscale": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "adapter_strength": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "adapter_strength"
+        ]
+      },
+      "then": {
+        "properties": {
+          "adapter_id": {
+            "type": "string",
+            "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+          }
+        },
+        "required": [
+          "adapter_id"
+        ]
+      }
+    }
+  ]
+}

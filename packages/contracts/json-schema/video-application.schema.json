@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-application.schema.json",
+  "title": "Video Application",
+  "description": "Explicitly reviewable typed workflow application. It cannot carry a raw graph or path.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_application_id",
+    "video_plan_id",
+    "video_preview_id",
+    "workspace_id",
+    "project_id",
+    "purpose",
+    "prompt",
+    "workflow_selection",
+    "asset_bindings",
+    "media_settings",
+    "status",
+    "proposal_checksum",
+    "semantic_diff",
+    "idempotency_key",
+    "run_id",
+    "created_at",
+    "confirmed_at"
+  ],
+  "properties": {
+    "video_application_id": {
+      "type": "string",
+      "pattern": "^vapp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "video_plan_id": {
+      "type": "string",
+      "pattern": "^vpl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "video_preview_id": {
+      "type": "string",
+      "pattern": "^vpv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "purpose": {
+      "const": "video_prompt"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "workflow_selection": {
+      "$ref": "https://generation-studio.local/contracts/video-workflow-selection.schema.json"
+    },
+    "asset_bindings": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/video-asset-binding.schema.json"
+      }
+    },
+    "media_settings": {
+      "$ref": "https://generation-studio.local/contracts/video-media-settings.schema.json"
+    },
+    "status": {
+      "enum": [
+        "awaiting_confirmation",
+        "confirmed",
+        "rejected"
+      ]
+    },
+    "proposal_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "semantic_diff": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "before",
+          "after"
+        ],
+        "properties": {
+          "field": {
+            "enum": [
+              "prompt",
+              "reference_binding",
+              "workflow_selector",
+              "workflow_version",
+              "render_profile",
+              "generation_model",
+              "adapter",
+              "pipeline_preset",
+              "stage_settings",
+              "media_settings"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "before": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null",
+              "array"
+            ]
+          },
+          "after": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null",
+              "array"
+            ]
+          }
+        }
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "confirmed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

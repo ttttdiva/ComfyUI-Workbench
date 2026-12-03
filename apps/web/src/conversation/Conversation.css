@@ -1,0 +1,41 @@
+/* Previewを主役にした会話dock。通常操作と専門編集UIを同時に使える。 */
+.studio-shell.assistant-docked > .workspace-frame { margin-right: 440px; }
+.studio-shell .assistant-dock-backdrop { top: 54px; left: auto; bottom: 0; width: 440px; background: transparent; pointer-events: none; }
+.studio-shell .assistant-dock-backdrop .app-global-sheet { width: 100%; min-height: 0; height: 100%; padding: 16px 20px; pointer-events: auto; border-left: 1px solid var(--line); box-shadow: none; background: var(--surface-1); color: var(--text); }
+.assistant-dock-backdrop .assistant-sheet-content { padding-top: 0; }
+.assistant-sheet-content > p, .assistant-sheet-content textarea, .assistant-context-list dd { font-size: 15px; line-height: 1.6; }
+.assistant-context-list { max-height: 130px; overflow-y: auto; }
+.assistant-sheet-content .assistant-sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 var(--space-3); }
+.assistant-sheet-content .assistant-sheet-actions button { min-height: 44px; font-size: 14px; }
+.assistant-context-details > summary { display: flex; align-items: center; min-height: var(--control-height); padding: 0; color: var(--text-secondary); font-size: var(--font-size-md); font-weight: 500; cursor: pointer; list-style: none; }
+.assistant-context-details > summary::-webkit-details-marker { display: none; }
+/* Inspectorのdisclosureと同じ›/⌄を使い、native三角形を出さない。 */
+.assistant-context-details > summary::before { content: "›"; display: inline-block; width: 18px; flex-shrink: 0; }
+.assistant-context-details[open] > summary::before { content: "⌄"; }
+.assistant-sheet-content .assistant-egress-consent { margin-top: var(--space-2); font-size: var(--font-size-md); }
+.assistant-sheet-content textarea { width: 100%; box-sizing: border-box; min-height: 100px; }
+.studio-shell .canvas-conversation-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 420px); gap: 16px; align-items: stretch; min-height: 0; }
+.canvas-conversation-board > .canvas-materials-tray { grid-column: 1; position: absolute; z-index: 4; }
+.studio-shell .canvas-conversation-board > .canvas-agent-panel { grid-column: 2; grid-row: 1; order: 0; min-width: 0; overflow-y: auto; max-height: calc(100dvh - 200px); border-radius: 6px; margin: 0; align-content: start; }
+.studio-shell .canvas-conversation-board > .canvas-main-column { grid-column: 1; grid-row: 1; min-width: 0; }
+.studio-shell .canvas-agent-panel { padding: 18px; gap: 14px; }
+.studio-shell .canvas-agent-panel textarea, .studio-shell .canvas-agent-copy, .studio-shell .canvas-agent-context, .studio-shell .canvas-agent-error, .studio-shell .canvas-agent-plan h3, .studio-shell .canvas-agent-plan ul { font-size: 15px; line-height: 1.6; }
+.studio-shell .canvas-agent-plan .eyebrow, .studio-shell .canvas-agent-metadata dt, .studio-shell .canvas-agent-metadata dd, .studio-shell .canvas-agent-diff-item > ul li { font-size: 12px; line-height: 1.5; }
+.studio-shell .canvas-agent-panel button { min-height: 44px; }
+.studio-shell .canvas-agent-actions > span { font: inherit; font-size: 14px; }
+.canvas-agent-model { display: grid; gap: 8px; font-size: 14px; line-height: 1.6; }
+.canvas-agent-model select { min-height: 44px; font-size: 15px; width: 100%; }
+.conversation-output-review { display: grid; gap: 12px; font-size: 15px; line-height: 1.6; }
+.conversation-output-candidate { display: grid; gap: 8px; }
+.conversation-output-candidate img, .conversation-output-candidate video { width: 100%; max-height: 280px; object-fit: contain; }
+@media (max-width: 1100px) {
+  .studio-shell.assistant-docked > .workspace-frame { margin-right: 0; padding-bottom: 48dvh; }
+  .studio-shell .assistant-dock-backdrop { top: auto; left: 0; width: 100%; bottom: 58px; height: 46dvh; }
+  .studio-shell .assistant-dock-backdrop .app-global-sheet { border-left: 0; border-top: 1px solid var(--line); }
+  .studio-shell.assistant-docked .create-dock .media-create-stage-wrap { height: calc(54dvh - 200px); min-height: 160px; }
+  .assistant-dock-backdrop .agent-chat-log { max-height: 20dvh; min-height: 120px; }
+  .studio-shell .canvas-conversation-board { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .studio-shell .canvas-conversation-board > .canvas-main-column { grid-column: 1; grid-row: 1; min-height: 320px; }
+  .studio-shell .canvas-conversation-board > .canvas-agent-panel { grid-column: 1; grid-row: 2; max-height: none; }
+  .canvas-conversation-board .agent-chat-log { max-height: 300px; }
+}

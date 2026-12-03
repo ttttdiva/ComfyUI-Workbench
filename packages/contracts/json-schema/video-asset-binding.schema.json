@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-asset-binding.schema.json",
+  "title": "Video Asset Binding",
+  "description": "Checksum-pinned, scoped asset/output bindings. Local paths and raw graph objects are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_type",
+    "source_id",
+    "source_checksum",
+    "media_type",
+    "role",
+    "label"
+  ],
+  "properties": {
+    "source_type": {
+      "enum": [
+        "asset",
+        "output_version"
+      ]
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+        }
+      ]
+    },
+    "source_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "media_type": {
+      "enum": [
+        "image",
+        "video",
+        "audio"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^<(Picture|Video|Audio) [1-9][0-9]*>$",
+      "maxLength": 80
+    }
+  }
+}

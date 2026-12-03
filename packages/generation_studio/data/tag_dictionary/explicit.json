@@ -1,0 +1,294 @@
+{
+  "schema": "tag-dictionary-explicit/v1",
+  "description": "Adult Danbooru pose, act, and fluid tags with Japanese aliases.",
+  "entries": [
+    {
+      "name": "missionary",
+      "category": "sex",
+      "ja_aliases": [
+        "正常位",
+        "対面位"
+      ],
+      "aliases": [],
+      "related": [
+        "vaginal",
+        "folded_legs"
+      ]
+    },
+    {
+      "name": "doggystyle",
+      "category": "sex",
+      "ja_aliases": [
+        "後背位",
+        "バック"
+      ],
+      "aliases": [],
+      "related": [
+        "sex_from_behind",
+        "all_fours"
+      ]
+    },
+    {
+      "name": "cowgirl_position",
+      "category": "sex",
+      "ja_aliases": [
+        "騎乗位"
+      ],
+      "aliases": [],
+      "related": [
+        "girl_on_top",
+        "straddling"
+      ]
+    },
+    {
+      "name": "reverse_cowgirl_position",
+      "category": "sex",
+      "ja_aliases": [
+        "背面騎乗位"
+      ],
+      "aliases": [],
+      "related": [
+        "girl_on_top"
+      ]
+    },
+    {
+      "name": "mating_press",
+      "category": "sex",
+      "ja_aliases": [
+        "プレス正常位"
+      ],
+      "aliases": [],
+      "related": [
+        "missionary",
+        "folded_legs"
+      ]
+    },
+    {
+      "name": "spooning",
+      "category": "sex",
+      "ja_aliases": [
+        "側位"
+      ],
+      "aliases": [],
+      "related": [
+        "vaginal"
+      ]
+    },
+    {
+      "name": "fellatio",
+      "category": "sex",
+      "ja_aliases": [
+        "フェラ"
+      ],
+      "aliases": [],
+      "related": [
+        "oral",
+        "penis"
+      ]
+    },
+    {
+      "name": "cunnilingus",
+      "category": "sex",
+      "ja_aliases": [
+        "クンニ"
+      ],
+      "aliases": [],
+      "related": [
+        "oral"
+      ]
+    },
+    {
+      "name": "paizuri",
+      "category": "sex",
+      "ja_aliases": [
+        "パイズリ"
+      ],
+      "aliases": [],
+      "related": [
+        "breasts"
+      ]
+    },
+    {
+      "name": "handjob",
+      "category": "sex",
+      "ja_aliases": [
+        "手コキ"
+      ],
+      "aliases": [],
+      "related": [
+        "penis"
+      ]
+    },
+    {
+      "name": "footjob",
+      "category": "sex",
+      "ja_aliases": [
+        "足コキ"
+      ],
+      "aliases": [],
+      "related": [
+        "feet"
+      ]
+    },
+    {
+      "name": "vaginal",
+      "category": "sex",
+      "ja_aliases": [
+        "挿入",
+        "正常位挿入"
+      ],
+      "aliases": [],
+      "related": [
+        "penis",
+        "pussy"
+      ]
+    },
+    {
+      "name": "creampie",
+      "category": "fluids",
+      "ja_aliases": [
+        "中出し"
+      ],
+      "aliases": [],
+      "related": [
+        "cum",
+        "vaginal"
+      ]
+    },
+    {
+      "name": "facial",
+      "category": "fluids",
+      "ja_aliases": [
+        "顔射"
+      ],
+      "aliases": [],
+      "related": [
+        "cum",
+        "ejaculation"
+      ]
+    },
+    {
+      "name": "cum",
+      "category": "fluids",
+      "ja_aliases": [
+        "精液"
+      ],
+      "aliases": [],
+      "related": [
+        "ejaculation"
+      ]
+    },
+    {
+      "name": "squirt",
+      "category": "fluids",
+      "ja_aliases": [
+        "潮吹き"
+      ],
+      "aliases": [],
+      "related": [
+        "female_ejaculation"
+      ]
+    },
+    {
+      "name": "ahegao",
+      "category": "expression",
+      "ja_aliases": [
+        "アヘ顔"
+      ],
+      "aliases": [],
+      "related": [
+        "rolling_eyes",
+        "tongue_out"
+      ]
+    },
+    {
+      "name": "blush",
+      "category": "expression",
+      "ja_aliases": [
+        "赤面"
+      ],
+      "aliases": [],
+      "related": [
+        "embarrassed"
+      ]
+    },
+    {
+      "name": "sweat",
+      "category": "fluids",
+      "ja_aliases": [
+        "汗"
+      ],
+      "aliases": [],
+      "related": [
+        "wet"
+      ]
+    },
+    {
+      "name": "pussy_juice",
+      "category": "fluids",
+      "ja_aliases": [
+        "愛液"
+      ],
+      "aliases": [],
+      "related": [
+        "wet"
+      ]
+    },
+    {
+      "name": "girl_on_top",
+      "category": "sex",
+      "ja_aliases": [
+        "上に跨る"
+      ],
+      "aliases": [],
+      "related": [
+        "straddling",
+        "cowgirl_position"
+      ]
+    },
+    {
+      "name": "sex_from_behind",
+      "category": "sex",
+      "ja_aliases": [
+        "後ろから"
+      ],
+      "aliases": [],
+      "related": [
+        "doggystyle"
+      ]
+    },
+    {
+      "name": "all_fours",
+      "category": "pose",
+      "ja_aliases": [
+        "四つん這い"
+      ],
+      "aliases": [],
+      "related": [
+        "doggystyle"
+      ]
+    },
+    {
+      "name": "spread_legs",
+      "category": "pose",
+      "ja_aliases": [
+        "開脚"
+      ],
+      "aliases": [],
+      "related": [
+        "missionary"
+      ]
+    },
+    {
+      "name": "grabbing_hips",
+      "category": "pose",
+      "ja_aliases": [
+        "尻を掴む"
+      ],
+      "aliases": [],
+      "related": [
+        "sex_from_behind"
+      ]
+    }
+  ]
+}

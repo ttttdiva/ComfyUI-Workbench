@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "role": "camera",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "viewer-pov",
+      "label": "見る人の視点",
+      "category": "pov",
+      "prompt": "viewer point of view, looking at the subject"
+    },
+    {
+      "slug": "partner-pov",
+      "label": "相手の視点",
+      "category": "pov",
+      "prompt": "partner point of view, close intimate angle"
+    },
+    {
+      "slug": "bed-level",
+      "label": "ベッドの高さ",
+      "category": "level",
+      "prompt": "camera at bed level, horizontal view across sheets"
+    },
+    {
+      "slug": "over-shoulder",
+      "label": "肩越し",
+      "category": "angle",
+      "prompt": "over-the-shoulder camera"
+    },
+    {
+      "slug": "dutch-angle",
+      "label": "ダッチアングル",
+      "category": "angle",
+      "prompt": "dutch angle, tilted camera"
+    },
+    {
+      "slug": "from-below-torso",
+      "label": "下から胴に焦点",
+      "category": "angle",
+      "prompt": "from below, focused on the torso"
+    },
+    {
+      "slug": "face-close-up",
+      "label": "顔のクローズアップ",
+      "category": "crop",
+      "prompt": "tight face close-up"
+    },
+    {
+      "slug": "midriff-up",
+      "label": "みぞおちから上",
+      "category": "crop",
+      "prompt": "shot from the midriff up"
+    },
+    {
+      "slug": "whole-figure",
+      "label": "全身を収める",
+      "category": "crop",
+      "prompt": "whole figure in frame, some surrounding space"
+    },
+    {
+      "slug": "rear-view",
+      "label": "背面",
+      "category": "angle",
+      "prompt": "rear view, from behind"
+    },
+    {
+      "slug": "side-view",
+      "label": "側面",
+      "category": "angle",
+      "prompt": "side view of the body"
+    },
+    {
+      "slug": "top-down-view",
+      "label": "真上から",
+      "category": "angle",
+      "prompt": "top-down camera looking down"
+    },
+    {
+      "slug": "worm-eye-torso",
+      "label": "地面付近から胴",
+      "category": "angle",
+      "prompt": "very low worm's-eye view on the torso"
+    },
+    {
+      "slug": "eye-level-intimate",
+      "label": "目線の密着",
+      "category": "level",
+      "prompt": "eye-level intimate camera, close"
+    },
+    {
+      "slug": "slightly-above-face",
+      "label": "少し上から顔",
+      "category": "angle",
+      "prompt": "slightly above the face, looking down"
+    },
+    {
+      "slug": "from-behind-hip",
+      "label": "後ろから腰",
+      "category": "angle",
+      "prompt": "from behind at hip height"
+    },
+    {
+      "slug": "downward-bust-angle",
+      "label": "上から胸元",
+      "category": "angle",
+      "prompt": "downward angle toward the bust"
+    },
+    {
+      "slug": "kneeling-pov",
+      "label": "跪いた視点",
+      "category": "pov",
+      "prompt": "kneeling point of view, looking up"
+    },
+    {
+      "slug": "standing-over-pov",
+      "label": "上から見下ろす視点",
+      "category": "pov",
+      "prompt": "standing-over point of view, looking down at the subject"
+    },
+    {
+      "slug": "pillow-level",
+      "label": "枕の高さ",
+      "category": "level",
+      "prompt": "camera at pillow level on a bed"
+    },
+    {
+      "slug": "doorway-pov",
+      "label": "ドアからの視点",
+      "category": "pov",
+      "prompt": "point of view from a doorway"
+    },
+    {
+      "slug": "mirror-pov",
+      "label": "鏡越しの視点",
+      "category": "pov",
+      "prompt": "point of view through a mirror"
+    },
+    {
+      "slug": "first-person-hands",
+      "label": "一人称の手元",
+      "category": "pov",
+      "prompt": "first-person view with hands in the foreground"
+    },
+    {
+      "slug": "three-quarter-front",
+      "label": "斜め前",
+      "category": "angle",
+      "prompt": "three-quarter front view"
+    },
+    {
+      "slug": "three-quarter-rear",
+      "label": "斜め後ろ",
+      "category": "angle",
+      "prompt": "three-quarter rear view"
+    },
+    {
+      "slug": "extreme-close-eye",
+      "label": "目の極端アップ",
+      "category": "crop",
+      "prompt": "extreme close-up of an eye"
+    },
+    {
+      "slug": "lips-macro",
+      "label": "唇のマクロ",
+      "category": "crop",
+      "prompt": "macro shot of lips"
+    },
+    {
+      "slug": "hands-and-body",
+      "label": "手と身体",
+      "category": "crop",
+      "prompt": "camera focused on hands against the body"
+    },
+    {
+      "slug": "seated-eye-level",
+      "label": "座った目線",
+      "category": "level",
+      "prompt": "seated eye-level camera"
+    },
+    {
+      "slug": "ceiling-down-bed",
+      "label": "天井からベッド",
+      "category": "angle",
+      "prompt": "from the ceiling down onto a bed"
+    },
+    {
+      "slug": "side-bed-angle",
+      "label": "ベッドの横から",
+      "category": "angle",
+      "prompt": "from the side of the bed"
+    },
+    {
+      "slug": "from-foot-of-bed",
+      "label": "ベッドの足元から",
+      "category": "angle",
+      "prompt": "from the foot of the bed looking up the body"
+    },
+    {
+      "slug": "over-headboard",
+      "label": "ヘッドボード越し",
+      "category": "angle",
+      "prompt": "camera over the headboard looking down the bed"
+    },
+    {
+      "slug": "low-hip-level",
+      "label": "腰の高さ",
+      "category": "level",
+      "prompt": "camera at hip level"
+    },
+    {
+      "slug": "shoulder-cam",
+      "label": "肩の高さ",
+      "category": "level",
+      "prompt": "camera at shoulder height"
+    },
+    {
+      "slug": "voyeur-gap",
+      "label": "隙間からの視線",
+      "category": "pov",
+      "prompt": "voyeur angle through a small gap"
+    },
+    {
+      "slug": "through-fingers",
+      "label": "指の隙間から",
+      "category": "pov",
+      "prompt": "camera looking through fingers in the foreground"
+    },
+    {
+      "slug": "close-nape",
+      "label": "うなじのアップ",
+      "category": "crop",
+      "prompt": "close-up of the nape of the neck"
+    },
+    {
+      "slug": "chest-level-front",
+      "label": "正面の胸の高さ",
+      "category": "level",
+      "prompt": "front camera at chest level"
+    },
+    {
+      "slug": "distant-full-room",
+      "label": "部屋全体の引き",
+      "category": "crop",
+      "prompt": "distant camera showing the whole room and figure"
+    },
+    {
+      "slug": "over-hip-rear",
+      "label": "腰越しの背面",
+      "category": "angle",
+      "prompt": "just over the hip from the rear"
+    },
+    {
+      "slug": "between-knees-up",
+      "label": "膝の間から上",
+      "category": "pov",
+      "prompt": "from between the knees looking up the body"
+    },
+    {
+      "slug": "side-lying-level",
+      "label": "横臥の目線",
+      "category": "level",
+      "prompt": "camera level with a side-lying body"
+    },
+    {
+      "slug": "tight-two-shot",
+      "label": "密着二人フレーム",
+      "category": "crop",
+      "prompt": "tight two-shot camera on two adults"
+    }
+  ]
+}

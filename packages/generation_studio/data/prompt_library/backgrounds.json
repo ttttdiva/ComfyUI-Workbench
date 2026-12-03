@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "role": "background",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "bedroom-night",
+      "label": "夜の寝室",
+      "category": "bedroom",
+      "prompt": "dim bedroom at night, rumpled sheets, bedside lamp"
+    },
+    {
+      "slug": "rumpled-bed",
+      "label": "乱れたベッド",
+      "category": "bedroom",
+      "prompt": "rumpled bed, pillows scattered, intimate bedroom"
+    },
+    {
+      "slug": "love-hotel-room",
+      "label": "ラブホテルの部屋",
+      "category": "hotel",
+      "prompt": "love hotel room, mirrored walls, red ambient light"
+    },
+    {
+      "slug": "love-hotel-mirror",
+      "label": "ラブホテルの鏡",
+      "category": "hotel",
+      "prompt": "love hotel, large wall mirror, plush bed"
+    },
+    {
+      "slug": "bathroom-steam",
+      "label": "湯気の浴室",
+      "category": "bath",
+      "prompt": "steamy bathroom, fogged mirror, wet tiles"
+    },
+    {
+      "slug": "glass-shower",
+      "label": "ガラスのシャワー",
+      "category": "bath",
+      "prompt": "glass shower stall, running water, steam"
+    },
+    {
+      "slug": "onsen-indoor",
+      "label": "室内温泉",
+      "category": "onsen",
+      "prompt": "indoor onsen, stone bath, wooden ceiling, steam"
+    },
+    {
+      "slug": "onsen-outdoor-night",
+      "label": "夜の露天風呂",
+      "category": "onsen",
+      "prompt": "outdoor hot spring at night, rocks, steam, lanterns"
+    },
+    {
+      "slug": "office-night",
+      "label": "夜のオフィス",
+      "category": "office",
+      "prompt": "office at night, city lights through windows, empty desks"
+    },
+    {
+      "slug": "empty-office-desk",
+      "label": "誰もいないデスク",
+      "category": "office",
+      "prompt": "empty office desk after hours, lamp on"
+    },
+    {
+      "slug": "empty-classroom-adult",
+      "label": "無人の教室",
+      "category": "interior",
+      "prompt": "empty classroom at night, adult setting, moonlight on desks"
+    },
+    {
+      "slug": "living-room-night",
+      "label": "夜のリビング",
+      "category": "living",
+      "prompt": "living room at night, sofa, TV glow"
+    },
+    {
+      "slug": "balcony-night",
+      "label": "夜のバルコニー",
+      "category": "exterior",
+      "prompt": "night balcony, city skyline, cool air"
+    },
+    {
+      "slug": "forest-clearing-night",
+      "label": "夜の森の空き地",
+      "category": "exterior",
+      "prompt": "forest clearing at night, moonlight, grass"
+    },
+    {
+      "slug": "hot-spring-rock",
+      "label": "岩の温泉",
+      "category": "onsen",
+      "prompt": "rocky hot spring, rising steam, mountain night"
+    },
+    {
+      "slug": "hotel-corridor",
+      "label": "ホテルの廊下",
+      "category": "hotel",
+      "prompt": "dim hotel corridor, numbered doors, carpet"
+    },
+    {
+      "slug": "penthouse-window",
+      "label": "ペントハウスの窓",
+      "category": "hotel",
+      "prompt": "penthouse interior, floor-to-ceiling windows, night city"
+    },
+    {
+      "slug": "loft-apartment",
+      "label": "ロフトの部屋",
+      "category": "living",
+      "prompt": "loft apartment, brick wall, large windows"
+    },
+    {
+      "slug": "tatami-room",
+      "label": "畳の部屋",
+      "category": "traditional",
+      "prompt": "tatami room, low table, paper screens"
+    },
+    {
+      "slug": "futon-inn",
+      "label": "旅館の布団",
+      "category": "traditional",
+      "prompt": "Japanese inn, futon on tatami, paper lantern"
+    },
+    {
+      "slug": "rooftop-night",
+      "label": "夜の屋上",
+      "category": "exterior",
+      "prompt": "rooftop at night, city glow, wind"
+    },
+    {
+      "slug": "rainy-window-bedroom",
+      "label": "雨の窓辺の寝室",
+      "category": "bedroom",
+      "prompt": "bedroom, rain on the window, dim interior"
+    },
+    {
+      "slug": "candlelit-chamber",
+      "label": "蝋燭の部屋",
+      "category": "fantasy",
+      "prompt": "candlelit chamber, stone walls, drapes"
+    },
+    {
+      "slug": "fantasy-stone-chamber",
+      "label": "ファンタジーの石室",
+      "category": "fantasy",
+      "prompt": "fantasy stone chamber, canopy bed, torches"
+    },
+    {
+      "slug": "silk-canopy-bed",
+      "label": "天蓋付きベッド",
+      "category": "bedroom",
+      "prompt": "silk canopy bed, sheer curtains, plush pillows"
+    },
+    {
+      "slug": "messy-morning-bedroom",
+      "label": "朝の散らかった寝室",
+      "category": "bedroom",
+      "prompt": "messy morning bedroom, sunlight through curtains"
+    },
+    {
+      "slug": "sofa-living",
+      "label": "ソファのある居間",
+      "category": "living",
+      "prompt": "living room with a large sofa, low table, lamps"
+    },
+    {
+      "slug": "kitchen-night",
+      "label": "夜のキッチン",
+      "category": "living",
+      "prompt": "kitchen at night, under-cabinet lights, counter"
+    },
+    {
+      "slug": "dressing-room-mirror",
+      "label": "姿見のある部屋",
+      "category": "interior",
+      "prompt": "dressing room, full-length mirror, scattered clothes"
+    },
+    {
+      "slug": "spa-relaxation",
+      "label": "スパの休息室",
+      "category": "bath",
+      "prompt": "spa relaxation room, dim lights, towels"
+    },
+    {
+      "slug": "poolside-night",
+      "label": "夜のプールサイド",
+      "category": "exterior",
+      "prompt": "poolside at night, water reflections, lounge chairs"
+    },
+    {
+      "slug": "beach-moon",
+      "label": "月夜の浜辺",
+      "category": "exterior",
+      "prompt": "moonlit beach, wet sand, distant waves"
+    },
+    {
+      "slug": "castle-bedroom",
+      "label": "城の寝室",
+      "category": "fantasy",
+      "prompt": "castle bedroom, heavy drapes, carved bed"
+    },
+    {
+      "slug": "library-afterhours",
+      "label": "閉館後の図書室",
+      "category": "interior",
+      "prompt": "library after hours, tall shelves, lamp light"
+    },
+    {
+      "slug": "bar-corner",
+      "label": "バーの隅",
+      "category": "interior",
+      "prompt": "quiet bar corner after close, bottles, low light"
+    },
+    {
+      "slug": "jazz-lounge",
+      "label": "ジャズラウンジ",
+      "category": "interior",
+      "prompt": "jazz lounge, booth seats, warm lamps"
+    },
+    {
+      "slug": "greenhouse-night",
+      "label": "夜の温室",
+      "category": "exterior",
+      "prompt": "greenhouse at night, glass panes, plants"
+    },
+    {
+      "slug": "rooftop-hot-tub",
+      "label": "屋上の浴槽",
+      "category": "bath",
+      "prompt": "rooftop hot tub, night city, steam"
+    },
+    {
+      "slug": "luxury-bathroom",
+      "label": "豪華な浴室",
+      "category": "bath",
+      "prompt": "luxury bathroom, marble, large tub, candles"
+    },
+    {
+      "slug": "walk-in-closet",
+      "label": "ウォークインクローゼット",
+      "category": "interior",
+      "prompt": "walk-in closet, hanging clothes, mirror"
+    },
+    {
+      "slug": "hotel-window-city",
+      "label": "ホテル窓の夜景",
+      "category": "hotel",
+      "prompt": "hotel room, large window, night cityscape"
+    },
+    {
+      "slug": "moonlit-veranda",
+      "label": "月明かりの縁側",
+      "category": "traditional",
+      "prompt": "moonlit wooden veranda, garden silhouettes"
+    },
+    {
+      "slug": "camping-tent-interior",
+      "label": "テントの中",
+      "category": "exterior",
+      "prompt": "tent interior, sleeping bags, lantern glow"
+    },
+    {
+      "slug": "lakeside-night",
+      "label": "夜の湖畔",
+      "category": "exterior",
+      "prompt": "lakeside at night, still water, reeds"
+    },
+    {
+      "slug": "snow-cabin",
+      "label": "雪の山小屋",
+      "category": "interior",
+      "prompt": "snow cabin interior, fireplace, wood walls"
+    },
+    {
+      "slug": "marble-bath",
+      "label": "大理石の風呂",
+      "category": "bath",
+      "prompt": "marble bath hall, still water, columns"
+    },
+    {
+      "slug": "velvet-lounge",
+      "label": "ベルベットのラウンジ",
+      "category": "interior",
+      "prompt": "velvet lounge, deep sofas, dim lamps"
+    },
+    {
+      "slug": "dim-hallway",
+      "label": "薄暗い廊下",
+      "category": "interior",
+      "prompt": "dim apartment hallway, one door ajar"
+    },
+    {
+      "slug": "elevator-mirror",
+      "label": "鏡のあるエレベーター",
+      "category": "interior",
+      "prompt": "elevator interior, mirrored walls, warm light"
+    },
+    {
+      "slug": "paper-screen-room",
+      "label": "障子の部屋",
+      "category": "traditional",
+      "prompt": "room with paper screens, soft filtered light"
+    },
+    {
+      "slug": "penthouse-bedroom",
+      "label": "ペントハウスの寝室",
+      "category": "bedroom",
+      "prompt": "penthouse bedroom, skyline view, silk sheets"
+    },
+    {
+      "slug": "onsen-changing",
+      "label": "温泉の脱衣所",
+      "category": "onsen",
+      "prompt": "onsen changing room, wooden lockers, baskets"
+    },
+    {
+      "slug": "shower-tiled",
+      "label": "タイルのシャワー室",
+      "category": "bath",
+      "prompt": "tiled shower room, handheld shower, steam"
+    },
+    {
+      "slug": "love-hotel-theme",
+      "label": "テーマのあるホテル",
+      "category": "hotel",
+      "prompt": "themed love hotel room, dramatic lighting, round bed"
+    },
+    {
+      "slug": "office-meeting-after",
+      "label": "会議後のオフィス",
+      "category": "office",
+      "prompt": "office meeting room after hours, blinds closed"
+    },
+    {
+      "slug": "living-floor-cushions",
+      "label": "座椅子の居間",
+      "category": "living",
+      "prompt": "living room floor cushions, low table, night"
+    },
+    {
+      "slug": "inn-wooden-bath",
+      "label": "旅館の内湯",
+      "category": "onsen",
+      "prompt": "wooden indoor bath at a Japanese inn"
+    },
+    {
+      "slug": "night-garden",
+      "label": "夜の庭",
+      "category": "exterior",
+      "prompt": "private night garden, stone path, lanterns"
+    }
+  ]
+}

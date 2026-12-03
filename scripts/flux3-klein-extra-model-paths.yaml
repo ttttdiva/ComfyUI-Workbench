@@ -1,0 +1,10 @@
+# Workbench管理のFLUX.3 Image Klein補助モデルパスのテンプレート。
+# 明示した反映窓だけで --extra-model-paths-config に渡す。
+# portable本体のextra_model_paths.yamlは自動変更しない。
+# D:\AI\models\Cold_F はjunctionのため、Workbench launcherのreparse-point
+# 拒否境界を越えない実体側のF: aliasを記載する。
+workbench_owned_flux3_klein:
+  base_path: 'F:\AI\models\Cold_F\image\FLUX3'
+  diffusion_models: 'diffusion_models'
+  text_encoders: 'text_encoders'
+  vae: 'vae'

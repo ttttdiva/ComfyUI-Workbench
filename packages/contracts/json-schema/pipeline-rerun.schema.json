@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-rerun.schema.json",
+  "title": "Pipeline Partial Rerun Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "from_stage",
+    "mode",
+    "skip_optional_stages",
+    "pin_intermediate",
+    "expected_stage_checksums",
+    "idempotency_key"
+  ],
+  "properties": {
+    "from_stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "mode": {
+      "enum": [
+        "from_stage",
+        "seed_only",
+        "settings_only"
+      ]
+    },
+    "identity_source": {
+      "anyOf": [
+        {
+          "$ref": "https://generation-studio.local/contracts/pipeline-identity-source.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "settings": {
+      "$ref": "https://generation-studio.local/contracts/pipeline-settings.schema.json"
+    },
+    "skip_optional_stages": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      }
+    },
+    "pin_intermediate": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+      }
+    },
+    "expected_stage_checksums": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 3,
+      "propertyNames": {
+        "pattern": "^[123]$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "seed_only"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "seed"
+        ],
+        "properties": {
+          "seed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "settings_only"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "settings"
+        ],
+        "properties": {
+          "settings": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 64
+          }
+        }
+      }
+    }
+  ]
+}

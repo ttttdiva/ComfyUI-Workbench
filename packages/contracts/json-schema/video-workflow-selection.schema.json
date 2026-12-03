@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-workflow-selection.schema.json",
+  "title": "Video Workflow Selection",
+  "description": "Only server-registered workflow selectors, versions, profiles, models, adapters, presets, and named parameters may be selected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow_selector_id",
+    "workflow_version_id",
+    "render_profile_id",
+    "generation_model_id",
+    "adapter_id",
+    "pipeline_preset_id",
+    "stage_settings",
+    "named_parameters",
+    "verified"
+  ],
+  "allOf": [
+    {
+      "if": {"required": ["h3_turbo_settings"], "properties": {"h3_turbo_settings": {"type": "object"}}},
+      "then": {"required": ["generation_method"], "properties": {"generation_method": {"const": "h3_turbo"}}}
+    },
+    {
+      "if": {"required": ["generation_method"], "properties": {"generation_method": {"const": "h3_turbo"}}},
+      "then": {
+        "properties": {
+          "relay_hires": {"enum": [false, null]},
+          "pipeline_preset_id": {"type": "null"},
+          "stage_settings": {"maxItems": 0},
+          "local_loras": {"maxItems": 0},
+          "named_parameters": {"allOf": [
+            {"contains": {"properties": {"name": {"const": "steps"}}, "required": ["name"]}, "minContains": 0, "maxContains": 1},
+            {"not": {"contains": {"properties": {"name": {"const": "steps"}, "value": {"not": {"type": "integer", "enum": [4, 6, 8]}}}, "required": ["name", "value"]}}}
+          ]}
+        },
+        "not": {"required": ["local_video_adapter_id"]}
+      }
+    },
+    {
+      "if": {"required": ["h3_turbo_settings"], "properties": {"h3_turbo_settings": {"type": "object", "required": ["steps"], "properties": {"steps": {"const": 4}}}}},
+      "then": {"properties": {"named_parameters": {"not": {"contains": {"required": ["name", "value"], "properties": {"name": {"const": "steps"}, "value": {"not": {"const": 4}}}}}}}}
+    },
+    {
+      "if": {"required": ["h3_turbo_settings"], "properties": {"h3_turbo_settings": {"type": "object", "required": ["steps"], "properties": {"steps": {"const": 6}}}}},
+      "then": {"properties": {"named_parameters": {"not": {"contains": {"required": ["name", "value"], "properties": {"name": {"const": "steps"}, "value": {"not": {"const": 6}}}}}}}}
+    },
+    {
+      "if": {"required": ["h3_turbo_settings"], "properties": {"h3_turbo_settings": {"type": "object", "required": ["steps"], "properties": {"steps": {"const": 8}}}}},
+      "then": {"properties": {"named_parameters": {"not": {"contains": {"required": ["name", "value"], "properties": {"name": {"const": "steps"}, "value": {"not": {"const": 8}}}}}}}}
+    },
+    {
+      "not": {
+        "required": ["h3_lora", "h3_loras"]
+      }
+    },
+    {
+      "not": {
+        "required": ["local_loras", "h3_lora"]
+      }
+    },
+    {
+      "not": {
+        "required": ["local_loras", "h3_loras"]
+      }
+    }
+  ],
+  "properties": {
+    "workflow_selector_id": {
+      "type": "string",
+      "pattern": "^wsl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflow_version_id": {
+      "type": "string",
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "render_profile_id": {
+      "type": "string",
+      "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "generation_model_id": {
+      "type": "string",
+      "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "adapter_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "saved_refmod": {
+      "type": "object", "additionalProperties": false,
+      "required": ["refmod_id", "revision", "sha256", "source_checksum"],
+      "properties": {
+        "refmod_id": {"type": "string", "pattern": "^h3mod_[A-Za-z0-9_-]{8,160}$"},
+        "revision": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "source_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "local_video_adapter_id": {
+      "type": "string",
+      "pattern": "^wad_local_[A-Za-z0-9_-]{8,160}$"
+    },
+    "pipeline_preset_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^ppl_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stage_settings": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/video-stage-setting.schema.json"
+      },
+      "x-unique-by": [
+        "stage"
+      ]
+    },
+    "named_parameters": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "generation_method": {"enum": ["h3", "h3_turbo", "pika_h3_flex", "h3_fast_tail", null]},
+    "relay_hires": {"type": ["boolean", "null"]},
+    "h3_turbo_settings": {
+      "anyOf": [
+        {"type": "object", "additionalProperties": false, "properties": {
+          "steps": {"type": "integer", "enum": [4, 6, 8]},
+          "strength": {"type": "number", "const": 1.0},
+          "low_vram": {"const": false}
+        }},
+        {"type": "null"}
+      ]
+    },
+    "h3_video_vae": {
+      "description": "検証済みH3 profileに対応する動画VAE。省略時は公式。",
+      "enum": ["official", "seamless_anime", null]
+    },
+    "h3_lora": {
+      "description": "明示選択する任意H3 LoRA。runtime adapterとは別で、native H3 profileと現在の専用inventoryで検証する。",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adapter_id"],
+          "properties": {
+            "adapter_id": {"type": "string", "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"},
+            "strength": {"type": "number", "minimum": 0, "maximum": 2, "default": 1.0, "description": "1.0はアプリ既定値。品質検証済み・配布元推奨値ではない。"}
+          }
+        },
+        {"type": "null"}
+      ]
+    },
+    "h3_loras": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "明示選択する複数のH3 LoRA。順序を保持し、native H3 profileと現在の専用inventoryで各項目を検証する。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["adapter_id"],
+        "properties": {
+          "adapter_id": {"type": "string", "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"},
+          "strength": {"type": "number", "minimum": 0, "maximum": 2, "default": 1.0, "description": "1.0はアプリ既定値。品質検証済み・配布元推奨値ではない。"}
+        }
+      },
+      "x-unique-by": ["adapter_id"]
+    },
+    "local_loras": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "Wan-only local Video LoRA selections validated against the current server runtime enum.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["adapter_id", "stage"],
+        "properties": {
+          "adapter_id": {"type": "string", "pattern": "^wad_[A-Za-z0-9_-]{8,160}$"},
+          "strength": {"type": "number", "minimum": 0, "maximum": 2, "default": 1.0},
+          "stage": {"enum": ["high", "low", "model"]}
+        }
+      },
+      "x-unique-by": ["adapter_id", "stage"]
+    },
+    "verified": {
+      "const": true
+    }
+  }
+}

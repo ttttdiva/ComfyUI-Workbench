@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/workflow-definition.schema.json",
+  "title": "Studio Workflow Definition",
+  "description": "Semantic, versioned source of truth. A ComfyUI graph is deliberately not part of this DTO.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "required"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "prompt",
+            "negative_prompt",
+            "seed",
+            "image",
+            "video",
+            "mask",
+            "number",
+            "text",
+            "choice"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "default": {}
+      }
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowDefinitionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 165,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^evt_[A-Za-z0-9_-]{8,160}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "version",
+    "label",
+    "definition_hash",
+    "inputs",
+    "outputs",
+    "capabilities",
+    "compiler_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "workflow_id": {
+      "$ref": "#/$defs/workflowDefinitionId"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "definition_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slot"
+      },
+      "uniqueItems": true
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slot"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opaqueId"
+      },
+      "uniqueItems": true
+    },
+    "required_models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opaqueId"
+      },
+      "uniqueItems": true
+    },
+    "required_custom_nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opaqueId"
+      },
+      "uniqueItems": true
+    },
+    "compiler_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "ui_source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*[\\\\])(?!.*\\.\\.)[A-Za-z0-9._/~+-]+$"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "enabled",
+        "disabled",
+        "blocked",
+        "not_started"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    }
+  }
+}

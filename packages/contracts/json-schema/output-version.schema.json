@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/output-version.schema.json",
+  "title": "Immutable Output Version",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]*$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowDefinitionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 165,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^evt_[A-Za-z0-9_-]{8,160}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "output_id",
+    "output_version_id",
+    "workspace_id",
+    "project_id",
+    "asset_id",
+    "run_id",
+    "manifest_id",
+    "version",
+    "checksum",
+    "immutable",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "output_id": {
+      "$ref": "#/$defs/outputId"
+    },
+    "output_version_id": {
+      "$ref": "#/$defs/outputVersionId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/projectId"
+    },
+    "asset_id": {
+      "$ref": "#/$defs/assetId"
+    },
+    "run_id": {
+      "$ref": "#/$defs/runId"
+    },
+    "stage_run_id": {
+      "$ref": "#/$defs/opaqueId"
+    },
+    "manifest_id": {
+      "$ref": "#/$defs/manifestId"
+    },
+    "source_output_id": {
+      "$ref": "#/$defs/outputId"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "immutable": {
+      "const": true
+    },
+    "decision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "Good",
+        "Maybe",
+        "Needs Revision",
+        "Reject",
+        "Favorite",
+        "Winner",
+        null
+      ]
+    },
+    "winner": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 10000
+    },
+    "provenance_json": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

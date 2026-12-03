@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/image-generation-catalog.schema.json",
+  "title": "Image Generation Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "selections",
+    "engines",
+    "families",
+    "models",
+    "controls",
+    "defaults",
+    "available",
+    "issues",
+    "server_time"
+  ],
+  "properties": {
+    "selections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/selection"
+      }
+    },
+    "engines": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "transport": {
+            "enum": [
+              "browser",
+              "api",
+              "local"
+            ]
+          },
+          "provider_family": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160
+          },
+          "default_for_provider": {
+            "type": "boolean"
+          },
+          "max_input_assets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18
+          },
+          "max_reference_assets": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18
+          },
+          "structured_capabilities": {
+            "$ref": "#/$defs/structuredCapabilities"
+          },
+          "supported_attachment_roles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "role"
+                  ],
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                    },
+                    "value": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "available": {
+                      "type": "boolean"
+                    },
+                    "verification": {
+                      "enum": [
+                        "configured",
+                        "unconfigured",
+                        "unverified",
+                        "verified",
+                        "fake",
+                        "blocked"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "base_model_label": { "type": ["string", "null"], "maxLength": 120 },
+          "recommendation_available": { "type": "boolean" },
+          "recommendation": { "anyOf": [{ "$ref": "#/$defs/recommendationProjection" }, { "type": "null" }] },
+          "lora_options": { "type": "array", "items": { "$ref": "#/$defs/loraOption" } },
+          "max_loras": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "quality_availability": { "$ref": "#/$defs/qualityAvailabilityMap" },
+          "controls": { "type": "array", "items": { "$ref": "#/$defs/control" } },
+          "defaults": { "type": "object" },
+          "capabilities": { "type": "array", "items": { "type": "string" } },
+          "fixed_recipe": { "$ref": "#/$defs/fixedRecipe" }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "defaults": {
+      "type": "object"
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "requires_metered_confirmation": {
+      "type": "boolean"
+    },
+    "provider_defaults": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^ims_[A-Za-z0-9_-]{8,160}$"
+      }
+    },
+    "preferred_provider_family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "server_time": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "recommendationIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "setting": { "type": ["string", "null"], "maxLength": 96 }
+      }
+    },
+    "recommendationProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "base_model_label", "source_ref", "resource_id", "revision", "settings", "positive_prompt", "negative_prompt", "default_settings_enabled", "default_prompt_enabled", "issues"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "base_model_label": { "type": ["string", "null"], "maxLength": 120 },
+        "source_ref": { "type": ["string", "null"], "maxLength": 1000, "pattern": "^https?://[^\\s]+$" },
+        "resource_id": { "type": ["string", "null"], "maxLength": 200, "pattern": "^(?:ims|imd|wad)_[A-Za-z0-9_.:-]{1,199}$" },
+        "revision": { "type": ["string", "null"], "maxLength": 200, "pattern": "^(?!.*(?:token|secret|password|credential|authorization|cookie|api[_-]?key|session))[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$" },
+        "settings": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } },
+        "positive_prompt": { "type": "string", "maxLength": 32000 },
+        "negative_prompt": { "type": "string", "maxLength": 32000 },
+        "default_settings_enabled": { "type": "boolean" },
+        "default_prompt_enabled": { "type": "boolean" },
+        "issues": { "type": "array", "items": { "$ref": "#/$defs/recommendationIssue" } }
+      }
+    },
+    "loraOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter_id", "label"],
+      "properties": {
+        "adapter_id": { "type": "string", "pattern": "^wad_[A-Za-z0-9_-]{8,160}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "display_name": { "type": ["string", "null"] },
+        "category": { "type": ["string", "null"] },
+        "preview_url": { "type": ["string", "null"], "pattern": "^/api/v1/" },
+        "base_model_label": { "type": ["string", "null"], "maxLength": 120 },
+        "recommendation_available": { "type": "boolean" },
+        "recommendation_source_ref": { "type": ["string", "null"], "maxLength": 1000, "pattern": "^https?://[^\\s]+$" },
+        "recommendation_revision": { "type": ["string", "null"], "maxLength": 200 },
+        "recommendation": { "anyOf": [{ "$ref": "#/$defs/recommendationProjection" }, { "type": "null" }] }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["control_id", "label", "control_type"],
+      "properties": {
+        "control_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "control_type": { "type": "string", "enum": ["text", "textarea", "integer", "number", "boolean", "select", "asset"] },
+        "options": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["option_id", "label"], "properties": { "option_id": { "type": "string" }, "label": { "type": "string" } } } },
+        "default": {},
+        "minimum": { "type": ["number", "null"] },
+        "maximum": { "type": ["number", "null"] },
+        "step": { "type": ["number", "null"] },
+        "required": { "type": "boolean" }
+      }
+    },
+    "qualityAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feature", "available", "issues", "reason"],
+      "properties": {
+        "feature": { "type": "string" },
+        "available": { "type": "boolean" },
+        "issues": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" }
+      }
+    },
+    "qualityAvailabilityMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/qualityAvailability" }
+    },
+    "fixedRecipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recipe_id", "prompt", "prompt_editable", "input_slots", "fixed_parameters", "notices"],
+      "properties": {
+        "recipe_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 32000 },
+        "prompt_editable": { "type": "boolean" },
+        "input_slots": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["role", "label", "description", "image_number"], "properties": { "role": { "type": "string" }, "label": { "type": "string" }, "description": { "type": "string" }, "image_number": { "type": "integer", "minimum": 1 }, "required": { "type": "boolean" }, "min_items": { "type": "integer", "minimum": 0 }, "max_items": { "type": "integer", "minimum": 0 } } } },
+        "fixed_parameters": { "type": "object", "additionalProperties": false, "required": ["lora_strength", "scale"], "properties": { "lora_strength": { "type": "number" }, "scale": { "type": "number" } } },
+        "notices": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_model_selection_id",
+        "engine_id",
+        "family_id",
+        "model_id",
+        "label",
+        "executor_kind",
+        "transport",
+        "provider_family",
+        "default_for_provider",
+        "max_input_assets",
+        "available",
+        "issues",
+        "max_reference_assets",
+        "structured_capabilities"
+      ],
+      "properties": {
+        "image_model_selection_id": {
+          "type": "string",
+          "pattern": "^ims_[A-Za-z0-9_-]{8,160}$"
+        },
+        "engine_id": {
+          "type": "string"
+        },
+        "family_id": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executor_kind": {
+          "enum": [
+            "remote_image",
+            "comfy"
+          ]
+        },
+        "transport": {
+          "enum": [
+            "browser",
+            "api",
+            "local"
+          ]
+        },
+        "provider_family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        },
+        "default_for_provider": {
+          "type": "boolean"
+        },
+        "max_input_assets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "defaults": {
+          "type": "object"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "generic_reference_requires_metered_confirmation": {
+          "type": "boolean"
+        },
+        "requires_metered_confirmation": {
+          "type": "boolean"
+        },
+        "max_reference_assets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "structured_capabilities": {
+          "$ref": "#/$defs/structuredCapabilities"
+        },
+        "supported_attachment_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                  },
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "available": {
+                    "type": "boolean"
+                  },
+                  "verification": {
+                    "enum": [
+                      "configured",
+                      "unconfigured",
+                      "unverified",
+                      "verified",
+                      "fake",
+                      "blocked"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "base_model_label": { "type": ["string", "null"], "maxLength": 120 },
+        "recommendation_available": { "type": "boolean" },
+        "recommendation": { "anyOf": [{ "$ref": "#/$defs/recommendationProjection" }, { "type": "null" }] },
+        "lora_options": { "type": "array", "items": { "$ref": "#/$defs/loraOption" } },
+        "max_loras": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "quality_availability": { "$ref": "#/$defs/qualityAvailabilityMap" },
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "fixed_recipe": { "$ref": "#/$defs/fixedRecipe" }
+      }
+    },
+    "structuredCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "multi_character",
+        "max_character_prompts",
+        "character_positioning",
+        "per_character_negative_prompt",
+        "image_to_image",
+        "inpaint_mode",
+        "vibe_transfer",
+        "max_vibes",
+        "alpha_output"
+      ],
+      "properties": {
+        "multi_character": {
+          "type": "boolean"
+        },
+        "max_character_prompts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 22
+        },
+        "character_positioning": {
+          "type": "boolean"
+        },
+        "precise_reference_version": {"type": "string", "const": "v5"},
+        "character_action_tags": {
+          "type": "boolean",
+          "default": false
+        },
+        "per_character_negative_prompt": {
+          "type": "boolean"
+        },
+        "image_to_image": {
+          "type": "boolean"
+        },
+        "inpaint_mode": {
+          "type": "string",
+          "enum": [
+            "unsupported",
+            "native",
+            "fallback"
+          ]
+        },
+        "vibe_transfer": {
+          "type": "boolean"
+        },
+        "max_vibes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "alpha_output": {
+          "type": "boolean"
+        },
+        "region_layout": {
+          "type": "boolean",
+          "default": false
+        },
+        "region_edit": {
+          "type": "boolean",
+          "default": false
+        },
+        "region_operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "create",
+              "keep",
+              "move",
+              "replace",
+              "remove"
+            ]
+          },
+          "default": []
+        }
+      }
+    }
+  }
+}

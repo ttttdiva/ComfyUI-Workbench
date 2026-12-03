@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/identity-strategy-publish.schema.json",
+  "title": "Identity Strategy Publish Request",
+  "description": "Publish is explicitly bound to a verified immutable strategy profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "strategy_profile_id",
+    "idempotency_key"
+  ],
+  "properties": {
+    "strategy_profile_id": {
+      "type": "string",
+      "pattern": "^isp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "successor_version_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    }
+  }
+}

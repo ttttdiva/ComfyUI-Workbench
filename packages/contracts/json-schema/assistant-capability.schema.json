@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/assistant-capability.schema.json",
+  "title": "Assistant Provider Capability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider_id",
+    "label",
+    "provider_kind",
+    "requires_credential",
+    "requires_external_egress",
+    "managed_runtime",
+    "supports_cost_budget",
+    "enabled",
+    "models",
+    "version_refs",
+    "evidence",
+    "server_issued"
+  ],
+  "properties": {
+    "provider_id": {
+      "$ref": "#/$defs/providerId"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "kind": {
+      "enum": [
+        "fake",
+        "local",
+        "remote"
+      ]
+    },
+    "provider_kind": {
+      "enum": [
+        "remote_api",
+        "local_openai",
+        "cli",
+        "fake"
+      ],
+      "description": "Server-owned execution boundary. This is metadata, not a client-selectable endpoint or command."
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/model"
+      },
+      "x-unique-by": [
+        "model_id"
+      ]
+    },
+    "version_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/versionRefs"
+      },
+      "x-unique-by": [
+        "purpose",
+        "instruction_profile"
+      ]
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "server_issued": {
+      "const": true
+    },
+    "default": {
+      "type": "boolean",
+      "description": "Whether this provider is the server-selected default for new jobs."
+    },
+    "configured": {
+      "type": "boolean",
+      "description": "Whether the server has the non-secret configuration required to select this provider."
+    },
+    "available": {
+      "type": "boolean",
+      "description": "Whether the provider is currently available to the worker."
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "catalog": {
+      "$ref": "#/$defs/catalog"
+    },
+    "requires_credential": {
+      "type": "boolean",
+      "description": "Whether this provider requires a server-side credential reference."
+    },
+    "requires_external_egress": {
+      "type": "boolean",
+      "description": "Whether a request must carry explicit external-egress consent."
+    },
+    "managed_runtime": {
+      "type": "boolean",
+      "description": "Whether the server owns provider process/runtime lifecycle."
+    },
+    "supports_cost_budget": {
+      "type": "boolean",
+      "description": "Whether this provider enforces a positive request cost budget."
+    },
+    "default_max_cost_micros": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 1000000000,
+      "description": "Server-issued default per-request cost ceiling in micro-dollars when cost budgeting is supported."
+    },
+    "reasoning_efforts": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/reasoningEffort" }
+    },
+    "default_reasoning_effort": {
+      "$ref": "#/$defs/reasoningEffort"
+    },
+    "reasoning_effort": {
+      "$ref": "#/$defs/reasoningEffort",
+      "description": "Selected/default reasoning effort when a provider exposes one scalar value."
+    }
+  },
+  "$defs": {
+    "providerId": {
+      "type": "string",
+      "pattern": "^(?:llp_[A-Za-z0-9_-]{8,160}|prv_antigravity_cli)$",
+      "description": "Server-issued provider ID; the Antigravity CLI retains its existing public ID."
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^(?:lmd_[A-Za-z0-9_-]{8,160}|lmd_grok_4)$",
+      "description": "Server-issued model ID."
+    },
+    "capabilityId": {
+      "type": "string",
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "purpose": {
+      "enum": [
+        "image_prompt",
+        "manga_plan",
+        "video_prompt",
+        "improve_prompt",
+        "h3_base",
+        "h3_reference"
+      ]
+    },
+    "capability": {
+      "enum": [
+        "structured_output",
+        "system_instruction",
+        "few_shot",
+        "output_format",
+        "target_cancel",
+        "timeout",
+        "idempotency",
+        "image_prompt",
+        "manga_plan",
+        "video_prompt",
+        "improve_prompt",
+        "h3_base",
+        "h3_reference"
+      ]
+    },
+    "verification": {
+      "enum": [
+        "fake",
+        "configured",
+        "verified",
+        "blocked"
+      ]
+    },
+    "status": {
+      "enum": [
+        "available",
+        "configured",
+        "fake",
+        "needs_api_key",
+        "unavailable",
+        "blocked"
+      ]
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "status", "fetched_at", "expires_at"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["deepinfra"]
+        },
+        "status": {
+          "enum": ["fresh", "stale", "unavailable"]
+        },
+        "fetched_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "error_code": {
+          "type": "string",
+          "pattern": "^catalog_[a-z0-9_]{1,64}$"
+        }
+      }
+    },
+    "reasoningEffort": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "label",
+        "capabilities",
+        "enabled",
+        "server_issued",
+        "verification"
+      ],
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/modelId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capability"
+          }
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "max_context_tokens": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "max_output_tokens": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "deprecated": {
+          "type": ["boolean", "string", "null"],
+          "maxLength": 128
+        },
+        "replaced_by": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "pricing": {
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": ["number", "string"],
+            "minimum": 0,
+            "maximum": 1000000000000000,
+            "maxLength": 128
+          },
+          "propertyNames": {
+            "pattern": "^(?!.*(?:api_key|authorization|credential|password|secret))[a-z][a-z0-9_]{0,63}$"
+          }
+        },
+        "server_issued": {
+          "const": true
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "default": {
+          "type": "boolean"
+        },
+        "configured": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "served_alias": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Server-owned alias used only by a managed local runtime; never an arbitrary client command value."
+        },
+        "reasoning_efforts": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/reasoningEffort" }
+        },
+        "default_reasoning_effort": {
+          "$ref": "#/$defs/reasoningEffort"
+        },
+        "reasoning_effort": {
+          "$ref": "#/$defs/reasoningEffort"
+        },
+        "runtime": {
+          "type": "string",
+          "enum": ["llama_cpp", "responses_api", "codex_cli", "openai_compatible", "fake"]
+        },
+        "quantization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "supports_reasoning": { "type": "boolean" },
+        "supports_tools": { "type": "boolean" },
+        "supports_structured_output": { "type": "boolean" },
+        "supports_image": { "type": "boolean" },
+        "supports_audio": { "type": "boolean" },
+        "mtp_supported": { "type": "boolean" },
+        "mtp_mode": {
+          "type": "string",
+          "enum": ["available", "unavailable"]
+        }
+      }
+    },
+    "versionRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "system_instruction",
+        "few_shot_set",
+        "output_format"
+      ],
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "instruction_profile": {
+          "enum": [
+            "general",
+            "nsfw"
+          ],
+          "description": "Server-owned prompt instruction profile selected for this immutable asset reference."
+        },
+        "system_instruction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "system_instruction_version_id",
+            "version",
+            "checksum",
+            "label"
+          ],
+          "properties": {
+            "system_instruction_version_id": {
+              "type": "string",
+              "pattern": "^siv_[A-Za-z0-9_-]{8,160}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checksum": {
+              "$ref": "#/$defs/checksum"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            }
+          }
+        },
+        "few_shot_set": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "few_shot_set_version_id",
+            "version",
+            "checksum",
+            "label"
+          ],
+          "properties": {
+            "few_shot_set_version_id": {
+              "type": "string",
+              "pattern": "^fsv_[A-Za-z0-9_-]{8,160}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checksum": {
+              "$ref": "#/$defs/checksum"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            }
+          }
+        },
+        "output_format": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "output_format_version_id",
+            "version",
+            "checksum",
+            "label",
+            "purpose"
+          ],
+          "properties": {
+            "output_format_version_id": {
+              "type": "string",
+              "pattern": "^ofv_[A-Za-z0-9_-]{8,160}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checksum": {
+              "$ref": "#/$defs/checksum"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "purpose": {
+              "$ref": "#/$defs/purpose"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verification",
+        "source"
+      ],
+      "properties": {
+        "verification": {
+          "enum": [
+            "fake",
+            "configured",
+            "verified",
+            "blocked"
+          ]
+        },
+        "source": {
+          "enum": [
+            "registry",
+            "operator",
+            "runtime"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capability_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/capabilityId"
+          }
+        },
+        "configured": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      }
+    }
+  }
+}

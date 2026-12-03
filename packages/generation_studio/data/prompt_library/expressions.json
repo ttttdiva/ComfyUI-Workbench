@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "role": "expression",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "shy-glance",
+      "label": "羞恥の視線",
+      "category": "shy",
+      "prompt": "shy expression, glancing aside"
+    },
+    {
+      "slug": "embarrassed-blush",
+      "label": "恥ずかしそうな頬",
+      "category": "shy",
+      "prompt": "embarrassed expression, deep blush"
+    },
+    {
+      "slug": "aroused-flushed",
+      "label": "欲情した頬",
+      "category": "aroused",
+      "prompt": "aroused expression, flushed face"
+    },
+    {
+      "slug": "ahegao-lite",
+      "label": "軽く蕩けた顔",
+      "category": "aroused",
+      "prompt": "light ahegao, flushed face, slightly rolling eyes, open mouth"
+    },
+    {
+      "slug": "rolling-eyes-flushed",
+      "label": "上目で蕩ける",
+      "category": "aroused",
+      "prompt": "eyes rolling back slightly, heavy blush"
+    },
+    {
+      "slug": "biting-lip",
+      "label": "唇を噛む",
+      "category": "tease",
+      "prompt": "biting lower lip, heated expression"
+    },
+    {
+      "slug": "looking-away-shy",
+      "label": "視線を逸らす",
+      "category": "shy",
+      "prompt": "looking away, embarrassed"
+    },
+    {
+      "slug": "bedroom-eyes",
+      "label": "色っぽい目",
+      "category": "aroused",
+      "prompt": "bedroom eyes, half-lidded gaze"
+    },
+    {
+      "slug": "tears-of-pleasure",
+      "label": "快感の涙",
+      "category": "aroused",
+      "prompt": "tears of pleasure, flushed face"
+    },
+    {
+      "slug": "sleepy-afterglow",
+      "label": "事後の眠そうな顔",
+      "category": "afterglow",
+      "prompt": "sleepy afterglow expression, soft smile"
+    },
+    {
+      "slug": "naughty-smile",
+      "label": "悪戯な笑み",
+      "category": "tease",
+      "prompt": "naughty smile, knowing eyes"
+    },
+    {
+      "slug": "surprised-caught",
+      "label": "見つかった驚き",
+      "category": "surprise",
+      "prompt": "surprised caught expression, wide eyes"
+    },
+    {
+      "slug": "pleading-eyes",
+      "label": "ねだる目",
+      "category": "aroused",
+      "prompt": "pleading eyes, slightly open mouth"
+    },
+    {
+      "slug": "kissing-face",
+      "label": "キスの直前",
+      "category": "intimate",
+      "prompt": "kissing face, eyes half closed, lips parted"
+    },
+    {
+      "slug": "gentle-smile",
+      "label": "穏やかな微笑み",
+      "category": "sfw",
+      "prompt": "gentle smile, relaxed eyes"
+    },
+    {
+      "slug": "soft-blush",
+      "label": "薄い赤面",
+      "category": "sfw",
+      "prompt": "soft blush, calm expression"
+    },
+    {
+      "slug": "sleepy-eyes",
+      "label": "眠そうな目",
+      "category": "sfw",
+      "prompt": "sleepy eyes, drowsy expression"
+    },
+    {
+      "slug": "curious-look",
+      "label": "好奇心の目",
+      "category": "sfw",
+      "prompt": "curious expression, bright eyes"
+    },
+    {
+      "slug": "confident-smirk",
+      "label": "自信のある微笑",
+      "category": "sfw",
+      "prompt": "confident smirk"
+    },
+    {
+      "slug": "pouting",
+      "label": "口を尖らせる",
+      "category": "sfw",
+      "prompt": "pouting lips, slightly furrowed brows"
+    },
+    {
+      "slug": "teary-sad",
+      "label": "悲しそうな涙目",
+      "category": "sfw",
+      "prompt": "teary sad expression"
+    },
+    {
+      "slug": "surprised-wide",
+      "label": "目を見開く",
+      "category": "sfw",
+      "prompt": "surprised wide eyes"
+    },
+    {
+      "slug": "focused-serious",
+      "label": "真剣な表情",
+      "category": "sfw",
+      "prompt": "serious focused expression"
+    },
+    {
+      "slug": "laughing-closed-eyes",
+      "label": "目を閉じて笑う",
+      "category": "sfw",
+      "prompt": "laughing with eyes closed"
+    },
+    {
+      "slug": "peaceful-rest",
+      "label": "安らぎ",
+      "category": "sfw",
+      "prompt": "peaceful resting expression"
+    },
+    {
+      "slug": "warm-smile",
+      "label": "温かい笑顔",
+      "category": "sfw",
+      "prompt": "warm smile, kind eyes"
+    },
+    {
+      "slug": "nervous-light",
+      "label": "少し緊張",
+      "category": "sfw",
+      "prompt": "nervous expression, light blush"
+    },
+    {
+      "slug": "half-lidded-desire",
+      "label": "半眼の欲情",
+      "category": "aroused",
+      "prompt": "half-lidded eyes, desire"
+    },
+    {
+      "slug": "open-mouth-breath",
+      "label": "口を開けて息",
+      "category": "aroused",
+      "prompt": "open mouth, breathing heavily"
+    },
+    {
+      "slug": "heavy-lidded-blush",
+      "label": "重い瞼と赤面",
+      "category": "aroused",
+      "prompt": "heavy-lidded eyes, strong blush"
+    },
+    {
+      "slug": "through-lashes",
+      "label": "睫毛越しの視線",
+      "category": "intimate",
+      "prompt": "looking through lashes, seductive"
+    },
+    {
+      "slug": "averted-embarrassed",
+      "label": "伏し目がち",
+      "category": "shy",
+      "prompt": "eyes averted, embarrassed flush"
+    },
+    {
+      "slug": "needy-gaze",
+      "label": "欲しがる視線",
+      "category": "aroused",
+      "prompt": "needy gaze, parted lips"
+    },
+    {
+      "slug": "satisfied-afterglow",
+      "label": "満たされた事後",
+      "category": "afterglow",
+      "prompt": "satisfied afterglow, relaxed smile"
+    },
+    {
+      "slug": "trembling-lip",
+      "label": "唇を震わせる",
+      "category": "aroused",
+      "prompt": "trembling lips, teary eyes"
+    },
+    {
+      "slug": "wet-eyes-pleasure",
+      "label": "潤んだ目",
+      "category": "aroused",
+      "prompt": "wet shining eyes, pleasure"
+    },
+    {
+      "slug": "smirk-tease",
+      "label": "嘲るような微笑",
+      "category": "tease",
+      "prompt": "teasing smirk"
+    },
+    {
+      "slug": "shy-peek",
+      "label": "恥ずかしそうに覗く",
+      "category": "shy",
+      "prompt": "peeking shyly, one eye visible"
+    },
+    {
+      "slug": "love-drunk",
+      "label": "惚れた顔",
+      "category": "intimate",
+      "prompt": "love-drunk expression, soft eyes"
+    },
+    {
+      "slug": "gasping-soft",
+      "label": "小さく喘ぐ",
+      "category": "aroused",
+      "prompt": "soft gasping expression, open mouth"
+    },
+    {
+      "slug": "drowsy-kiss",
+      "label": "眠たげなキス顔",
+      "category": "intimate",
+      "prompt": "drowsy kissing expression"
+    },
+    {
+      "slug": "possessive-look",
+      "label": "独占する目",
+      "category": "intimate",
+      "prompt": "possessive look, intense eyes"
+    },
+    {
+      "slug": "inviting-smile",
+      "label": "誘う微笑",
+      "category": "tease",
+      "prompt": "inviting smile, lidded eyes"
+    },
+    {
+      "slug": "overwhelmed-blush",
+      "label": "溺れそうな赤面",
+      "category": "aroused",
+      "prompt": "overwhelmed blush, dazed eyes"
+    },
+    {
+      "slug": "quiet-moan-face",
+      "label": "静かに声を殺す",
+      "category": "aroused",
+      "prompt": "quiet moan, biting back a sound"
+    },
+    {
+      "slug": "half-smile-after",
+      "label": "事後の半笑み",
+      "category": "afterglow",
+      "prompt": "half smile after intimacy"
+    },
+    {
+      "slug": "glassy-eyes",
+      "label": "焦点の合わない目",
+      "category": "aroused",
+      "prompt": "glassy unfocused eyes, flushed"
+    },
+    {
+      "slug": "biting-finger-shy",
+      "label": "指を噛んで恥じらう",
+      "category": "shy",
+      "prompt": "biting a finger, shy expression"
+    },
+    {
+      "slug": "covering-mouth-shy",
+      "label": "口元を隠す",
+      "category": "shy",
+      "prompt": "hand covering mouth, embarrassed"
+    },
+    {
+      "slug": "viewer-blush",
+      "label": "こちらを見て赤面",
+      "category": "intimate",
+      "prompt": "looking at viewer, blushing"
+    },
+    {
+      "slug": "sidelong-naughty",
+      "label": "流し目の悪戯",
+      "category": "tease",
+      "prompt": "sidelong naughty glance"
+    },
+    {
+      "slug": "furrowed-pleasure",
+      "label": "快感に眉を寄せる",
+      "category": "aroused",
+      "prompt": "furrowed brows, pleasure"
+    },
+    {
+      "slug": "parted-lips",
+      "label": "唇を少し開ける",
+      "category": "intimate",
+      "prompt": "parted lips, soft gaze"
+    },
+    {
+      "slug": "crying-happy",
+      "label": "嬉し泣き",
+      "category": "intimate",
+      "prompt": "happy tears, smiling"
+    },
+    {
+      "slug": "fierce-desire",
+      "label": "強い欲情",
+      "category": "aroused",
+      "prompt": "fierce desire, intense stare"
+    },
+    {
+      "slug": "tender-aftercare",
+      "label": "事後の優しさ",
+      "category": "afterglow",
+      "prompt": "tender aftercare expression"
+    },
+    {
+      "slug": "caught-mid-breath",
+      "label": "息を飲んだ顔",
+      "category": "surprise",
+      "prompt": "caught mid-breath, startled blush"
+    },
+    {
+      "slug": "smug-after",
+      "label": "事後の得意げ",
+      "category": "afterglow",
+      "prompt": "smug satisfied expression"
+    },
+    {
+      "slug": "downturned-shy-eyes",
+      "label": "伏し目",
+      "category": "shy",
+      "prompt": "downturned shy eyes"
+    },
+    {
+      "slug": "wide-aroused",
+      "label": "見開いた欲情",
+      "category": "aroused",
+      "prompt": "wide aroused eyes, flushed cheeks"
+    }
+  ]
+}

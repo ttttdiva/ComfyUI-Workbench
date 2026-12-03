@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/execution-manifest.schema.json",
+  "title": "Immutable Execution Manifest",
+  "description": "Run-start snapshot. This schema contains references and hashes, not raw ComfyUI graph payloads or filesystem paths.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]*$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "imageSaveSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["png", "jpeg", "webp"]
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 90
+        },
+        "jpeg_background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "default": "#ffffff"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "format": { "const": "webp" } },
+            "required": ["format"]
+          },
+          "then": {
+            "properties": { "quality": { "default": 85 } }
+          }
+        }
+      ]
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "checksum"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "asset",
+            "output_version",
+            "identity_version",
+            "pattern_version",
+            "workflow_version",
+            "model",
+            "custom_node"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "asset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/assetId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "output_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/outputVersionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "workflow_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/workflowVersionId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowDefinitionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 165,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^evt_[A-Za-z0-9_-]{8,160}$"
+    },
+    "executorKind": {
+      "type": "string",
+      "enum": [
+        "comfy",
+        "remote_image",
+        "remote_video"
+      ]
+    },
+    "providerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,159}(?:/[a-z0-9][a-z0-9._:-]{0,95})?$"
+    },
+    "novelaiApiModelId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$"
+    },
+    "presetLineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset_ids", "layers", "resolved_checksum"],
+      "properties": {
+        "preset_ids": { "type": "array", "maxItems": 64, "items": { "type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$" } },
+        "layers": { "type": "array", "maxItems": 64, "items": { "type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$" } },
+        "resolved_checksum": { "$ref": "#/$defs/checksum" },
+        "layer_revisions": { "type": "array", "maxItems": 64, "items": { "type": "object", "additionalProperties": false, "required": ["preset_id", "revision_id", "revision", "checksum", "stack_order"], "properties": { "preset_id": { "type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$" }, "revision_id": { "type": "string", "pattern": "^psr_[A-Za-z0-9_-]{8,160}$" }, "revision": { "type": "integer", "minimum": 1 }, "checksum": { "$ref": "#/$defs/checksum" }, "stack_order": { "type": "integer", "minimum": 0, "maximum": 63 } } } }
+      }
+    },
+    "promptFragmentLineage": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["component_id", "component_revision_id", "revision", "checksum", "namespace", "selection_order"],
+        "properties": {
+          "component_id": { "type": "string", "pattern": "^vpc_[A-Za-z0-9_-]{8,160}$" },
+          "component_revision_id": { "type": "string", "pattern": "^vpcr_[A-Za-z0-9_-]{8,160}$" },
+          "revision": { "type": "integer", "minimum": 1 },
+          "checksum": { "$ref": "#/$defs/checksum" },
+          "namespace": { "type": "string", "maxLength": 512 },
+          "selection_order": { "type": "integer", "minimum": 0, "maximum": 255 }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "manifest_id",
+    "run_id",
+    "workspace_id",
+    "project_id",
+    "created_at",
+    "inputs",
+    "parameters",
+    "manifest_checksum"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "manifest_id": {
+      "$ref": "#/$defs/manifestId"
+    },
+    "run_id": {
+      "$ref": "#/$defs/runId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/projectId"
+    },
+    "parent_manifest_id": {
+      "$ref": "#/$defs/opaqueId"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_id",
+        "version",
+        "definition_hash",
+        "compiled_graph_hash"
+      ],
+      "properties": {
+        "workflow_id": {
+          "$ref": "#/$defs/workflowDefinitionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "definition_hash": {
+          "$ref": "#/$defs/checksum"
+        },
+        "compiled_graph_hash": {
+          "$ref": "#/$defs/checksum"
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt",
+        "negative_prompt",
+        "seed"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "negative_prompt": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "denoise": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "extras": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        }
+      }
+    },
+    "model_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "compiler_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "capability_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opaqueId"
+      }
+    },
+    "manifest_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "executor_kind": {
+      "$ref": "#/$defs/executorKind",
+      "default": "comfy"
+    },
+    "provider_id": {
+      "$ref": "#/$defs/providerId"
+    },
+    "model_id": {
+      "$ref": "#/$defs/modelId"
+    },
+    "novelai_api_model_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/novelaiApiModelId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "image_width": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "image_height": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "metered": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "image_save": {
+      "anyOf": [
+        { "$ref": "#/$defs/imageSaveSettings" },
+        { "type": "null" }
+      ],
+      "description": "Optional output encoding profile; separate from provider generation controls."
+    },
+    "image_semantics": {
+      "$ref": "image-generation-semantics.schema.json"
+    },
+    "prompt_pin": {
+      "anyOf": [
+        { "$ref": "generation-prompt-pin.schema.json" },
+        { "type": "null" }
+      ],
+      "description": "Generate-time immutable assistant revision/reference pin."
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Bounded immutable semantic lineage; provider payloads, credentials, graphs, and paths are not allowed.",
+      "maxProperties": 32,
+      "additionalProperties": true,
+      "properties": {
+        "presets": { "$ref": "#/$defs/presetLineage" },
+        "prompt_fragments": { "$ref": "#/$defs/promptFragmentLineage" },
+        "variation": { "type": "object", "additionalProperties": true, "maxProperties": 32 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "executor_kind": {
+            "const": "remote_image"
+          }
+        },
+        "required": [
+          "executor_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "provider_id",
+          "model_id"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "workflow"
+              ]
+            },
+            {
+              "required": [
+                "compiler_version"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "executor_kind": {
+            "const": "remote_video"
+          }
+        },
+        "required": ["executor_kind"]
+      },
+      "then": {
+        "required": ["provider_id", "model_id"],
+        "not": {
+          "anyOf": [
+            { "required": ["workflow"] },
+            { "required": ["compiler_version"] }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "executor_kind": {
+            "const": "comfy"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "workflow",
+          "compiler_version"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider_id": {
+            "const": "novelai"
+          }
+        },
+        "required": [
+          "provider_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "novelai_api_model_id"
+        ],
+        "properties": {
+          "novelai_api_model_id": {
+            "$ref": "#/$defs/novelaiApiModelId"
+          }
+        }
+      }
+    }
+  ]
+}

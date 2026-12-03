@@ -1,0 +1,21 @@
+collection_key = "outfit"
+label = "Generic summer uniform"
+template_source = "white blouse, pleated skirt, ribbon"
+provides_labels = ["outfit:uniform"]
+base_weight = 1.0
+quality_score = 0.6
+
+[definition]
+kind = "outfit"
+
+[definition.wear.blouse]
+regions = ["torso"]
+nodes = [{ tag_id = "white_blouse", weight = 1.0 }]
+
+[definition.wear.blouse.states.open]
+add_nodes = [{ tag_id = "open_blouse", weight = 1.0 }]
+suppress_atom_keys = ["white_blouse"]
+
+[definition.wear.skirt]
+regions = ["hips", "upper_legs"]
+nodes = [{ tag_id = "pleated_skirt", weight = 1.0 }]

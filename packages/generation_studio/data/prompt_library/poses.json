@@ -1,0 +1,833 @@
+{
+  "schema_version": 1,
+  "role": "pose",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "all-fours",
+      "label": "四つん這い",
+      "category": "solo-floor",
+      "prompt": "on all fours, back slightly arched, looking forward",
+      "party_size": 1
+    },
+    {
+      "slug": "arching-back",
+      "label": "背中を反らす",
+      "category": "solo-standing",
+      "prompt": "standing, arching back, chest lifted",
+      "party_size": 1
+    },
+    {
+      "slug": "legs-together-lying",
+      "label": "脚を揃えて横たわる",
+      "category": "solo-lying",
+      "prompt": "lying down, legs together, arms relaxed",
+      "party_size": 1
+    },
+    {
+      "slug": "knees-bent-lying",
+      "label": "膝を立てて横たわる",
+      "category": "solo-lying",
+      "prompt": "lying on back, knees bent, feet on the bed",
+      "party_size": 1
+    },
+    {
+      "slug": "sitting-thighs-together",
+      "label": "太ももを揃えて座る",
+      "category": "solo-sitting",
+      "prompt": "sitting with thighs pressed together, upright torso",
+      "party_size": 1
+    },
+    {
+      "slug": "sitting-desk-edge",
+      "label": "机の縁に座る",
+      "category": "solo-sitting",
+      "prompt": "sitting on the edge of a desk, legs dangling",
+      "party_size": 1
+    },
+    {
+      "slug": "bending-over-table",
+      "label": "テーブルに身を預ける",
+      "category": "solo-standing",
+      "prompt": "bending over a table, hands on the surface",
+      "party_size": 1
+    },
+    {
+      "slug": "stretching-in-towel",
+      "label": "タオルで伸びをする",
+      "category": "solo-standing",
+      "prompt": "stretching while holding a towel, arms raised",
+      "party_size": 1
+    },
+    {
+      "slug": "arms-up-undressing",
+      "label": "腕を上げて服を脱ぐ",
+      "category": "solo-standing",
+      "prompt": "arms raised overhead, in the motion of undressing",
+      "party_size": 1
+    },
+    {
+      "slug": "covering-chest",
+      "label": "胸を隠す",
+      "category": "solo-covering",
+      "prompt": "standing, hands covering chest",
+      "party_size": 1
+    },
+    {
+      "slug": "covering-groin",
+      "label": "股間を隠す",
+      "category": "solo-covering",
+      "prompt": "hands covering groin, slightly hunched",
+      "party_size": 1
+    },
+    {
+      "slug": "peeking-over-shoulder",
+      "label": "肩越しに覗く",
+      "category": "solo-standing",
+      "prompt": "peeking over one shoulder, torso twisted",
+      "party_size": 1
+    },
+    {
+      "slug": "reclining-sofa",
+      "label": "ソファに身を預ける",
+      "category": "solo-sitting",
+      "prompt": "reclining on a sofa, one arm along the backrest",
+      "party_size": 1
+    },
+    {
+      "slug": "lying-on-stomach",
+      "label": "うつ伏せ",
+      "category": "solo-lying",
+      "prompt": "lying on stomach, chin on hands",
+      "party_size": 1
+    },
+    {
+      "slug": "prone-looking-up",
+      "label": "うつ伏せで顔を上げる",
+      "category": "solo-lying",
+      "prompt": "lying prone, lifting head to look up",
+      "party_size": 1
+    },
+    {
+      "slug": "sitting-bed-edge",
+      "label": "ベッドの縁に座る",
+      "category": "solo-sitting",
+      "prompt": "sitting on the edge of a bed, feet on the floor",
+      "party_size": 1
+    },
+    {
+      "slug": "kneeling-on-bed",
+      "label": "ベッドの上で跪く",
+      "category": "solo-kneeling",
+      "prompt": "kneeling on a bed, upright torso",
+      "party_size": 1
+    },
+    {
+      "slug": "one-knee-up-stand",
+      "label": "片膝を立てて立つ",
+      "category": "solo-standing",
+      "prompt": "standing with one foot raised on a ledge",
+      "party_size": 1
+    },
+    {
+      "slug": "wall-lean-arched",
+      "label": "壁に背を反らす",
+      "category": "solo-standing",
+      "prompt": "leaning back against a wall, back arched",
+      "party_size": 1
+    },
+    {
+      "slug": "sitting-on-heels",
+      "label": "正座に近い座り",
+      "category": "solo-sitting",
+      "prompt": "sitting back on heels, hands on thighs",
+      "party_size": 1
+    },
+    {
+      "slug": "one-leg-raised-lying",
+      "label": "片脚を上げて横たわる",
+      "category": "solo-lying",
+      "prompt": "lying on back, one leg raised",
+      "party_size": 1
+    },
+    {
+      "slug": "hugging-pillow",
+      "label": "枕を抱きしめる",
+      "category": "solo-lying",
+      "prompt": "lying down hugging a pillow",
+      "party_size": 1
+    },
+    {
+      "slug": "wrapped-in-sheet",
+      "label": "シーツに包まる",
+      "category": "solo-lying",
+      "prompt": "body wrapped in a sheet, reclining",
+      "party_size": 1
+    },
+    {
+      "slug": "towel-held-chest",
+      "label": "タオルを胸に当てる",
+      "category": "solo-standing",
+      "prompt": "standing, holding a towel to the chest",
+      "party_size": 1
+    },
+    {
+      "slug": "pulling-shirt-hem",
+      "label": "シャツの裾をつまむ",
+      "category": "solo-standing",
+      "prompt": "standing, pulling at the hem of a shirt",
+      "party_size": 1
+    },
+    {
+      "slug": "adjusting-strap",
+      "label": "ストラップを直す",
+      "category": "solo-standing",
+      "prompt": "one hand adjusting a shoulder strap",
+      "party_size": 1
+    },
+    {
+      "slug": "sitting-window-sill",
+      "label": "窓枠に座る",
+      "category": "solo-sitting",
+      "prompt": "sitting on a window sill, one knee bent",
+      "party_size": 1
+    },
+    {
+      "slug": "head-hanging-back",
+      "label": "頭を後ろに落とす",
+      "category": "solo-lying",
+      "prompt": "lying back, head hanging slightly off the edge",
+      "party_size": 1
+    },
+    {
+      "slug": "kneeling-lean-forward",
+      "label": "跪いて前傾",
+      "category": "solo-kneeling",
+      "prompt": "kneeling and leaning forward, hands on the bed",
+      "party_size": 1
+    },
+    {
+      "slug": "standing-legs-crossed",
+      "label": "脚を組んで立つ",
+      "category": "solo-standing",
+      "prompt": "standing with legs crossed at the ankle",
+      "party_size": 1
+    },
+    {
+      "slug": "astride-chair-back",
+      "label": "椅子の背に跨る",
+      "category": "solo-sitting",
+      "prompt": "sitting astride a chair facing the backrest",
+      "party_size": 1
+    },
+    {
+      "slug": "lying-curled",
+      "label": "丸まって横たわる",
+      "category": "solo-lying",
+      "prompt": "lying curled on one side, knees drawn in",
+      "party_size": 1
+    },
+    {
+      "slug": "tiptoe-reach-up",
+      "label": "つま先立ちで手を伸ばす",
+      "category": "solo-standing",
+      "prompt": "standing on tiptoes, reaching upward",
+      "party_size": 1
+    },
+    {
+      "slug": "floor-lean-back",
+      "label": "床で上体を預ける",
+      "category": "solo-sitting",
+      "prompt": "sitting on the floor, leaning back on both hands",
+      "party_size": 1
+    },
+    {
+      "slug": "kneeling-hands-thighs",
+      "label": "跪いて太腿に手",
+      "category": "solo-kneeling",
+      "prompt": "kneeling upright, hands resting on thighs",
+      "party_size": 1
+    },
+    {
+      "slug": "lying-on-elbow",
+      "label": "肘をついて横たわる",
+      "category": "solo-lying",
+      "prompt": "lying on side, propped up on one elbow",
+      "party_size": 1
+    },
+    {
+      "slug": "hug-own-knee",
+      "label": "自分の膝を抱える",
+      "category": "solo-sitting",
+      "prompt": "sitting, hugging one knee to the chest",
+      "party_size": 1
+    },
+    {
+      "slug": "hand-on-doorframe",
+      "label": "ドア枠に手",
+      "category": "solo-standing",
+      "prompt": "standing in a doorway, one hand on the frame",
+      "party_size": 1
+    },
+    {
+      "slug": "bend-at-waist",
+      "label": "腰から前に折る",
+      "category": "solo-standing",
+      "prompt": "bending at the waist, looking back",
+      "party_size": 1
+    },
+    {
+      "slug": "modest-knees-together-sit",
+      "label": "膝を揃えて座る",
+      "category": "solo-sitting",
+      "prompt": "sitting with knees and thighs together, modest posture",
+      "party_size": 1
+    },
+    {
+      "slug": "reclining-headboard",
+      "label": "ヘッドボードに寄りかかる",
+      "category": "solo-sitting",
+      "prompt": "sitting against a headboard, legs extended",
+      "party_size": 1
+    },
+    {
+      "slug": "face-down-pillow",
+      "label": "枕に顔を埋める",
+      "category": "solo-lying",
+      "prompt": "lying face down, face buried in a pillow",
+      "party_size": 1
+    },
+    {
+      "slug": "hands-on-knees-stand",
+      "label": "膝に手を当てて立つ",
+      "category": "solo-standing",
+      "prompt": "standing, slightly bent, hands on knees",
+      "party_size": 1
+    },
+    {
+      "slug": "sideways-on-sofa",
+      "label": "ソファに横座り",
+      "category": "solo-sitting",
+      "prompt": "sitting sideways on a sofa, legs folded",
+      "party_size": 1
+    },
+    {
+      "slug": "seiza-upright",
+      "label": "正座",
+      "category": "solo-sitting",
+      "prompt": "seiza sitting, back straight, hands on lap",
+      "party_size": 1
+    },
+    {
+      "slug": "diagonal-on-bed",
+      "label": "ベッドに斜めに寝る",
+      "category": "solo-lying",
+      "prompt": "lying diagonally across a bed",
+      "party_size": 1
+    },
+    {
+      "slug": "hip-cocked-look-down",
+      "label": "腰を横に落とす",
+      "category": "solo-standing",
+      "prompt": "standing with one hip cocked, looking down",
+      "party_size": 1
+    },
+    {
+      "slug": "sitting-on-cushion",
+      "label": "座布団に座る",
+      "category": "solo-sitting",
+      "prompt": "sitting on a floor cushion, relaxed",
+      "party_size": 1
+    },
+    {
+      "slug": "arms-crossed-cover",
+      "label": "腕で胸を隠す",
+      "category": "solo-covering",
+      "prompt": "arms crossed over chest, covering pose",
+      "party_size": 1
+    },
+    {
+      "slug": "pulling-blanket-up",
+      "label": "毛布を引き上げる",
+      "category": "solo-lying",
+      "prompt": "lying down, pulling a blanket up over the body",
+      "party_size": 1
+    },
+    {
+      "slug": "legs-over-bed-edge",
+      "label": "脚をベッドから出す",
+      "category": "solo-lying",
+      "prompt": "lying on a bed with legs hanging over the edge",
+      "party_size": 1
+    },
+    {
+      "slug": "chin-on-knees-bed",
+      "label": "ベッドで膝に顎",
+      "category": "solo-sitting",
+      "prompt": "sitting on a bed, chin resting on knees",
+      "party_size": 1
+    },
+    {
+      "slug": "straddling",
+      "label": "跨る",
+      "category": "pair-intimate",
+      "prompt": "one adult straddling the other's lap, close bodies",
+      "party_size": 2
+    },
+    {
+      "slug": "lap-sit",
+      "label": "膝の上に座る",
+      "category": "pair-intimate",
+      "prompt": "one adult sitting on the other's lap, facing sideways",
+      "party_size": 2
+    },
+    {
+      "slug": "from-behind-standing",
+      "label": "後ろから立つ",
+      "category": "pair-intimate",
+      "prompt": "two adults standing, one close behind the other",
+      "party_size": 2
+    },
+    {
+      "slug": "missionary-adjacent-lying",
+      "label": "向かい合って横たわる",
+      "category": "pair-lying",
+      "prompt": "two adults lying face to face, one above the other",
+      "party_size": 2
+    },
+    {
+      "slug": "cowgirl-adjacent-sitting",
+      "label": "対面で跨って座る",
+      "category": "pair-sitting",
+      "prompt": "one adult sitting astride the other, facing them",
+      "party_size": 2
+    },
+    {
+      "slug": "wall-pin",
+      "label": "壁に押し付ける",
+      "category": "pair-standing",
+      "prompt": "one adult pinning the other against a wall",
+      "party_size": 2
+    },
+    {
+      "slug": "carrying-hold",
+      "label": "抱き上げる",
+      "category": "pair-standing",
+      "prompt": "one adult carrying the other in their arms",
+      "party_size": 2
+    },
+    {
+      "slug": "kneeling-oral-adjacent",
+      "label": "跪いて顔を寄せる",
+      "category": "pair-kneeling",
+      "prompt": "one adult kneeling in front of a standing adult, close to the waist",
+      "party_size": 2
+    },
+    {
+      "slug": "spooning",
+      "label": "スプーンのように添い寝",
+      "category": "pair-lying",
+      "prompt": "two adults spooning, bodies fitted together",
+      "party_size": 2
+    },
+    {
+      "slug": "forehead-to-forehead",
+      "label": "額を寄せ合う",
+      "category": "pair-close",
+      "prompt": "two adults with foreheads touching, close faces",
+      "party_size": 2
+    },
+    {
+      "slug": "piggyback-hold",
+      "label": "おんぶ",
+      "category": "pair-standing",
+      "prompt": "one adult giving the other a piggyback hold",
+      "party_size": 2
+    },
+    {
+      "slug": "sitting-between-legs",
+      "label": "脚の間に座る",
+      "category": "pair-sitting",
+      "prompt": "one adult sitting between the other's legs",
+      "party_size": 2
+    },
+    {
+      "slug": "chest-to-back-embrace",
+      "label": "後ろから抱きしめる",
+      "category": "pair-standing",
+      "prompt": "one adult embracing the other from behind",
+      "party_size": 2
+    },
+    {
+      "slug": "lying-on-top",
+      "label": "上に覆いかぶさる",
+      "category": "pair-lying",
+      "prompt": "one adult lying on top of the other, close contact",
+      "party_size": 2
+    },
+    {
+      "slug": "kneeling-facing",
+      "label": "向かい合って跪く",
+      "category": "pair-kneeling",
+      "prompt": "two adults kneeling, facing each other",
+      "party_size": 2
+    },
+    {
+      "slug": "lifted-against-wall",
+      "label": "壁際で抱き上げ",
+      "category": "pair-standing",
+      "prompt": "one adult lifting the other against a wall, legs around waist",
+      "party_size": 2
+    },
+    {
+      "slug": "sitting-facing-on-bed",
+      "label": "ベッドで向かい合って座る",
+      "category": "pair-sitting",
+      "prompt": "two adults sitting on a bed, facing each other",
+      "party_size": 2
+    },
+    {
+      "slug": "standing-chin-lift",
+      "label": "顎を指で上げる",
+      "category": "pair-standing",
+      "prompt": "one adult lifting the other's chin, standing close",
+      "party_size": 2
+    },
+    {
+      "slug": "lying-side-embrace",
+      "label": "横向きに抱き合う",
+      "category": "pair-lying",
+      "prompt": "two adults lying on their sides, embracing",
+      "party_size": 2
+    },
+    {
+      "slug": "seated-straddle-chair",
+      "label": "椅子に跨って座る",
+      "category": "pair-sitting",
+      "prompt": "one adult straddling the other on a chair",
+      "party_size": 2
+    },
+    {
+      "slug": "one-kneeling-one-standing",
+      "label": "一人跪き一人立つ",
+      "category": "pair-kneeling",
+      "prompt": "one adult kneeling, the other standing over them",
+      "party_size": 2
+    },
+    {
+      "slug": "bridal-carry",
+      "label": "お姫様抱っこ",
+      "category": "pair-standing",
+      "prompt": "one adult carrying the other in a bridal carry",
+      "party_size": 2
+    },
+    {
+      "slug": "lean-together-seated",
+      "label": "寄りかかって座る",
+      "category": "pair-sitting",
+      "prompt": "two adults seated, one leaning against the other",
+      "party_size": 2
+    },
+    {
+      "slug": "from-behind-seated",
+      "label": "後ろから座って寄せる",
+      "category": "pair-sitting",
+      "prompt": "one adult seated behind the other, arms around waist",
+      "party_size": 2
+    },
+    {
+      "slug": "head-on-lap",
+      "label": "膝枕",
+      "category": "pair-lying",
+      "prompt": "one adult lying with head in the other's lap",
+      "party_size": 2
+    },
+    {
+      "slug": "arms-from-behind",
+      "label": "後ろから腕を回す",
+      "category": "pair-standing",
+      "prompt": "standing pair, arms wrapped from behind",
+      "party_size": 2
+    },
+    {
+      "slug": "kneeling-over-partner",
+      "label": "相手の上に跪く",
+      "category": "pair-kneeling",
+      "prompt": "one adult kneeling over a reclining partner",
+      "party_size": 2
+    },
+    {
+      "slug": "standing-leg-hook",
+      "label": "脚を絡めて立つ",
+      "category": "pair-standing",
+      "prompt": "standing close, one leg hooked around the other",
+      "party_size": 2
+    },
+    {
+      "slug": "desk-held-sit",
+      "label": "机の上で支えられる",
+      "category": "pair-sitting",
+      "prompt": "one adult sitting on a desk, held by the other standing",
+      "party_size": 2
+    },
+    {
+      "slug": "close-whisper-lean",
+      "label": "耳元に寄り添う",
+      "category": "pair-close",
+      "prompt": "one adult leaning in to whisper, bodies close",
+      "party_size": 2
+    },
+    {
+      "slug": "pressed-against-door",
+      "label": "ドアに押し付ける",
+      "category": "pair-standing",
+      "prompt": "two adults pressed together against a door",
+      "party_size": 2
+    },
+    {
+      "slug": "sandwich-standing",
+      "label": "挟むように立つ",
+      "category": "group-standing",
+      "prompt": "three adults standing close, one in the middle",
+      "party_size": 3
+    },
+    {
+      "slug": "bed-cluster-lying",
+      "label": "ベッドに三人で寄り添う",
+      "category": "group-lying",
+      "prompt": "three adults clustered together lying on a bed",
+      "party_size": 3
+    },
+    {
+      "slug": "two-flanking-seated",
+      "label": "両側に寄り添って座る",
+      "category": "group-sitting",
+      "prompt": "one adult seated, two others flanking closely",
+      "party_size": 3
+    },
+    {
+      "slug": "center-two-lean",
+      "label": "中央に二人凭れる",
+      "category": "group-standing",
+      "prompt": "one adult in the center, two leaning in from both sides",
+      "party_size": 3
+    },
+    {
+      "slug": "triangle-kneeling",
+      "label": "三角形に跪く",
+      "category": "group-kneeling",
+      "prompt": "three adults kneeling in a close triangle",
+      "party_size": 3
+    },
+    {
+      "slug": "sofa-three-recline",
+      "label": "ソファに三人で凭れる",
+      "category": "group-sitting",
+      "prompt": "three adults reclining together on a sofa",
+      "party_size": 3
+    },
+    {
+      "slug": "two-behind-one-front",
+      "label": "後ろ二人前一人",
+      "category": "group-standing",
+      "prompt": "one adult in front, two close behind",
+      "party_size": 3
+    },
+    {
+      "slug": "sitting-circle-close",
+      "label": "小さく円になって座る",
+      "category": "group-sitting",
+      "prompt": "three adults sitting in a tight circle",
+      "party_size": 3
+    },
+    {
+      "slug": "close-huddle-three",
+      "label": "三人で密着",
+      "category": "group-standing",
+      "prompt": "three adults huddled close together",
+      "party_size": 3
+    },
+    {
+      "slug": "lying-entwined-three",
+      "label": "三人で絡まるように横たわる",
+      "category": "group-lying",
+      "prompt": "three adults lying entwined on a bed",
+      "party_size": 3
+    },
+    {
+      "slug": "two-sitting-one-standing",
+      "label": "二人座り一人立つ",
+      "category": "group-mixed",
+      "prompt": "two adults sitting, one standing close behind",
+      "party_size": 3
+    },
+    {
+      "slug": "one-between-two-bed",
+      "label": "二人の間に一人",
+      "category": "group-lying",
+      "prompt": "one adult lying between two others on a bed",
+      "party_size": 3
+    },
+    {
+      "slug": "shared-embrace-three",
+      "label": "三人で抱き合う",
+      "category": "group-standing",
+      "prompt": "three adults in a shared close embrace",
+      "party_size": 3
+    },
+    {
+      "slug": "missionary",
+      "label": "正常位",
+      "category": "pair-lying",
+      "prompt": "missionary, vaginal, folded legs, face to face, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "mating-press",
+      "label": "プレス正常位",
+      "category": "pair-lying",
+      "prompt": "mating press, legs over head, vaginal, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "doggystyle",
+      "label": "後背位",
+      "category": "pair-floor",
+      "prompt": "doggystyle, sex from behind, all fours, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "prone-bone",
+      "label": "うつ伏せバック",
+      "category": "pair-lying",
+      "prompt": "prone bone, lying face down, sex from behind, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "cowgirl",
+      "label": "騎乗位",
+      "category": "pair-sitting",
+      "prompt": "girl on top, cowgirl position, vaginal, straddling, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "reverse-cowgirl",
+      "label": "背面騎乗位",
+      "category": "pair-sitting",
+      "prompt": "reverse cowgirl position, girl on top, from behind, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "upright-straddle",
+      "label": "対面座位",
+      "category": "pair-sitting",
+      "prompt": "upright straddle, sitting vaginal, arms around neck, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "spooning-sex",
+      "label": "側位",
+      "category": "pair-lying",
+      "prompt": "spooning, vaginal, on side, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "standing-sex",
+      "label": "立位",
+      "category": "pair-standing",
+      "prompt": "standing sex, vaginal, one leg lifted, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "lotus-sex",
+      "label": "蓮華座位",
+      "category": "pair-sitting",
+      "prompt": "lotus position sex, embrace, vaginal, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "fellatio",
+      "label": "フェラ",
+      "category": "pair-kneeling",
+      "prompt": "fellatio, oral, kneeling, penis in mouth, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "cunnilingus",
+      "label": "クンニ",
+      "category": "pair-lying",
+      "prompt": "cunnilingus, face between thighs, oral, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "paizuri",
+      "label": "パイズリ",
+      "category": "pair-lying",
+      "prompt": "paizuri, penis between breasts, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "handjob",
+      "label": "手コキ",
+      "category": "pair-close",
+      "prompt": "handjob, hand on penis, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "footjob",
+      "label": "足コキ",
+      "category": "pair-lying",
+      "prompt": "footjob, feet on penis, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "sixty-nine",
+      "label": "69",
+      "category": "pair-lying",
+      "prompt": "69, mutual oral, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "facial-cum",
+      "label": "顔射",
+      "category": "pair-close",
+      "prompt": "facial, ejaculation on face, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "creampie-pose",
+      "label": "中出し",
+      "category": "pair-lying",
+      "prompt": "creampie, cum in pussy, vaginal, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "threesome-spitroast",
+      "label": "三人・前後",
+      "category": "group-mixed",
+      "prompt": "spitroast, threesome, fellatio, doggystyle, adults",
+      "party_size": 3
+    },
+    {
+      "slug": "double-penetration-pose",
+      "label": "二人から同時",
+      "category": "group-lying",
+      "prompt": "double penetration, threesome, vaginal, anal, adults",
+      "party_size": 3
+    },
+    {
+      "slug": "amazon-position",
+      "label": "アマゾン体位",
+      "category": "pair-lying",
+      "prompt": "amazon position, girl on top, legs pinned, adults",
+      "party_size": 2
+    },
+    {
+      "slug": "full-nelson",
+      "label": "フルネルソン",
+      "category": "pair-standing",
+      "prompt": "full nelson, standing, held legs, vaginal, adults",
+      "party_size": 2
+    }
+  ]
+}

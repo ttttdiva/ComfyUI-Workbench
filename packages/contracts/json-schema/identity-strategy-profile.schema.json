@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/identity-strategy-profile.schema.json",
+  "title": "Identity Strategy Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "strategy_profile_id",
+    "identity_version_id",
+    "workspace_id",
+    "project_id",
+    "version",
+    "adapter_id",
+    "model_id",
+    "workflow_version_id",
+    "compatibility_status",
+    "compatibility",
+    "reference_strength",
+    "slot_assignments",
+    "calibration_status",
+    "calibration_results",
+    "prompt",
+    "negative_prompt",
+    "lora_asset_id",
+    "checksum",
+    "immutable",
+    "created_at",
+    "calibrated_at"
+  ],
+  "properties": {
+    "strategy_profile_id": {
+      "$ref": "#/$defs/StrategyProfileId"
+    },
+    "identity_version_id": {
+      "$ref": "#/$defs/IdentityVersionId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/WorkspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/ProjectId"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "model_id": {
+      "$ref": "#/$defs/GenerationModelId"
+    },
+    "workflow_version_id": {
+      "$ref": "#/$defs/WorkflowVersionId"
+    },
+    "compatibility_status": {
+      "enum": [
+        "unverified",
+        "verified",
+        "incompatible",
+        "blocked"
+      ]
+    },
+    "compatibility": {
+      "type": "object"
+    },
+    "reference_strength": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "slot_assignments": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assignment_id",
+          "slot",
+          "reference_ids",
+          "weight",
+          "required"
+        ],
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/$defs/SlotAssignmentId"
+          },
+          "slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "reference_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/ReferenceId"
+            }
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "calibration_status": {
+      "enum": [
+        "unverified",
+        "pending",
+        "verified",
+        "failed",
+        "blocked"
+      ]
+    },
+    "calibration_results": {
+      "type": "object"
+    },
+    "calibration_evidence": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/CalibrationEvidence"
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "maxLength": 100000
+    },
+    "negative_prompt": {
+      "type": "string",
+      "maxLength": 100000
+    },
+    "lora_asset_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssetId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checksum": {
+      "$ref": "#/$defs/Sha256"
+    },
+    "immutable": {
+      "const": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "calibrated_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "StrategyProfileId": {
+      "type": "string",
+      "pattern": "^isp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "SlotAssignmentId": {
+      "type": "string",
+      "pattern": "^isa_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ReferenceId": {
+      "type": "string",
+      "pattern": "^ref_[A-Za-z0-9_-]{8,160}$"
+    },
+    "IdentityVersionId": {
+      "type": "string",
+      "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ProjectId": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowVersionId": {
+      "type": "string",
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "AssetId": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "GenerationModelId": {
+      "type": "string",
+      "pattern": "^gmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ImageModelSelectionId": {
+      "type": "string",
+      "pattern": "^ims_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ImageModelDescriptorId": {
+      "type": "string",
+      "pattern": "^imd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "WorkflowDefinitionId": {
+      "type": "string",
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PatternVersionId": {
+      "type": "string",
+      "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RenderProfileId": {
+      "type": "string",
+      "pattern": "^rpf_[A-Za-z0-9_-]{8,160}$"
+    },
+    "RunId": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "ManifestId": {
+      "type": "string",
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "OutputVersionId": {
+      "type": "string",
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "PrincipalId": {
+      "type": "string",
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "CalibrationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "calibration_id",
+        "workspace_id",
+        "project_id",
+        "strategy_profile_id",
+        "identity_version_id",
+        "pattern_version_id",
+        "render_profile_id",
+        "image_model_selection_id",
+        "image_model_descriptor_id",
+        "workflow_definition_id",
+        "workflow_version_id",
+        "workflow_key",
+        "workflow_definition_hash",
+        "compiled_graph_hash",
+        "reference_mode",
+        "status",
+        "idempotency_key",
+        "request_digest",
+        "evidence_checksum",
+        "immutable",
+        "created_at"
+      ],
+      "properties": {
+        "schema_version": { "const": "1" },
+        "calibration_id": { "type": "string", "pattern": "^cal_[A-Za-z0-9_-]{8,160}$" },
+        "workspace_id": { "$ref": "#/$defs/WorkspaceId" },
+        "project_id": { "$ref": "#/$defs/ProjectId" },
+        "strategy_profile_id": { "$ref": "#/$defs/StrategyProfileId" },
+        "strategy_profile_checksum": { "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }] },
+        "identity_version_id": { "$ref": "#/$defs/IdentityVersionId" },
+        "identity_version_checksum": { "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }] },
+        "pattern_version_id": { "$ref": "#/$defs/PatternVersionId" },
+        "pattern_version_checksum": { "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }] },
+        "render_profile_id": { "$ref": "#/$defs/RenderProfileId" },
+        "render_profile_binding_checksum": { "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }] },
+        "image_model_selection_id": { "$ref": "#/$defs/ImageModelSelectionId" },
+        "image_model_descriptor_id": { "$ref": "#/$defs/ImageModelDescriptorId" },
+        "workflow_definition_id": { "$ref": "#/$defs/WorkflowDefinitionId" },
+        "workflow_version_id": { "$ref": "#/$defs/WorkflowVersionId" },
+        "workflow_key": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "workflow_definition_hash": { "$ref": "#/$defs/Sha256" },
+        "compiled_graph_hash": { "$ref": "#/$defs/Sha256" },
+        "model_checksum": { "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }] },
+        "reference_mode": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["measured", "estimated", "unmeasured"] },
+        "success": { "type": ["boolean", "null"] },
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "dimensions": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "seed": { "type": ["integer", "null"], "minimum": 0 },
+        "output_checksum": { "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }] },
+        "run_id": { "anyOf": [{ "$ref": "#/$defs/RunId" }, { "type": "null" }] },
+        "manifest_id": { "anyOf": [{ "$ref": "#/$defs/ManifestId" }, { "type": "null" }] },
+        "output_version_id": { "anyOf": [{ "$ref": "#/$defs/OutputVersionId" }, { "type": "null" }] },
+        "output_asset_id": { "anyOf": [{ "$ref": "#/$defs/AssetId" }, { "type": "null" }] },
+        "principal_id": { "anyOf": [{ "$ref": "#/$defs/PrincipalId" }, { "type": "null" }] },
+        "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 256, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$" },
+        "request_digest": { "$ref": "#/$defs/Sha256" },
+        "evidence_checksum": { "$ref": "#/$defs/Sha256" },
+        "immutable": { "const": true },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

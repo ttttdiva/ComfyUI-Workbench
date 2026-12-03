@@ -1,0 +1,343 @@
+.moss-caption-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(8 12 20 / 68%);
+  backdrop-filter: blur(5px);
+}
+
+.moss-caption-asset-selection-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid var(--studio-border, rgb(255 255 255 / 10%));
+  border-radius: 9px;
+}
+
+.moss-caption-asset-selection-bar { flex-wrap: wrap; }
+
+.moss-caption-format-note { flex-basis: 100%; color: var(--studio-muted, rgb(255 255 255 / 62%)); }
+
+.moss-caption-asset-selection-bar > div,
+.library-asset-action-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.library-asset-action-controls {
+  justify-content: space-between;
+  padding: 7px 9px 0;
+}
+
+.library-moss-caption-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.78rem;
+}
+
+.library-moss-caption-select input {
+  accent-color: var(--studio-accent, #b3a0ff);
+}
+
+.moss-caption-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: min(88dvh, 900px);
+  overflow: hidden;
+  color: var(--studio-text, #f5f3f0);
+  background: var(--studio-surface, #171b24);
+  border: 1px solid var(--studio-border, rgb(255 255 255 / 12%));
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 40%);
+}
+
+.moss-caption-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--studio-border, rgb(255 255 255 / 10%));
+}
+
+.moss-caption-header h2,
+.moss-caption-job-detail h3 {
+  margin: 0;
+}
+
+.moss-caption-header p:not(.eyebrow),
+.moss-caption-job-detail header p {
+  margin: 6px 0 0;
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.9rem;
+}
+
+.moss-caption-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px 0;
+}
+
+.moss-caption-tabs button {
+  padding: 7px 11px;
+  color: var(--studio-muted, #a7aab3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.moss-caption-tabs button[aria-pressed="true"] {
+  color: var(--studio-text, #f5f3f0);
+  background: rgb(255 255 255 / 7%);
+  border-color: var(--studio-border, rgb(255 255 255 / 14%));
+}
+
+.moss-caption-dialog > .form-error,
+.moss-caption-dialog > .form-hint {
+  margin: 8px 24px 0;
+}
+
+.moss-caption-content {
+  display: grid;
+  gap: 14px;
+  overflow: auto;
+  padding: 16px 24px 24px;
+}
+
+.moss-caption-selection,
+.moss-caption-capability,
+.moss-caption-local-sidecar,
+.moss-caption-job-detail {
+  padding: 14px;
+  background: rgb(255 255 255 / 3%);
+  border: 1px solid var(--studio-border, rgb(255 255 255 / 10%));
+  border-radius: 12px;
+}
+
+.moss-caption-selection > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.moss-caption-selection > div:first-child span,
+.moss-caption-capability small,
+.moss-caption-local-sidecar p,
+.moss-caption-job-list span,
+.moss-caption-export-actions > span {
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.82rem;
+}
+
+.moss-caption-selection ul,
+.moss-caption-job-list {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moss-caption-selection li,
+.moss-caption-job-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  background: rgb(0 0 0 / 12%);
+  border-radius: 8px;
+}
+
+.moss-caption-selection li small {
+  flex: 0 0 auto;
+  color: var(--studio-muted, #a7aab3);
+}
+
+.moss-caption-capability {
+  display: grid;
+  gap: 7px;
+}
+
+.moss-caption-capability p {
+  margin: 5px 0;
+}
+
+.moss-caption-capability label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.moss-caption-profile-label {
+  width: fit-content;
+  padding: 6px 9px;
+  color: var(--studio-text, #f5f3f0);
+  background: rgb(255 255 255 / 7%);
+  border-radius: 7px;
+  font-weight: 500;
+}
+
+.moss-caption-preservation-note,
+.moss-caption-empty {
+  margin: 0;
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.84rem;
+}
+
+.moss-caption-sd-scripts-note {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.moss-caption-local-sidecar summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.moss-caption-local-sidecar > p {
+  margin: 8px 0 12px;
+}
+
+.moss-caption-file-label {
+  display: grid;
+  gap: 6px;
+  width: fit-content;
+  font-size: 0.88rem;
+}
+
+.moss-caption-file-label input {
+  max-width: 100%;
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.84rem;
+}
+
+.moss-caption-local-preview {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--studio-border, rgb(255 255 255 / 10%));
+}
+
+.moss-caption-actions,
+.moss-caption-export-actions,
+.moss-caption-saved-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.moss-caption-saved-toolbar {
+  justify-content: space-between;
+}
+
+.moss-caption-job-list li > div {
+  display: grid;
+  gap: 3px;
+}
+
+.moss-caption-job-detail {
+  display: grid;
+  gap: 12px;
+}
+
+.moss-caption-job-detail > header,
+.moss-caption-result > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.moss-caption-job-detail > header .moss-caption-actions {
+  justify-content: flex-end;
+}
+
+.moss-caption-result-list {
+  display: grid;
+  gap: 10px;
+}
+
+.moss-caption-result {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: rgb(0 0 0 / 12%);
+  border-radius: 10px;
+}
+
+.moss-caption-item-status {
+  flex: 0 0 auto;
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.78rem;
+}
+
+.moss-caption-status-succeeded { color: #9ee0b2; }
+.moss-caption-status-failed { color: #ffb1a8; }
+.moss-caption-status-cancelled { color: #d2c7e8; }
+
+.moss-caption-triplet {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.moss-caption-triplet > div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.moss-caption-triplet dt {
+  color: var(--studio-muted, #a7aab3);
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+.moss-caption-triplet dd {
+  min-width: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.moss-caption-export-actions {
+  padding-top: 12px;
+  border-top: 1px solid var(--studio-border, rgb(255 255 255 / 10%));
+}
+
+@media (max-width: 600px) {
+  .moss-caption-asset-selection-bar { align-items: flex-start; flex-direction: column; }
+  .moss-caption-backdrop { padding: 0; place-items: end center; }
+  .moss-caption-dialog { width: 100%; max-height: 95dvh; border-radius: 18px 18px 0 0; }
+  .moss-caption-header, .moss-caption-tabs, .moss-caption-content { padding-right: 16px; padding-left: 16px; }
+  .moss-caption-selection > div:first-child { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .moss-caption-job-detail > header { flex-direction: column; }
+}
+
+@media (max-width: 600px), (pointer: coarse) {
+  .library-moss-caption-select { min-height: 44px; padding: 6px 8px; }
+  .moss-caption-tabs button { min-width: 44px; min-height: 44px; }
+}

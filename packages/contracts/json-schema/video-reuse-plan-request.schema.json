@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-reuse-plan-request.schema.json",
+  "title": "Video Plan Reuse Request",
+  "description": "Create a new natural video plan from an immutable Prompt Assistant revision. The source plan and revision checksums are optimistic concurrency guards.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workspace_id",
+    "project_id",
+    "purpose",
+    "source_prompt_revision_id",
+    "expected_source_plan_checksum",
+    "expected_source_revision_checksum",
+    "natural_request",
+    "provider_id",
+    "model_id",
+    "version_refs",
+    "workflow_selection",
+    "asset_bindings",
+    "media_settings",
+    "idempotency_key"
+  ],
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "purpose": {
+      "const": "video_prompt"
+    },
+    "source_prompt_revision_id": {
+      "type": "string",
+      "pattern": "^prv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "expected_source_plan_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expected_source_revision_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "natural_request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "prompt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "version_refs": {
+      "$ref": "https://generation-studio.local/contracts/assistant-version-refs.schema.json"
+    },
+    "recommendation_preset_refs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["preset_id"],
+        "properties": {
+          "preset_id": {"type": "string", "pattern": "^pst_[A-Za-z0-9_-]{8,160}$"},
+          "preset_revision": {"type": "integer", "minimum": 1},
+          "preset_revision_id": {"type": "string", "pattern": "^psr_[A-Za-z0-9_-]{8,160}$"},
+          "checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    },
+    "recommendation_switches": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "settings_enabled": {"type": ["boolean", "null"]},
+            "prompt_enabled": {"type": ["boolean", "null"]}
+          }
+        },
+        "loras": {
+          "type": "object",
+          "propertyNames": {"pattern": "^wad_[A-Za-z0-9_-]{8,160}$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "settings_enabled": {"type": ["boolean", "null"]},
+              "prompt_enabled": {"type": ["boolean", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "workflow_selection": {
+      "$ref": "https://generation-studio.local/contracts/video-workflow-selection.schema.json"
+    },
+    "asset_bindings": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/video-asset-binding.schema.json"
+      }
+    },
+    "media_settings": {
+      "$ref": "https://generation-studio.local/contracts/video-media-settings.schema.json"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,255}$"
+    },
+    "creation_artifact_pin": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "artifact_id",
+            "revision_id",
+            "revision_checksum"
+          ],
+          "properties": {
+            "artifact_id": {
+              "type": "string",
+              "pattern": "^(?:art|pdr|vpl)_[A-Za-z0-9_-]{8,160}$"
+            },
+            "revision_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,175}$"
+            },
+            "revision_checksum": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "media": {
+              "const": "video"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "profile_key": "character_scene_v1",
+  "pose_collection": "pose",
+  "character_collection": "character",
+  "outfit_collection": "outfit",
+  "expression_collection": "expression",
+  "background_collection": "background",
+  "camera_collection": "camera",
+  "lighting_collection": "lighting",
+  "min_party_size": 1,
+  "max_party_size": 3
+}

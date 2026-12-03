@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/structured-command.schema.json",
+  "title": "Structured Command",
+  "description": "Typed browser handoff command. References are immutable version IDs with checksum pins; secrets and paths are not accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]*$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_ref_version_id",
+        "checksum"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "asset",
+            "output_version",
+            "identity_version",
+            "pattern_version"
+          ]
+        },
+        "source_ref_version_id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/constraintLabel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_ref_version_id": {
+                "$ref": "#/$defs/assetId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_ref_version_id": {
+                "$ref": "#/$defs/outputVersionId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "identity_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_ref_version_id": {
+                "$ref": "#/$defs/opaqueId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "pattern_version"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_ref_version_id": {
+                "$ref": "#/$defs/opaqueId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^req_[A-Za-z0-9_-]{8,160}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ses_[A-Za-z0-9_-]{8,160}$"
+    },
+    "principalId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prn_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "capabilityId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cap_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowDefinitionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflowVersionId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^wfv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputVersionId": {
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 165,
+      "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^cmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 164,
+      "pattern": "^evt_[A-Za-z0-9_-]{8,160}$"
+    },
+    "constraintLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "allOf": [
+        {
+          "not": {
+            "pattern": "\u0000"
+          }
+        },
+        {
+          "not": {
+            "pattern": "^[A-Za-z]:[\\\\/]"
+          }
+        },
+        {
+          "not": {
+            "pattern": "^[/\\\\]"
+          }
+        },
+        {
+          "not": {
+            "pattern": "(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$)"
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "command_id",
+    "workspace_id",
+    "project_id",
+    "principal_id",
+    "command_type",
+    "source_refs",
+    "constraints",
+    "idempotency_key",
+    "return_mode",
+    "input_checksum",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "command_id": {
+      "$ref": "#/$defs/commandId"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/workspaceId"
+    },
+    "project_id": {
+      "$ref": "#/$defs/projectId"
+    },
+    "principal_id": {
+      "$ref": "#/$defs/principalId"
+    },
+    "command_type": {
+      "type": "string",
+      "enum": [
+        "generate",
+        "reroll",
+        "repair",
+        "import_asset",
+        "handoff"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "description": "References are unique by source_type and source_ref_version_id; a repeated key is rejected even when checksums differ.",
+      "x-unique-by": [
+        "source_type",
+        "source_ref_version_id"
+      ],
+      "items": {
+        "$ref": "#/$defs/sourceRef"
+      },
+      "uniqueItems": true
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keep": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraintLabel"
+          },
+          "uniqueItems": true
+        },
+        "change": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraintLabel"
+          },
+          "uniqueItems": true
+        },
+        "weights": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/constraintLabel"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9._~-]+$"
+    },
+    "return_mode": {
+      "type": "string",
+      "enum": [
+        "json",
+        "redirect",
+        "sse"
+      ]
+    },
+    "input_checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "accepted",
+        "rejected",
+        "executing",
+        "completed",
+        "expired"
+      ]
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "receipt_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/opaqueId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set only after acceptance/execution; absent or null while draft/rejected."
+    }
+  }
+}

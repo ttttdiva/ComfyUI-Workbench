@@ -1,0 +1,8 @@
+.agent-chat-log { min-width: 0; display: grid; align-content: start; gap: 16px; max-height: 42vh; min-height: 180px; overflow-y: auto; padding: 12px 2px; overscroll-behavior: contain; }
+.agent-chat-message { min-width: 0; padding: 12px 14px; border: 1px solid var(--border, #494653); border-radius: 6px; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+.agent-chat-message strong { font-size: 13px; color: var(--muted, #aaa); }
+.agent-chat-message p { margin: 6px 0 0; white-space: pre-wrap; }
+.agent-chat-message-user { margin-left: 24px; background: var(--input-surface, #272431); }
+.agent-chat-message-assistant { margin-right: 16px; }
+.agent-chat-empty { font-size: 15px; line-height: 1.65; color: var(--muted, #aaa); }
+.agent-chat-message-pending { border-style: dashed; }

@@ -1,0 +1,4 @@
+outfit:
+  all:
+    - "${accent:white} ribbon, white blouse, pleated skirt"
+    - "${accent:white} scarf, long coat, ankle boots"

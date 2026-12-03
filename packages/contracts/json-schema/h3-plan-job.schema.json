@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/h3-plan-job.schema.json",
+  "title": "Durable H3 Planning Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "h3_job_id",
+    "workspace_id",
+    "project_id",
+    "kind",
+    "provider_id",
+    "model_id",
+    "workflow_controls",
+    "status",
+    "h3_plan_id",
+    "error_code",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "h3_job_id": {
+      "type": "string",
+      "pattern": "^h3j_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "kind": {
+      "enum": [
+        "h3_base",
+        "h3_reference"
+      ]
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^llp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^lmd_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workflow_controls": {
+      "$ref": "https://generation-studio.local/contracts/h3-workflow-controls.schema.json"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "h3_plan_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^h3p_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{2,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "edit_instruction_ja": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "not": {
+            "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\)"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "base_revision_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^h3r_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_draft_revision_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^prv_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_draft_revision_checksum": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_draft_linked": {
+      "type": "boolean"
+    }
+  }
+}

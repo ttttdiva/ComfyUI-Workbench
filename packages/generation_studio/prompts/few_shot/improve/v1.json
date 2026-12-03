@@ -1,0 +1,7 @@
+[
+  {
+    "intent": "improve detail",
+    "positive": "preserve subject identity while improving texture, lighting, and composition",
+    "negative": "artifacts, watermark, text"
+  }
+]

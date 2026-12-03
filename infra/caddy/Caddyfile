@@ -1,0 +1,99 @@
+{
+	# Generation Studio intentionally exposes TCP HTTP/1.1 and HTTP/2 only.
+	# HTTP/3 advertisements from a previous reverse proxy are explicitly
+	# cleared so clients do not keep attempting a protocol we do not serve.
+	auto_https disable_redirects
+	# AoiTalk may already own Caddy's default admin port 2019.  Studio's
+	# launcher does not need the admin API and must not collide with it.
+	admin off
+	servers {
+		protocols h1 h2
+	}
+}
+
+# Caddy is the sole LAN/public listener.  API, worker, PostgreSQL, and
+# ComfyUI are all loopback-only upstreams and never bind the LAN interface.
+#
+# Entry boundary (the accepting listener decides, never a request header):
+# - :6013 is the direct entry.  It needs no sign-in and proxies the API only
+#   to the credential-free direct API process 127.0.0.1:8001.
+# - :6003 is the authenticated entry (bootstrap / AoiTalk SSO).  It proxies
+#   the API only to the public API 127.0.0.1:8000 and never to 8001.
+# tests/launcher/test_entry_routing_contract.py pins both mappings.
+# GENERATION_STUDIO_SITE_HOST is selected by setup (or explicitly overridden)
+# from the PC's routed LAN IPv4/hostname.  Caddy's internal issuer then emits
+# a certificate for the exact address that phone/desktop clients use.
+# https://:6003 (hostless contract form; runtime site host is substituted below)
+https://{$GENERATION_STUDIO_SITE_HOST}:6003 {
+	bind 0.0.0.0
+	tls internal
+	header Alt-Svc "clear"
+
+	log {
+		output file {env.GENERATION_STUDIO_ACCESS_LOG} {
+			roll_size 10MiB
+			roll_keep 3
+		}
+		format json
+	}
+
+	root * {env.GENERATION_STUDIO_WEB_DIST}
+
+	@studio_api path /api/v1/*
+	handle @studio_api {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	@iib path /iib /iib/*
+	handle @iib {
+		reverse_proxy {$GENERATION_STUDIO_IIB_UPSTREAM}
+	}
+
+	# Vite's production output is selected by the launcher through an
+	# environment placeholder; no developer's absolute path is tracked here.
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Direct entry (no sign-in).  Same production dist and IIB companion; the API
+# upstream is the direct process, which answers only on its own socket.
+https://{$GENERATION_STUDIO_SITE_HOST}:6013, https://127.0.0.1:6013 {
+	bind 0.0.0.0
+	tls internal
+
+	log {
+		output file {env.GENERATION_STUDIO_ACCESS_LOG} {
+			roll_size 10MiB
+			roll_keep 3
+		}
+		format json
+	}
+
+	route {
+		# This no-auth entry is usable only by peers on loopback or private
+		# networks. remote_ip examines the socket peer, not Host or forwarded
+		# headers, so client-supplied headers cannot bypass this boundary.
+		@direct_non_private not remote_ip private_ranges
+		respond @direct_non_private "Forbidden" 403
+
+		header Alt-Svc "clear"
+		root * {env.GENERATION_STUDIO_WEB_DIST}
+
+		@studio_api path /api/v1/*
+		handle @studio_api {
+			reverse_proxy 127.0.0.1:8001
+		}
+
+		@iib path /iib /iib/*
+		handle @iib {
+			reverse_proxy {$GENERATION_STUDIO_IIB_UPSTREAM}
+		}
+
+		handle {
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}

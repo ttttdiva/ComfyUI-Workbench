@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-creative-prompt.schema.json",
+  "title": "VideoCreativePrompt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["media", "scene", "subject_action", "timeline", "camera", "motion", "audio_dialogue", "constraints", "reference_alignment"],
+  "properties": {
+    "media": { "const": "video" },
+    "scene": { "type": "string", "maxLength": 32000 },
+    "subject_action": { "type": "string", "maxLength": 32000 },
+    "timeline": { "type": "string", "maxLength": 32000 },
+    "camera": { "type": "string", "maxLength": 32000 },
+    "motion": { "type": "string", "maxLength": 32000 },
+    "audio_dialogue": { "type": "string", "maxLength": 32000 },
+    "constraints": { "type": "array", "maxItems": 64, "items": { "type": "string", "minLength": 1, "maxLength": 32000 } },
+    "reference_alignment": { "type": "string", "maxLength": 32000 }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "label": "Synthetic free template",
+  "mode": "template",
+  "default_sampler": "random",
+  "allowed_collection_patterns": ["**"],
+  "template_file": "../templates/free_character_scene.txt"
+}

@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "role": "character",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "long-silver-hair",
+      "label": "長い銀髪",
+      "category": "archetype",
+      "prompt": "long silver hair, slender, calm expression, pale skin",
+      "provides": [
+        "adult",
+        "woman",
+        "long-hair",
+        "silver-hair"
+      ]
+    },
+    {
+      "slug": "straight-black-long",
+      "label": "黒髪ストレートロング",
+      "category": "archetype",
+      "prompt": "long straight black hair, dark brown eyes, slim, composed atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "long-hair",
+        "black-hair"
+      ]
+    },
+    {
+      "slug": "wavy-auburn-hair",
+      "label": "ウェーブ赤茶髪",
+      "category": "archetype",
+      "prompt": "wavy auburn hair, amber eyes, soft curves, warm atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "wavy-hair",
+        "auburn-hair"
+      ]
+    },
+    {
+      "slug": "short-bob-black",
+      "label": "黒髪ボブ",
+      "category": "archetype",
+      "prompt": "short black bob hair, sharp eyes, petite adult frame, cool atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "short-hair",
+        "black-hair"
+      ]
+    },
+    {
+      "slug": "adult-twintails",
+      "label": "大人のツインテール",
+      "category": "archetype",
+      "prompt": "long twintails, large eyes, youthful-adult face, lively atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "twintails",
+        "long-hair"
+      ]
+    },
+    {
+      "slug": "messy-bed-hair",
+      "label": "寝起きの髪",
+      "category": "archetype",
+      "prompt": "messy bed hair, half-lidded eyes, flushed cheeks, sleepy atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "messy-hair",
+        "sleepy"
+      ]
+    },
+    {
+      "slug": "platinum-pixie",
+      "label": "プラチナピクシー",
+      "category": "archetype",
+      "prompt": "short platinum pixie cut, icy blue eyes, sharp jaw, aloof atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "short-hair",
+        "platinum-hair"
+      ]
+    },
+    {
+      "slug": "long-pink-hair",
+      "label": "長いピンク髪",
+      "category": "archetype",
+      "prompt": "long pink hair, bright eyes, slim waist, playful atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "long-hair",
+        "pink-hair"
+      ]
+    },
+    {
+      "slug": "dark-skin-gold-eyes",
+      "label": "褐色金眼",
+      "category": "archetype",
+      "prompt": "dark brown skin, gold eyes, long dark hair, athletic adult body",
+      "provides": [
+        "adult",
+        "woman",
+        "dark-skin",
+        "gold-eyes"
+      ]
+    },
+    {
+      "slug": "pale-blue-eyes",
+      "label": "色白青眼",
+      "category": "archetype",
+      "prompt": "very pale skin, blue eyes, long light hair, delicate atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "pale-skin",
+        "blue-eyes"
+      ]
+    },
+    {
+      "slug": "tall-elegant",
+      "label": "長身エレガント",
+      "category": "archetype",
+      "prompt": "tall elegant frame, long dark hair, narrow waist, refined atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "tall",
+        "elegant"
+      ]
+    },
+    {
+      "slug": "petite-adult",
+      "label": "小柄な大人",
+      "category": "archetype",
+      "prompt": "petite adult body, short stature, mature face, large eyes, gentle atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "petite",
+        "mature-face"
+      ]
+    },
+    {
+      "slug": "athletic-toned",
+      "label": "引き締まった体",
+      "category": "archetype",
+      "prompt": "athletic toned body, short ponytail, healthy skin, energetic atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "athletic",
+        "toned"
+      ]
+    },
+    {
+      "slug": "curvy-soft",
+      "label": "柔らかい曲線",
+      "category": "archetype",
+      "prompt": "curvy soft body, full hips, warm skin, gentle smile atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "curvy",
+        "soft-body"
+      ]
+    },
+    {
+      "slug": "glasses-quiet",
+      "label": "眼鏡の知的さ",
+      "category": "archetype",
+      "prompt": "neat medium hair, thin glasses, calm eyes, intellectual atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "glasses",
+        "medium-hair"
+      ]
+    },
+    {
+      "slug": "heterochromia-adult",
+      "label": "オッドアイ",
+      "category": "archetype",
+      "prompt": "heterochromia eyes, long dark hair, pale skin, mysterious atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "heterochromia",
+        "long-hair"
+      ]
+    },
+    {
+      "slug": "long-white-hair",
+      "label": "白い長髪",
+      "category": "archetype",
+      "prompt": "long white hair, red eyes, porcelain skin, quiet atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "white-hair",
+        "long-hair"
+      ]
+    },
+    {
+      "slug": "chestnut-ponytail",
+      "label": "栗毛ポニーテール",
+      "category": "archetype",
+      "prompt": "chestnut ponytail, hazel eyes, healthy skin, friendly atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "ponytail",
+        "brown-hair"
+      ]
+    },
+    {
+      "slug": "short-mint-hair",
+      "label": "短いミント髪",
+      "category": "archetype",
+      "prompt": "short mint green hair, sharp eyes, slim adult body, brisk atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "short-hair",
+        "green-hair"
+      ]
+    },
+    {
+      "slug": "voluminous-curls",
+      "label": "ボリュームカール",
+      "category": "archetype",
+      "prompt": "voluminous curly hair, warm brown skin, round eyes, bright atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "curly-hair",
+        "brown-skin"
+      ]
+    },
+    {
+      "slug": "undercut-cool",
+      "label": "アンダーカット",
+      "category": "archetype",
+      "prompt": "undercut hairstyle, intense eyes, lean body, cool atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "undercut",
+        "lean"
+      ]
+    },
+    {
+      "slug": "olive-skin-warm",
+      "label": "オリーブ肌",
+      "category": "archetype",
+      "prompt": "olive skin, dark wavy hair, gold-brown eyes, sun-warmed atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "olive-skin",
+        "wavy-hair"
+      ]
+    },
+    {
+      "slug": "freckled-sunkissed",
+      "label": "そばかす",
+      "category": "archetype",
+      "prompt": "light freckles, sun-kissed skin, honey hair, casual atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "freckles",
+        "honey-hair"
+      ]
+    },
+    {
+      "slug": "icy-aloof",
+      "label": "冷たい雰囲気",
+      "category": "archetype",
+      "prompt": "icy expression, long straight hair, pale skin, distant atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "aloof",
+        "pale-skin"
+      ]
+    },
+    {
+      "slug": "gentle-healer",
+      "label": "穏やかな雰囲気",
+      "category": "archetype",
+      "prompt": "gentle eyes, soft long hair, fair skin, kind atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "gentle",
+        "long-hair"
+      ]
+    },
+    {
+      "slug": "fox-eyed-mischief",
+      "label": "狐目の悪戯",
+      "category": "archetype",
+      "prompt": "fox-like eyes, sly smile, medium hair, mischievous atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "fox-eyes",
+        "mischief"
+      ]
+    },
+    {
+      "slug": "half-lidded-sleepy",
+      "label": "眠たげな半眼",
+      "category": "archetype",
+      "prompt": "half-lidded sleepy eyes, loose long hair, languid atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "sleepy",
+        "half-lidded"
+      ]
+    },
+    {
+      "slug": "mature-calm",
+      "label": "大人の落ち着き",
+      "category": "archetype",
+      "prompt": "mature calm face, shoulder-length hair, composed adult atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "mature",
+        "composed"
+      ]
+    },
+    {
+      "slug": "ribbon-hair-accent",
+      "label": "髪リボン",
+      "category": "archetype",
+      "prompt": "long hair with a small hair ribbon, bright eyes, sweet atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "hair-ribbon",
+        "long-hair"
+      ]
+    },
+    {
+      "slug": "sidelocks-elegant",
+      "label": "サイドロック",
+      "category": "archetype",
+      "prompt": "elegant sidelocks, tall slim frame, porcelain skin, formal atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "sidelocks",
+        "tall"
+      ]
+    },
+    {
+      "slug": "ahoge-playful",
+      "label": "アホ毛",
+      "category": "archetype",
+      "prompt": "playful ahoge, medium hair, round eyes, cheerful atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "ahoge",
+        "medium-hair"
+      ]
+    },
+    {
+      "slug": "tanned-beach",
+      "label": "日焼け肌",
+      "category": "archetype",
+      "prompt": "tanned skin, sun-bleached hair, athletic curves, summer atmosphere",
+      "provides": [
+        "adult",
+        "woman",
+        "tanned",
+        "athletic"
+      ]
+    },
+    {
+      "slug": "short-black-man",
+      "label": "短い黒髪の男性",
+      "category": "archetype",
+      "prompt": "adult man, short black hair, sharp eyes, lean athletic build, calm atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "short-hair",
+        "black-hair"
+      ]
+    },
+    {
+      "slug": "tied-long-man",
+      "label": "結んだ長髪の男性",
+      "category": "archetype",
+      "prompt": "adult man, long hair tied back, defined jaw, tall slim body, quiet atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "long-hair",
+        "tied-hair"
+      ]
+    },
+    {
+      "slug": "silver-haired-man",
+      "label": "銀髪の男性",
+      "category": "archetype",
+      "prompt": "adult man, silver hair, pale eyes, refined features, cool atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "silver-hair",
+        "pale-eyes"
+      ]
+    },
+    {
+      "slug": "stubble-rugged",
+      "label": "無精ひげ",
+      "category": "archetype",
+      "prompt": "adult man, short stubble, messy dark hair, broad shoulders, rugged atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "stubble",
+        "broad"
+      ]
+    },
+    {
+      "slug": "glasses-scholar-man",
+      "label": "眼鏡の男性",
+      "category": "archetype",
+      "prompt": "adult man, thin glasses, neat brown hair, slim build, scholarly atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "glasses",
+        "slim"
+      ]
+    },
+    {
+      "slug": "athletic-tall-man",
+      "label": "長身の筋肉質",
+      "category": "archetype",
+      "prompt": "adult man, tall athletic body, short hair, tanned skin, confident atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "tall",
+        "athletic"
+      ]
+    },
+    {
+      "slug": "lean-pretty-man",
+      "label": "細身の美形",
+      "category": "archetype",
+      "prompt": "adult man, lean pretty face, medium hair, fair skin, soft atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "lean",
+        "pretty"
+      ]
+    },
+    {
+      "slug": "warm-brown-man",
+      "label": "茶髪の温和",
+      "category": "archetype",
+      "prompt": "adult man, warm brown hair, kind eyes, average adult build, gentle atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "brown-hair",
+        "gentle"
+      ]
+    },
+    {
+      "slug": "undercut-man",
+      "label": "アンダーカットの男性",
+      "category": "archetype",
+      "prompt": "adult man, undercut hairstyle, intense gaze, lean muscle, cool atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "undercut",
+        "lean"
+      ]
+    },
+    {
+      "slug": "dark-skin-man",
+      "label": "褐色の男性",
+      "category": "archetype",
+      "prompt": "adult man, dark skin, short curly hair, strong build, warm atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "dark-skin",
+        "strong"
+      ]
+    },
+    {
+      "slug": "messy-bed-man",
+      "label": "寝起きの男性",
+      "category": "archetype",
+      "prompt": "adult man, messy bed hair, half-lidded eyes, stubble, sleepy atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "messy-hair",
+        "sleepy"
+      ]
+    },
+    {
+      "slug": "gentle-soft-man",
+      "label": "柔らかい雰囲気の男性",
+      "category": "archetype",
+      "prompt": "adult man, soft features, medium hair, slim adult body, tender atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "soft",
+        "slim"
+      ]
+    },
+    {
+      "slug": "white-haired-mature-man",
+      "label": "白い髪の大人の男性",
+      "category": "archetype",
+      "prompt": "adult man, white hair, mature face, composed eyes, quiet atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "white-hair",
+        "mature"
+      ]
+    },
+    {
+      "slug": "red-eyed-pale-man",
+      "label": "赤い目の色白男性",
+      "category": "archetype",
+      "prompt": "adult man, pale skin, red eyes, black hair, striking atmosphere",
+      "provides": [
+        "adult",
+        "man",
+        "pale-skin",
+        "red-eyes"
+      ]
+    }
+  ]
+}

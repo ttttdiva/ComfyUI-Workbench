@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/schemas/variation-style-program-enable.v1.json",
+  "additionalProperties": false,
+  "properties": {
+    "source_program_revision_id": {
+      "pattern": "^vpgr_[A-Za-z0-9_-]{8,160}$",
+      "title": "Source Program Revision Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_program_revision_id"
+  ],
+  "title": "StyleProgramEnable",
+  "type": "object"
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/assistant-version-refs.schema.json",
+  "title": "Version-pinned Assistant Instructions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "system_instruction",
+    "few_shot_set",
+    "output_format"
+  ],
+  "properties": {
+    "system_instruction": {
+      "$ref": "#/$defs/systemInstructionRef"
+    },
+    "few_shot_set": {
+      "$ref": "#/$defs/fewShotSetRef"
+    },
+    "output_format": {
+      "$ref": "#/$defs/outputFormatRef"
+    }
+  },
+  "$defs": {
+    "systemInstructionVersionId": {
+      "type": "string",
+      "pattern": "^siv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "fewShotSetVersionId": {
+      "type": "string",
+      "pattern": "^fsv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "outputFormatVersionId": {
+      "type": "string",
+      "pattern": "^ofv_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "systemInstructionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_instruction_version_id",
+        "version",
+        "checksum"
+      ],
+      "properties": {
+        "system_instruction_version_id": {
+          "$ref": "#/$defs/systemInstructionVersionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        }
+      }
+    },
+    "fewShotSetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "few_shot_set_version_id",
+        "version",
+        "checksum"
+      ],
+      "properties": {
+        "few_shot_set_version_id": {
+          "$ref": "#/$defs/fewShotSetVersionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        }
+      }
+    },
+    "outputFormatRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "output_format_version_id",
+        "version",
+        "checksum",
+        "purpose"
+      ],
+      "properties": {
+        "output_format_version_id": {
+          "$ref": "#/$defs/outputFormatVersionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checksum": {
+          "$ref": "#/$defs/checksum"
+        },
+        "purpose": {
+          "enum": [
+            "image_prompt",
+            "manga_plan",
+            "video_prompt",
+            "improve_prompt",
+            "h3_base",
+            "h3_reference"
+          ]
+        }
+      }
+    }
+  }
+}

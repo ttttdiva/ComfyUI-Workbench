@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-intermediate.schema.json",
+  "title": "Immutable Pipeline Intermediate or Final Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "output_id",
+    "asset_id",
+    "checksum",
+    "stage_run_id",
+    "manifest_id",
+    "kind",
+    "source_output_id",
+    "pinned",
+    "cas_ref"
+  ],
+  "properties": {
+    "output_id": {
+      "type": "string",
+      "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "stage_run_id": {
+      "type": "string",
+      "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+    },
+    "kind": {
+      "enum": [
+        "intermediate",
+        "final"
+      ]
+    },
+    "source_output_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^out_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pinned": {
+      "type": "boolean"
+    },
+    "cas_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "checksum",
+        "storage_key",
+        "kind",
+        "stage_run_id",
+        "pinned",
+        "metadata"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "storage_key": {
+          "type": "string",
+          "pattern": "^cas/[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "intermediate",
+            "final",
+            "output"
+          ]
+        },
+        "stage_run_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sgr_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "metadata": {
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "^(?!.*(?:secret|token|password|credential|raw_graph|raw_json|absolute_path|filesystem_path))[a-z][a-z0-9_]{0,63}$"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "not": {
+                  "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\|file:)"
+                }
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "maxItems": 64,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 512,
+                      "not": {
+                        "pattern": "^(?:[A-Za-z]:[\\\\/]|/|\\\\\\\\|file:)"
+                      }
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              {
+                "$ref": "https://generation-studio.local/contracts/pipeline-identity-binding.schema.json"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

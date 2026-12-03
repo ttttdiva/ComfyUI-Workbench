@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/assistant-session.schema.json",
+  "title": "AssistantSession",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["session_id", "workspace_id", "project_id", "principal_id", "artifact_id", "started_revision_id", "started_revision_checksum", "summary", "summary_revision", "context_compaction", "status", "created_at", "updated_at"],
+  "properties": {
+    "session_id": { "type": "string", "pattern": "^ses_[A-Za-z0-9_-]{8,160}$" },
+    "workspace_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "principal_id": { "type": "string" },
+    "artifact_id": { "type": "string", "pattern": "^(?:pdr|vpl|h3p)_[A-Za-z0-9_-]{8,160}$" },
+    "started_revision_id": { "type": "string" },
+    "started_revision_checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "summary": { "type": "string", "maxLength": 32000 },
+    "summary_revision": { "type": "integer", "minimum": 0 },
+    "context_compaction": { "type": "object", "additionalProperties": true },
+    "status": { "type": "string", "enum": ["active", "archived"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

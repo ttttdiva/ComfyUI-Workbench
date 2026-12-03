@@ -1,0 +1,5 @@
+collection_key = "expression"
+label = "Surprised"
+template_source = "surprised expression, slightly open mouth"
+base_weight = 1.0
+quality_score = 0.5

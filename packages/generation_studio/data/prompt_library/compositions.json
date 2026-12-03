@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "role": "composition",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "close-crop-face",
+      "label": "顔のクローズ",
+      "category": "crop",
+      "prompt": "tight close crop on the face"
+    },
+    {
+      "slug": "tight-bust-frame",
+      "label": "バストまでのタイト",
+      "category": "crop",
+      "prompt": "tight framing from head to bust"
+    },
+    {
+      "slug": "diagonal-body",
+      "label": "斜めのボディ",
+      "category": "angle",
+      "prompt": "diagonal body composition"
+    },
+    {
+      "slug": "low-horizon-figure",
+      "label": "低い地平の人物",
+      "category": "balance",
+      "prompt": "figure against a low horizon"
+    },
+    {
+      "slug": "high-sky-negative",
+      "label": "空の余白を大きく",
+      "category": "balance",
+      "prompt": "figure low, large sky negative space"
+    },
+    {
+      "slug": "over-shoulder-frame",
+      "label": "肩越しフレーミング",
+      "category": "frame",
+      "prompt": "over-the-shoulder framing"
+    },
+    {
+      "slug": "doorway-frame",
+      "label": "ドア枠で切り取る",
+      "category": "frame",
+      "prompt": "subject framed by a doorway"
+    },
+    {
+      "slug": "window-light-frame",
+      "label": "窓枠で切り取る",
+      "category": "frame",
+      "prompt": "subject framed by a window"
+    },
+    {
+      "slug": "mirror-split",
+      "label": "鏡で分割",
+      "category": "split",
+      "prompt": "composition split by a mirror reflection"
+    },
+    {
+      "slug": "bed-diagonal",
+      "label": "ベッドの対角",
+      "category": "interior",
+      "prompt": "diagonal composition across a bed"
+    },
+    {
+      "slug": "dutch-lean-frame",
+      "label": "ダッチに傾けた枠",
+      "category": "angle",
+      "prompt": "dutch tilted frame"
+    },
+    {
+      "slug": "foreground-blur-body",
+      "label": "前景ボケの身体",
+      "category": "depth",
+      "prompt": "body in focus, blurred foreground objects"
+    },
+    {
+      "slug": "extreme-close-lips",
+      "label": "唇の極端アップ",
+      "category": "crop",
+      "prompt": "extreme close-up on lips"
+    },
+    {
+      "slug": "waist-to-knee-crop",
+      "label": "腰から膝",
+      "category": "crop",
+      "prompt": "crop from waist to knees"
+    },
+    {
+      "slug": "top-down-bed",
+      "label": "ベッドを見下ろす",
+      "category": "interior",
+      "prompt": "top-down composition on a bed"
+    },
+    {
+      "slug": "from-below-loom",
+      "label": "下から見上げる圧",
+      "category": "angle",
+      "prompt": "from below, figure looming"
+    },
+    {
+      "slug": "split-two-shot",
+      "label": "二人を左右分割",
+      "category": "pair",
+      "prompt": "two-shot split across the frame"
+    },
+    {
+      "slug": "intimate-two-shot",
+      "label": "密着ツーショット",
+      "category": "pair",
+      "prompt": "intimate two-shot, bodies overlapping"
+    },
+    {
+      "slug": "layered-depth",
+      "label": "奥行きの層",
+      "category": "depth",
+      "prompt": "layered depth with foreground and midground"
+    },
+    {
+      "slug": "silhouette-edge",
+      "label": "シルエットの輪郭",
+      "category": "light",
+      "prompt": "silhouette along the frame edge"
+    },
+    {
+      "slug": "vignette-focus",
+      "label": "周辺減光で焦点",
+      "category": "focus",
+      "prompt": "vignette focusing on the subject"
+    },
+    {
+      "slug": "corner-sit-frame",
+      "label": "画面端に座らせる",
+      "category": "balance",
+      "prompt": "subject sitting in a corner of the frame"
+    },
+    {
+      "slug": "looking-through-gap",
+      "label": "隙間から見る",
+      "category": "frame",
+      "prompt": "looking through a gap, partial reveal"
+    },
+    {
+      "slug": "reflection-double",
+      "label": "反射の二重像",
+      "category": "split",
+      "prompt": "double image using a reflection"
+    },
+    {
+      "slug": "tight-embrace-crop",
+      "label": "抱擁のタイトクロップ",
+      "category": "pair",
+      "prompt": "tight crop on an embrace"
+    },
+    {
+      "slug": "full-body-offset",
+      "label": "全身をずらして置く",
+      "category": "balance",
+      "prompt": "full body offset from the middle"
+    },
+    {
+      "slug": "left-weight-figure",
+      "label": "左寄せの人物",
+      "category": "balance",
+      "prompt": "figure weighted to the left"
+    },
+    {
+      "slug": "right-weight-figure",
+      "label": "右寄せの人物",
+      "category": "balance",
+      "prompt": "figure weighted to the right"
+    },
+    {
+      "slug": "overhead-circle",
+      "label": "真上からの円",
+      "category": "angle",
+      "prompt": "overhead circular composition"
+    },
+    {
+      "slug": "tunnel-corridor",
+      "label": "通路のトンネル",
+      "category": "frame",
+      "prompt": "corridor tunnel leading to the subject"
+    },
+    {
+      "slug": "curtain-reveal",
+      "label": "カーテンの開閉",
+      "category": "frame",
+      "prompt": "subject revealed between curtains"
+    },
+    {
+      "slug": "pillow-foreground",
+      "label": "枕を前景に",
+      "category": "interior",
+      "prompt": "pillow in the foreground, body beyond"
+    },
+    {
+      "slug": "hands-first-crop",
+      "label": "手が先に来る",
+      "category": "crop",
+      "prompt": "hands in the near foreground, body behind"
+    },
+    {
+      "slug": "nape-to-hip-line",
+      "label": "うなじから腰のライン",
+      "category": "crop",
+      "prompt": "composition following nape to hip line"
+    },
+    {
+      "slug": "sheet-wave-lead",
+      "label": "シーツの流れで誘導",
+      "category": "interior",
+      "prompt": "leading lines from rumpled sheets"
+    }
+  ]
+}

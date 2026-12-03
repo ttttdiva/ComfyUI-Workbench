@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/video-job.schema.json",
+  "title": "Video Job",
+  "description": "Scoped durable execution state for a typed video application.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_job_id",
+    "run_id",
+    "workspace_id",
+    "project_id",
+    "purpose",
+    "video_plan_id",
+    "video_application_id",
+    "status",
+    "progress",
+    "attempt",
+    "cancel_requested",
+    "error",
+    "outputs",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "generation_method": {
+      "enum": ["h3", "h3_turbo", "pika_h3_flex", "h3_fast_tail"]
+    },
+    "relay_hires": {"type": "boolean"},
+    "turbo_steps": {"enum": [4, 6, 8]},
+    "video_job_id": {
+      "type": "string",
+      "pattern": "^vjob_[A-Za-z0-9_-]{8,160}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{8,160}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^wsp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[A-Za-z0-9_-]{8,160}$"
+    },
+    "purpose": {
+      "const": "video_prompt"
+    },
+    "video_plan_id": {
+      "type": "string",
+      "pattern": "^vpl_[A-Za-z0-9_-]{8,160}$"
+    },
+    "video_application_id": {
+      "type": "string",
+      "pattern": "^vapp_[A-Za-z0-9_-]{8,160}$"
+    },
+    "retry_of_video_job_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^vjob_[A-Za-z0-9_-]{8,160}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "queued",
+        "claimed",
+        "running",
+        "output_pending",
+        "succeeded",
+        "failed",
+        "cancel_requested",
+        "cancelled",
+        "quarantined"
+      ]
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://generation-studio.local/contracts/video-output.schema.json"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

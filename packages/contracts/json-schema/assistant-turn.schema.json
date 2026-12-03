@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/assistant-turn.schema.json",
+  "title": "AssistantTurn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["turn_id", "session_id", "role", "content", "changed_fields", "preserved_fields", "created_at"],
+  "properties": {
+    "turn_id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+    "content": { "type": "string", "minLength": 1, "maxLength": 32000 },
+    "changed_fields": { "type": "array", "items": { "type": "string" } },
+    "preserved_fields": { "type": "array", "items": { "type": "string" } },
+    "token_count": { "type": ["integer", "null"], "minimum": 0 },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

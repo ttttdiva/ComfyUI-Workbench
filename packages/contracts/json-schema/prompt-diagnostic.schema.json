@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/prompt-diagnostic.schema.json",
+  "title": "Safe Prompt Provider Diagnostic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind"],
+  "properties": {
+    "kind": {
+      "enum": [
+        "structured_refusal",
+        "content_filter",
+        "text_refusal",
+        "http_error",
+        "transport_timeout",
+        "transport_unavailable",
+        "json_parse",
+        "typed_validation",
+        "grok_build_selection_invalid",
+        "grok_build_egress_not_approved",
+        "grok_build_reasoning_unsupported",
+        "grok_build_executable_unavailable",
+        "grok_build_spawn_or_local_os_failure",
+        "grok_build_stream_invalid",
+        "grok_build_process_nonzero",
+        "grok_build_typed_response_invalid",
+        "grok_build_timeout"
+      ]
+    },
+    "http_status": {
+      "anyOf": [
+        { "type": "integer", "minimum": 400, "maximum": 599 },
+        { "type": "null" }
+      ]
+    },
+    "process_exit_code": { "type": "integer", "minimum": -2147483648, "maximum": 4294967295 }
+  },
+  "allOf": [
+    { "if": { "required": ["process_exit_code"] }, "then": { "properties": { "kind": { "const": "grok_build_process_nonzero" } } } }
+  ]
+}

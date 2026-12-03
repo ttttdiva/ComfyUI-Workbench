@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "bundles": [
+    {
+      "id": "bundle-quiet-standing-portrait-film-v1",
+      "label": "静かな立ち姿・フィルム調",
+      "party_size": 1,
+      "scope": {
+        "workspace_id": "wsp_2eae928f43edd976600dc2c9",
+        "project_id": "prj_d9a9570a679a17da296d4584"
+      },
+      "role_overrides": [
+        {
+          "stage_id": "pose",
+          "role_id": "pose",
+          "namespace_path": "builtin/pose/1-person/standing",
+          "component_id": "vpc_aDjR5PwKrKfPuaUcelrt1Lg7",
+          "component_revision_id": "vpcr_a4I9ZrCLK06DuLoawDzxfT7l"
+        },
+        {
+          "stage_id": "situation",
+          "role_id": "situation",
+          "namespace_path": "builtin/situation/quiet",
+          "component_id": "vpc_DotHKqhpC59sgInmuVN7wOO1",
+          "component_revision_id": "vpcr_HcMKUYOh7UIOmpQpYe-v1uX_"
+        },
+        {
+          "stage_id": "camera",
+          "role_id": "camera",
+          "namespace_path": "builtin/camera/portrait",
+          "component_id": "vpc_CI-0dOXpf8LMfVafxF0YcIbc",
+          "component_revision_id": "vpcr_uC6YV0xx_60U46ChNLM3Ac3Y"
+        },
+        {
+          "stage_id": "expression",
+          "role_id": "expression",
+          "slot_index": 0,
+          "namespace_path": "builtin/expression/neutral",
+          "component_id": "vpc_AlO0AhTFqVxB6d4DE2t8EST6",
+          "component_revision_id": "vpcr_634AQRZwxMCDNLlOEU_cqZOX"
+        }
+      ],
+      "fragments": [
+        {
+          "namespace_path": "builtin/snippet/quality/analog-film",
+          "component_id": "vpc_LiEMx6rtv5oZizHYBgw_k_7P",
+          "component_revision_id": "vpcr_8uK_JJ72uxXkATR7guEiLttm"
+        }
+      ]
+    }
+  ]
+}

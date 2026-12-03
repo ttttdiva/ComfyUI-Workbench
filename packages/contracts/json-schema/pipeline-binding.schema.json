@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/pipeline-binding.schema.json",
+  "title": "Checksum-pinned Pipeline Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ref_type",
+    "ref_id",
+    "checksum",
+    "role"
+  ],
+  "properties": {
+    "ref_type": {
+      "enum": [
+        "asset",
+        "output",
+        "pattern",
+        "identity",
+        "manifest"
+      ]
+    },
+    "ref_id": {
+      "type": "string",
+      "pattern": "^(?:ast|out|outv|ptv|idv|man)_[A-Za-z0-9_-]{8,160}$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "role": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "compositionSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "weight",
+        "mode"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "asset",
+            "output_version",
+            "pattern_version"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^(?:ast|outv|ptv)_[A-Za-z0-9_-]{8,160}$"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "mode": {
+          "enum": [
+            "keep",
+            "change"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "pattern_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "styleSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id",
+        "weight",
+        "mode"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "asset",
+            "output_version",
+            "pattern_version"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^(?:ast|outv|ptv)_[A-Za-z0-9_-]{8,160}$"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "mode": {
+          "enum": [
+            "keep",
+            "change"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "output_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "pattern_version"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "styleBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style_source_type",
+        "style_source_id",
+        "style_source_checksum",
+        "style_weight",
+        "style_mode"
+      ],
+      "properties": {
+        "style_source_type": {
+          "enum": [
+            "asset",
+            "output_version",
+            "pattern_version"
+          ]
+        },
+        "style_source_id": {
+          "type": "string",
+          "pattern": "^(?:ast|outv|ptv)_[A-Za-z0-9_-]{8,160}$"
+        },
+        "style_source_checksum": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "style_asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style_asset_checksum": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style_weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "style_mode": {
+          "enum": [
+            "keep",
+            "change"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "style_source_type": {
+                "const": "asset"
+              }
+            },
+            "required": [
+              "style_source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "style_source_id": {
+                "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "style_source_type": {
+                "const": "output_version"
+              }
+            },
+            "required": [
+              "style_source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "style_source_id": {
+                "pattern": "^outv_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "style_source_type": {
+                "const": "pattern_version"
+              }
+            },
+            "required": [
+              "style_source_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "style_source_id": {
+                "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ref_type": {
+            "const": "asset"
+          }
+        },
+        "required": [
+          "ref_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "pattern": "^ast_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ref_type": {
+            "const": "output"
+          }
+        },
+        "required": [
+          "ref_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "pattern": "^(?:out|outv)_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ref_type": {
+            "const": "pattern"
+          }
+        },
+        "required": [
+          "ref_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "pattern": "^ptv_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ref_type": {
+            "const": "identity"
+          }
+        },
+        "required": [
+          "ref_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "pattern": "^idv_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ref_type": {
+            "const": "manifest"
+          }
+        },
+        "required": [
+          "ref_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "pattern": "^man_[A-Za-z0-9_-]{8,160}$"
+          }
+        }
+      }
+    }
+  ]
+}

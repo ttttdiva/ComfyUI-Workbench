@@ -1,0 +1,17 @@
+{
+  "name": "generation-studio",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@8.6.0",
+  "scripts": {
+    "predev": "pnpm --filter @studio/agent-chat build",
+    "prebuild": "pnpm --filter @studio/agent-chat build",
+    "pretypecheck": "pnpm --filter @studio/agent-chat build",
+    "pretest": "pnpm --filter @studio/agent-chat build",
+    "dev": "pnpm --filter @generation-studio/web dev",
+    "build": "pnpm --filter @generation-studio/web build",
+    "typecheck": "pnpm --filter @generation-studio/web typecheck",
+    "lint": "pnpm --filter @generation-studio/web lint",
+    "test": "pnpm --filter @generation-studio/web test"
+  }
+}

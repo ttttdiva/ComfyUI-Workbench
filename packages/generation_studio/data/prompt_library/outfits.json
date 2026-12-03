@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "role": "outfit",
+  "component_kind": "selectable",
+  "items": [
+    {
+      "slug": "oversized-tee-shorts",
+      "label": "大きめTシャツとショートパンツ",
+      "category": "casual",
+      "prompt": "oversized t-shirt, short shorts"
+    },
+    {
+      "slug": "tank-top-jeans",
+      "label": "タンクトップとジーンズ",
+      "category": "casual",
+      "prompt": "tank top, fitted jeans"
+    },
+    {
+      "slug": "sundress-casual",
+      "label": "カジュアルなワンピース",
+      "category": "casual",
+      "prompt": "simple sundress, thin straps"
+    },
+    {
+      "slug": "crop-top-skirt",
+      "label": "クロップトップとスカート",
+      "category": "casual",
+      "prompt": "crop top, short skirt"
+    },
+    {
+      "slug": "open-flannel",
+      "label": "開いたネルシャツ",
+      "category": "casual",
+      "prompt": "open flannel shirt over a camisole"
+    },
+    {
+      "slug": "denim-jacket-tee",
+      "label": "デニムジャケット",
+      "category": "casual",
+      "prompt": "denim jacket over a plain t-shirt"
+    },
+    {
+      "slug": "camisole-cardigan",
+      "label": "キャミソールとカーディガン",
+      "category": "casual",
+      "prompt": "camisole, loose cardigan"
+    },
+    {
+      "slug": "loose-blouse-skirt",
+      "label": "ゆったりブラウス",
+      "category": "casual",
+      "prompt": "loose blouse, long skirt"
+    },
+    {
+      "slug": "hoodie-shorts",
+      "label": "パーカーとショートパンツ",
+      "category": "hoodie",
+      "prompt": "hoodie, short shorts"
+    },
+    {
+      "slug": "knit-vest-shirt",
+      "label": "ニットベスト",
+      "category": "casual",
+      "prompt": "knit vest over a shirt"
+    },
+    {
+      "slug": "plain-tee-bare-legs",
+      "label": "Tシャツと素足",
+      "category": "casual",
+      "prompt": "plain t-shirt, bare legs"
+    },
+    {
+      "slug": "off-shoulder-top",
+      "label": "オフショルダー",
+      "category": "casual",
+      "prompt": "off-shoulder top, slim pants"
+    },
+    {
+      "slug": "wrap-skirt-top",
+      "label": "ラップスカート",
+      "category": "casual",
+      "prompt": "wrap skirt, fitted top"
+    },
+    {
+      "slug": "striped-shirt-shorts",
+      "label": "ボーダーシャツ",
+      "category": "casual",
+      "prompt": "striped shirt, shorts"
+    },
+    {
+      "slug": "casual-romper",
+      "label": "ロンパース",
+      "category": "casual",
+      "prompt": "casual romper"
+    },
+    {
+      "slug": "silk-pajamas",
+      "label": "シルクのパジャマ",
+      "category": "sleepwear",
+      "prompt": "silk pajama shirt and pants"
+    },
+    {
+      "slug": "oversized-sleep-shirt",
+      "label": "大きめ寝間着シャツ",
+      "category": "sleepwear",
+      "prompt": "oversized sleep shirt, bare thighs"
+    },
+    {
+      "slug": "cami-sleep-set",
+      "label": "キャミの部屋着",
+      "category": "sleepwear",
+      "prompt": "camisole sleep set, short shorts"
+    },
+    {
+      "slug": "lace-nightgown",
+      "label": "レースのナイトガウン",
+      "category": "sleepwear",
+      "prompt": "sheer lace nightgown"
+    },
+    {
+      "slug": "short-sleep-set",
+      "label": "短いパジャマ",
+      "category": "sleepwear",
+      "prompt": "short pajama top and sleep shorts"
+    },
+    {
+      "slug": "sheer-robe-sleep",
+      "label": "薄手のローブ",
+      "category": "sleepwear",
+      "prompt": "sheer robe over sleepwear"
+    },
+    {
+      "slug": "loose-button-pajamas",
+      "label": "はだけたパジャマ",
+      "category": "sleepwear",
+      "prompt": "loosely buttoned pajama top"
+    },
+    {
+      "slug": "sleep-bralette-shorts",
+      "label": "ブラレット部屋着",
+      "category": "sleepwear",
+      "prompt": "soft bralette, sleep shorts"
+    },
+    {
+      "slug": "long-sleep-shirt",
+      "label": "長いスリープシャツ",
+      "category": "sleepwear",
+      "prompt": "long sleep shirt reaching thighs"
+    },
+    {
+      "slug": "satin-slip-nightdress",
+      "label": "サテンスリップ",
+      "category": "sleepwear",
+      "prompt": "satin slip nightdress"
+    },
+    {
+      "slug": "black-lace-lingerie",
+      "label": "黒レースランジェリー",
+      "category": "lingerie",
+      "prompt": "black lace bra and panties"
+    },
+    {
+      "slug": "white-lace-lingerie",
+      "label": "白レースランジェリー",
+      "category": "lingerie",
+      "prompt": "white lace lingerie set"
+    },
+    {
+      "slug": "red-satin-lingerie",
+      "label": "赤サテンランジェリー",
+      "category": "lingerie",
+      "prompt": "red satin lingerie"
+    },
+    {
+      "slug": "sheer-babydoll",
+      "label": "ベビードール",
+      "category": "lingerie",
+      "prompt": "sheer babydoll lingerie"
+    },
+    {
+      "slug": "matching-bra-panties",
+      "label": "揃いのブラとショーツ",
+      "category": "lingerie",
+      "prompt": "matching bra and panties"
+    },
+    {
+      "slug": "garter-stockings",
+      "label": "ガーターとストッキング",
+      "category": "lingerie",
+      "prompt": "garter belt, stockings, lingerie"
+    },
+    {
+      "slug": "corset-lingerie",
+      "label": "コルセットランジェリー",
+      "category": "lingerie",
+      "prompt": "corset lingerie, panties"
+    },
+    {
+      "slug": "strappy-lingerie",
+      "label": "ストラップランジェリー",
+      "category": "lingerie",
+      "prompt": "strappy lingerie set"
+    },
+    {
+      "slug": "embroidered-lingerie",
+      "label": "刺繍ランジェリー",
+      "category": "lingerie",
+      "prompt": "embroidered sheer lingerie"
+    },
+    {
+      "slug": "half-cup-lingerie",
+      "label": "ハーフカップ",
+      "category": "lingerie",
+      "prompt": "half-cup bra, high-cut panties"
+    },
+    {
+      "slug": "lingerie-bodysuit",
+      "label": "ボディスーツ",
+      "category": "lingerie",
+      "prompt": "sheer lingerie bodysuit"
+    },
+    {
+      "slug": "ribbon-lingerie",
+      "label": "リボンランジェリー",
+      "category": "lingerie",
+      "prompt": "ribbon-tied lingerie"
+    },
+    {
+      "slug": "pearl-accent-lingerie",
+      "label": "パール付きランジェリー",
+      "category": "lingerie",
+      "prompt": "lingerie with pearl accents"
+    },
+    {
+      "slug": "dark-purple-lingerie",
+      "label": "暗い紫のランジェリー",
+      "category": "lingerie",
+      "prompt": "dark purple lingerie"
+    },
+    {
+      "slug": "bridal-white-lingerie",
+      "label": "白いブライダルランジェリー",
+      "category": "lingerie",
+      "prompt": "bridal white lingerie"
+    },
+    {
+      "slug": "simple-bra-panties",
+      "label": "シンプルな下着",
+      "category": "underwear",
+      "prompt": "simple bra and panties"
+    },
+    {
+      "slug": "sports-bra-briefs",
+      "label": "スポーツブラ",
+      "category": "underwear",
+      "prompt": "sports bra, briefs"
+    },
+    {
+      "slug": "boyshorts-bralette",
+      "label": "ボーイレッグ",
+      "category": "underwear",
+      "prompt": "bralette, boyshorts"
+    },
+    {
+      "slug": "thong-and-bra",
+      "label": "Tバックとブラ",
+      "category": "underwear",
+      "prompt": "bra and thong"
+    },
+    {
+      "slug": "cotton-underwear",
+      "label": "コットンの下着",
+      "category": "underwear",
+      "prompt": "plain cotton underwear"
+    },
+    {
+      "slug": "tank-and-panties",
+      "label": "タンクトップとパンツ",
+      "category": "underwear",
+      "prompt": "tank top, panties"
+    },
+    {
+      "slug": "shirt-and-panties",
+      "label": "シャツとパンツだけ",
+      "category": "underwear",
+      "prompt": "oversized shirt, panties only"
+    },
+    {
+      "slug": "sheet-and-underwear",
+      "label": "シーツに包まれた下着",
+      "category": "underwear",
+      "prompt": "wrapped in a bedsheet over underwear"
+    },
+    {
+      "slug": "bath-towel-wrap",
+      "label": "バスタオル巻き",
+      "category": "towel",
+      "prompt": "bath towel wrapped around the body"
+    },
+    {
+      "slug": "towel-on-head",
+      "label": "頭にタオル",
+      "category": "towel",
+      "prompt": "towel wrapped on head, body towel"
+    },
+    {
+      "slug": "small-towel-hold",
+      "label": "小さなタオルを持つ",
+      "category": "towel",
+      "prompt": "holding a small towel against the body"
+    },
+    {
+      "slug": "onsen-modesty-towel",
+      "label": "温泉の手ぬぐい",
+      "category": "towel",
+      "prompt": "small onsen towel held for modesty"
+    },
+    {
+      "slug": "after-shower-chest-towel",
+      "label": "胸に当てたタオル",
+      "category": "towel",
+      "prompt": "towel held across the chest, wet hair"
+    },
+    {
+      "slug": "yukata-obi",
+      "label": "浴衣と帯",
+      "category": "traditional",
+      "prompt": "yukata, obi, wooden sandals nearby"
+    },
+    {
+      "slug": "loose-yukata-open",
+      "label": "はだけた浴衣",
+      "category": "traditional",
+      "prompt": "loosely worn open yukata"
+    },
+    {
+      "slug": "summer-yukata",
+      "label": "夏浴衣",
+      "category": "traditional",
+      "prompt": "light summer yukata"
+    },
+    {
+      "slug": "haori-over-yukata",
+      "label": "羽織と浴衣",
+      "category": "traditional",
+      "prompt": "haori over a yukata"
+    },
+    {
+      "slug": "simple-kimono-adult",
+      "label": "シンプルな着物",
+      "category": "traditional",
+      "prompt": "simple adult kimono"
+    },
+    {
+      "slug": "jinbei-lounge",
+      "label": "甚平",
+      "category": "traditional",
+      "prompt": "jinbei lounge wear"
+    },
+    {
+      "slug": "blouse-pencil-skirt",
+      "label": "ブラウスとタイトスカート",
+      "category": "office",
+      "prompt": "blouse, pencil skirt"
+    },
+    {
+      "slug": "office-shirt-slacks",
+      "label": "シャツとスラックス",
+      "category": "office",
+      "prompt": "office shirt, slacks"
+    },
+    {
+      "slug": "tight-office-blouse",
+      "label": "タイトなブラウス",
+      "category": "office",
+      "prompt": "fitted office blouse, skirt"
+    },
+    {
+      "slug": "unbuttoned-office-shirt",
+      "label": "ボタンを外したシャツ",
+      "category": "office",
+      "prompt": "office shirt unbuttoned at the collar"
+    },
+    {
+      "slug": "sweater-over-blouse",
+      "label": "ブラウスの上のセーター",
+      "category": "office",
+      "prompt": "sweater over an office blouse"
+    },
+    {
+      "slug": "blazer-slipped",
+      "label": "肩からずれたブレザー",
+      "category": "office",
+      "prompt": "blazer slipping off one shoulder"
+    },
+    {
+      "slug": "office-vest-skirt",
+      "label": "ベストとスカート",
+      "category": "office",
+      "prompt": "office vest, skirt, blouse"
+    },
+    {
+      "slug": "untucked-afterhours",
+      "label": "シャツを出したあと",
+      "category": "office",
+      "prompt": "untucked office blouse, rumpled skirt"
+    },
+    {
+      "slug": "oversized-sweater-bare",
+      "label": "大きめセーター素足",
+      "category": "sweater",
+      "prompt": "oversized sweater, bare legs"
+    },
+    {
+      "slug": "turtleneck-sweater",
+      "label": "タートルネック",
+      "category": "sweater",
+      "prompt": "turtleneck sweater"
+    },
+    {
+      "slug": "off-shoulder-sweater",
+      "label": "オフショルダーセーター",
+      "category": "sweater",
+      "prompt": "off-shoulder sweater"
+    },
+    {
+      "slug": "cropped-cardigan",
+      "label": "短いカーディガン",
+      "category": "sweater",
+      "prompt": "cropped cardigan, camisole"
+    },
+    {
+      "slug": "ribbed-knit-dress",
+      "label": "リブニットワンピ",
+      "category": "sweater",
+      "prompt": "ribbed knit dress"
+    },
+    {
+      "slug": "sweater-slipping",
+      "label": "肩の出たセーター",
+      "category": "sweater",
+      "prompt": "sweater slipping off one shoulder"
+    },
+    {
+      "slug": "unbuttoned-dress-shirt",
+      "label": "はだけたドレスシャツ",
+      "category": "open-shirt",
+      "prompt": "unbuttoned dress shirt"
+    },
+    {
+      "slug": "open-shirt-lingerie",
+      "label": "開いたシャツとランジェリー",
+      "category": "open-shirt",
+      "prompt": "open shirt over lingerie"
+    },
+    {
+      "slug": "boyfriend-shirt-open",
+      "label": "ゆるい開いたシャツ",
+      "category": "open-shirt",
+      "prompt": "oversized boyfriend shirt, mostly unbuttoned"
+    },
+    {
+      "slug": "tied-front-shirt",
+      "label": "前を結んだシャツ",
+      "category": "open-shirt",
+      "prompt": "shirt tied at the front, midriff"
+    },
+    {
+      "slug": "shirt-only-bare-legs",
+      "label": "シャツだけ",
+      "category": "open-shirt",
+      "prompt": "shirt only, bare legs"
+    },
+    {
+      "slug": "wet-white-shirt",
+      "label": "濡れた白いシャツ",
+      "category": "wet",
+      "prompt": "wet white shirt clinging to the body"
+    },
+    {
+      "slug": "wet-tank-top",
+      "label": "濡れたタンクトップ",
+      "category": "wet",
+      "prompt": "wet tank top, clinging fabric"
+    },
+    {
+      "slug": "rain-soaked-blouse",
+      "label": "雨に濡れたブラウス",
+      "category": "wet",
+      "prompt": "rain-soaked blouse, wet fabric"
+    },
+    {
+      "slug": "clingy-wet-dress",
+      "label": "張り付く濡れたドレス",
+      "category": "wet",
+      "prompt": "wet dress clinging to the body"
+    },
+    {
+      "slug": "wet-swimsuit-cover",
+      "label": "濡れた羽織り",
+      "category": "wet",
+      "prompt": "wet sheer cover-up over a swimsuit"
+    },
+    {
+      "slug": "sports-bra-leggings",
+      "label": "スポーツブラとレギンス",
+      "category": "sport",
+      "prompt": "sports bra, leggings"
+    },
+    {
+      "slug": "bike-shorts-crop",
+      "label": "バイクショーツ",
+      "category": "sport",
+      "prompt": "crop top, bike shorts"
+    },
+    {
+      "slug": "open-track-jacket",
+      "label": "開いたジャージ",
+      "category": "sport",
+      "prompt": "open track jacket, sports bra"
+    },
+    {
+      "slug": "tennis-skirt-polo",
+      "label": "テニススカート",
+      "category": "sport",
+      "prompt": "polo shirt, tennis skirt"
+    },
+    {
+      "slug": "gym-tank-shorts",
+      "label": "ジムウェア",
+      "category": "sport",
+      "prompt": "gym tank top, shorts"
+    },
+    {
+      "slug": "one-piece-swimsuit",
+      "label": "ワンピース水着",
+      "category": "swimsuit",
+      "prompt": "one-piece swimsuit"
+    },
+    {
+      "slug": "bikini-set",
+      "label": "ビキニ",
+      "category": "swimsuit",
+      "prompt": "bikini"
+    },
+    {
+      "slug": "high-leg-swimsuit",
+      "label": "ハイレグ水着",
+      "category": "swimsuit",
+      "prompt": "high-leg swimsuit"
+    },
+    {
+      "slug": "string-bikini",
+      "label": "ストリングビキニ",
+      "category": "swimsuit",
+      "prompt": "string bikini"
+    },
+    {
+      "slug": "pareo-over-bikini",
+      "label": "パレオとビキニ",
+      "category": "swimsuit",
+      "prompt": "pareo wrap over a bikini"
+    },
+    {
+      "slug": "competition-swimsuit",
+      "label": "競泳水着",
+      "category": "swimsuit",
+      "prompt": "competition swimsuit"
+    },
+    {
+      "slug": "flowing-fantasy-dress",
+      "label": "流れるファンタジードレス",
+      "category": "fantasy",
+      "prompt": "flowing fantasy dress"
+    },
+    {
+      "slug": "slit-fantasy-gown",
+      "label": "スリットのガウン",
+      "category": "fantasy",
+      "prompt": "fantasy gown with a high slit"
+    },
+    {
+      "slug": "open-mage-robe",
+      "label": "開いたローブ",
+      "category": "fantasy",
+      "prompt": "open mage robe over a bodice"
+    },
+    {
+      "slug": "leather-bodice-skirt",
+      "label": "レザーボディス",
+      "category": "fantasy",
+      "prompt": "leather bodice, flowing skirt"
+    },
+    {
+      "slug": "sheer-veil-dress",
+      "label": "薄衣のドレス",
+      "category": "fantasy",
+      "prompt": "sheer fantasy veil dress"
+    },
+    {
+      "slug": "forest-travel-dress",
+      "label": "森の旅人ドレス",
+      "category": "fantasy",
+      "prompt": "simple forest traveler dress, no cloak bulk"
+    },
+    {
+      "slug": "royal-night-gown",
+      "label": "王家のナイトガウン",
+      "category": "fantasy",
+      "prompt": "royal night gown, loose fabric"
+    },
+    {
+      "slug": "bunny-adult-costume",
+      "label": "バニー風大人衣装",
+      "category": "costume",
+      "prompt": "adult bunny costume, leotard, sheer tights, cuffs"
+    },
+    {
+      "slug": "maid-adult-costume",
+      "label": "メイド風大人衣装",
+      "category": "costume",
+      "prompt": "adult maid costume, short skirt, apron"
+    },
+    {
+      "slug": "cat-ear-lingerie",
+      "label": "猫耳ランジェリー",
+      "category": "costume",
+      "prompt": "adult cat-ear headband, lingerie"
+    },
+    {
+      "slug": "nurse-adult-costume",
+      "label": "ナース風大人衣装",
+      "category": "costume",
+      "prompt": "adult nurse costume, fitted dress"
+    },
+    {
+      "slug": "succubus-generic",
+      "label": "サキュバス風衣装",
+      "category": "costume",
+      "prompt": "generic succubus-style adult outfit, bat-wing accents"
+    },
+    {
+      "slug": "china-dress-adult",
+      "label": "チャイナドレス",
+      "category": "costume",
+      "prompt": "adult china dress, high slit"
+    },
+    {
+      "slug": "idol-stage-adult",
+      "label": "ステージ衣装",
+      "category": "costume",
+      "prompt": "adult stage costume, decorative frills"
+    },
+    {
+      "slug": "oversized-hoodie-bare",
+      "label": "大きめパーカー素足",
+      "category": "hoodie",
+      "prompt": "oversized hoodie, bare legs"
+    },
+    {
+      "slug": "zip-hoodie-open",
+      "label": "開いたジップパーカー",
+      "category": "hoodie",
+      "prompt": "open zip hoodie, underwear visible"
+    },
+    {
+      "slug": "long-coat-lingerie",
+      "label": "コートの下はランジェリー",
+      "category": "coat",
+      "prompt": "long coat worn over lingerie"
+    },
+    {
+      "slug": "trench-coat-cinched",
+      "label": "トレンチコート",
+      "category": "coat",
+      "prompt": "cinched trench coat"
+    },
+    {
+      "slug": "winter-coat-open",
+      "label": "開いた冬コート",
+      "category": "coat",
+      "prompt": "open winter coat, indoor clothes"
+    },
+    {
+      "slug": "bathrobe-loose",
+      "label": "ゆるいバスローブ",
+      "category": "coat",
+      "prompt": "loose bathrobe, slightly open"
+    },
+    {
+      "slug": "cardigan-only",
+      "label": "カーディガンだけ",
+      "category": "coat",
+      "prompt": "long cardigan worn with little underneath"
+    },
+    {
+      "slug": "hoodie-and-panties",
+      "label": "パーカーとパンツ",
+      "category": "hoodie",
+      "prompt": "hoodie, panties, bare legs"
+    },
+    {
+      "slug": "leather-jacket-bare",
+      "label": "レザージャケット",
+      "category": "coat",
+      "prompt": "leather jacket over a thin top"
+    },
+    {
+      "slug": "fur-stole-lingerie",
+      "label": "ファーとランジェリー",
+      "category": "costume",
+      "prompt": "fur stole over lingerie"
+    },
+    {
+      "slug": "apron-only-adult",
+      "label": "エプロンだけ",
+      "category": "costume",
+      "prompt": "adult wearing an apron over underwear"
+    },
+    {
+      "slug": "see-through-blouse",
+      "label": "透けるブラウス",
+      "category": "office",
+      "prompt": "slightly sheer blouse, skirt"
+    }
+  ]
+}

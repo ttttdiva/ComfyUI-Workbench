@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "description": "Generation Studio CG集向け Prompt Component ライブラリの件数。本文プロンプトは含めない。",
+  "files": [
+    {
+      "file": "backgrounds.json",
+      "role": "background",
+      "component_kind": "selectable",
+      "item_count": 58,
+      "categories": [
+        "bath",
+        "bedroom",
+        "exterior",
+        "fantasy",
+        "hotel",
+        "interior",
+        "living",
+        "office",
+        "onsen",
+        "traditional"
+      ]
+    },
+    {
+      "file": "cameras.json",
+      "role": "camera",
+      "component_kind": "selectable",
+      "item_count": 44,
+      "categories": [
+        "angle",
+        "crop",
+        "level",
+        "pov"
+      ]
+    },
+    {
+      "file": "characters.json",
+      "role": "character",
+      "component_kind": "selectable",
+      "item_count": 46,
+      "categories": [
+        "archetype"
+      ]
+    },
+    {
+      "file": "named_characters.json",
+      "role": "character",
+      "component_kind": "selectable",
+      "item_count": 31,
+      "categories": [
+        "named"
+      ]
+    },
+    {
+      "file": "compositions.json",
+      "role": "composition",
+      "component_kind": "selectable",
+      "item_count": 35,
+      "categories": [
+        "angle",
+        "balance",
+        "crop",
+        "depth",
+        "focus",
+        "frame",
+        "interior",
+        "light",
+        "pair",
+        "split"
+      ]
+    },
+    {
+      "file": "expressions.json",
+      "role": "expression",
+      "component_kind": "selectable",
+      "item_count": 60,
+      "categories": [
+        "afterglow",
+        "aroused",
+        "intimate",
+        "sfw",
+        "shy",
+        "surprise",
+        "tease"
+      ]
+    },
+    {
+      "file": "lightings.json",
+      "role": "lighting",
+      "component_kind": "selectable",
+      "item_count": 36,
+      "categories": [
+        "cool",
+        "dim",
+        "drama",
+        "mixed",
+        "nature",
+        "neon",
+        "night",
+        "warm"
+      ]
+    },
+    {
+      "file": "named_outfits.json",
+      "role": "outfit",
+      "component_kind": "selectable",
+      "item_count": 27,
+      "categories": [
+        "named"
+      ]
+    },
+    {
+      "file": "outfits.json",
+      "role": "outfit",
+      "component_kind": "selectable",
+      "item_count": 120,
+      "categories": [
+        "casual",
+        "coat",
+        "costume",
+        "fantasy",
+        "hoodie",
+        "lingerie",
+        "office",
+        "open-shirt",
+        "sleepwear",
+        "sport",
+        "sweater",
+        "swimsuit",
+        "towel",
+        "traditional",
+        "underwear",
+        "wet"
+      ]
+    },
+    {
+      "file": "poses.json",
+      "role": "pose",
+      "component_kind": "selectable",
+      "item_count": 118,
+      "categories": [
+        "group-kneeling",
+        "group-lying",
+        "group-mixed",
+        "group-sitting",
+        "group-standing",
+        "pair-close",
+        "pair-floor",
+        "pair-intimate",
+        "pair-kneeling",
+        "pair-lying",
+        "pair-sitting",
+        "pair-standing",
+        "solo-covering",
+        "solo-floor",
+        "solo-kneeling",
+        "solo-lying",
+        "solo-sitting",
+        "solo-standing"
+      ],
+      "party_size_counts": {
+        "1": 52,
+        "2": 51,
+        "3": 15
+      }
+    },
+    {
+      "file": "presets.json",
+      "role": null,
+      "component_kind": "preset",
+      "item_count": 104,
+      "categories": [
+        "anatomy",
+        "atmosphere",
+        "camera",
+        "fabric",
+        "lighting",
+        "nsfw",
+        "nsfw-scene",
+        "quality"
+      ],
+      "stackable_count": 45,
+      "scene_count": 59
+    },
+    {
+      "file": "scene_sets.json",
+      "role": null,
+      "component_kind": "scene_set",
+      "set_count": 8,
+      "ids": [
+        "romantic-bedroom",
+        "hotel-night",
+        "shower-bath",
+        "playful-living",
+        "office-afterhours",
+        "onsen-trip",
+        "fantasy-chamber",
+        "threesome-suite"
+      ],
+      "steps_per_set": {
+        "romantic-bedroom": 10,
+        "hotel-night": 10,
+        "shower-bath": 10,
+        "playful-living": 10,
+        "office-afterhours": 10,
+        "onsen-trip": 10,
+        "fantasy-chamber": 10,
+        "threesome-suite": 10
+      }
+    },
+    {
+      "file": "situations.json",
+      "role": "situation",
+      "component_kind": "selectable",
+      "item_count": 230,
+      "categories": [
+        "aftercare",
+        "afterglow",
+        "balcony",
+        "bath",
+        "bathroom",
+        "bedroom",
+        "car",
+        "changing",
+        "classroom",
+        "climax",
+        "clothed",
+        "dressing-room",
+        "fantasy",
+        "foreplay",
+        "hotel",
+        "kitchen",
+        "library",
+        "lingerie",
+        "living-room",
+        "locker-room",
+        "love-hotel",
+        "office",
+        "onsen",
+        "outdoor",
+        "pool",
+        "rest",
+        "set-fantasy-chamber",
+        "set-hotel-night",
+        "set-office-afterhours",
+        "set-onsen-trip",
+        "set-playful-living",
+        "set-romantic-bedroom",
+        "set-shower-bath",
+        "set-threesome-suite",
+        "sex",
+        "shower",
+        "sofa",
+        "studio",
+        "teasing",
+        "underwear",
+        "undressing"
+      ]
+    },
+    {
+      "file": "snippets.json",
+      "role": null,
+      "component_kind": "fragment",
+      "item_count": 119,
+      "categories": [
+        "anatomy",
+        "atmosphere",
+        "body",
+        "expression",
+        "fabric",
+        "fluids",
+        "novelai",
+        "nsfw",
+        "quality"
+      ]
+    }
+  ],
+  "totals": {
+    "selectable_items": 805,
+    "fragment_items": 119,
+    "preset_items": 104,
+    "scene_sets": 8,
+    "legacy_pipe_items": 132
+  }
+}

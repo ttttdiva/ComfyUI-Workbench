@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://generation-studio.local/contracts/image-generation-capabilities.schema.json",
+  "title": "Remote Image Generation Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capabilities",
+    "max_input_assets",
+    "max_reference_assets",
+    "server_time"
+  ],
+  "properties": {
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "max_input_assets": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18
+    },
+    "max_reference_assets": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18
+    },
+    "server_time": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "label",
+        "enabled",
+        "configured",
+        "verification",
+        "aspect_ratios",
+        "max_input_assets",
+        "max_reference_assets",
+        "structured_capabilities",
+        "single_image_only",
+        "free_tier_profile",
+        "default_steps",
+        "base_image_free_eligible",
+        "default_width",
+        "default_height",
+        "size_presets",
+        "custom_size",
+        "requires_metered_confirmation",
+        "size_alignment",
+        "min_width",
+        "max_width",
+        "min_height",
+        "max_height",
+        "max_pixels"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "pattern": "^igcap_[A-Za-z0-9_-]{8,160}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "configured": {
+          "type": "boolean"
+        },
+        "verification": {
+          "type": "string",
+          "enum": [
+            "configured",
+            "unconfigured",
+            "unverified"
+          ]
+        },
+        "aspect_ratios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,2}:[1-9][0-9]{0,2}$"
+          }
+        },
+        "max_input_assets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "single_image_only": {
+          "type": "boolean"
+        },
+        "free_tier_profile": {
+          "type": "string",
+          "enum": [
+            "opus_normal",
+            "v5_curated",
+            "v5_full",
+            "legacy"
+          ]
+        },
+        "default_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "base_image_free_eligible": {
+          "type": "boolean"
+        },
+        "default_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "default_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "size_presets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{1,63}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8192
+              }
+            }
+          }
+        },
+        "custom_size": {
+          "type": "boolean"
+        },
+        "requires_metered_confirmation": {
+          "type": "boolean"
+        },
+        "size_alignment": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "min_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "max_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "min_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "max_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "max_pixels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 67108864
+        },
+        "max_reference_assets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "structured_capabilities": {
+          "$ref": "#/$defs/structuredCapabilities"
+        },
+        "supported_attachment_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+                  },
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "available": {
+                    "type": "boolean"
+                  },
+                  "verification": {
+                    "enum": [
+                      "configured",
+                      "unconfigured",
+                      "unverified",
+                      "verified",
+                      "fake",
+                      "blocked"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "structuredCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "multi_character",
+        "max_character_prompts",
+        "character_positioning",
+        "per_character_negative_prompt",
+        "image_to_image",
+        "inpaint_mode",
+        "vibe_transfer",
+        "max_vibes",
+        "alpha_output"
+      ],
+      "properties": {
+        "multi_character": {
+          "type": "boolean"
+        },
+        "max_character_prompts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 22
+        },
+        "character_positioning": {
+          "type": "boolean"
+        },
+        "character_action_tags": {
+          "type": "boolean",
+          "default": false
+        },
+        "character_region_fallback": {
+          "type": "boolean"
+        },
+        "regional_character_inpaint": {
+          "type": "boolean"
+        },
+        "per_character_negative_prompt": {
+          "type": "boolean"
+        },
+        "image_to_image": {
+          "type": "boolean"
+        },
+        "inpaint_mode": {
+          "type": "string",
+          "enum": [
+            "unsupported",
+            "native",
+            "fallback"
+          ]
+        },
+        "vibe_transfer": {
+          "type": "boolean"
+        },
+        "max_vibes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "alpha_output": {
+          "type": "boolean"
+        },
+        "region_layout": {
+          "type": "boolean",
+          "default": false
+        },
+        "region_edit": {
+          "type": "boolean",
+          "default": false
+        },
+        "region_operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "create",
+              "keep",
+              "move",
+              "replace",
+              "remove"
+            ]
+          },
+          "default": []
+        },
+        "precise_reference_version": {
+          "type": "string",
+          "const": "v5"
+        }
+      }
+    }
+  }
+}

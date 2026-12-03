@@ -1,0 +1,509 @@
+{
+  "schema": "drawing-plan-cross-language-golden.v1",
+  "synthetic_only": true,
+  "snapshot": {
+    "work": {
+      "id": "w1",
+      "title": "契約照合"
+    },
+    "episodes": [
+      {
+        "id": "a",
+        "title": "出発",
+        "body": "朝日が昇る。\n「行こう」と旅人は言った。\n彼は歩き出した。\r\nÅと🌸🌊。\n末尾 ",
+        "body_etag": "etag-a",
+        "current_rev_no": 3
+      },
+      {
+        "id": "b",
+        "title": "海",
+        "body": "海が広がっていた。波の音だけが聞こえた。",
+        "body_etag": "etag-b",
+        "current_rev_no": 1
+      }
+    ],
+    "characters": []
+  },
+  "snapshot_sha256": "972f304cee2602741d4f84b8b6ed6d1cdf440429e1c980535aebdcb8b4b02517",
+  "document": {
+    "schema": "manuscript_source.v1",
+    "work_id": "w1",
+    "snapshot_sha256": "972f304cee2602741d4f84b8b6ed6d1cdf440429e1c980535aebdcb8b4b02517",
+    "passages": [
+      {
+        "episode_id": "a",
+        "title": "出発",
+        "current_rev_no": 3,
+        "body_etag": "etag-a",
+        "text": "朝日が昇る。\n「行こう」と旅人は言った。\n彼は歩き出した。\r\nÅと🌸🌊。\n末尾 ",
+        "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71",
+        "body_available": true
+      },
+      {
+        "episode_id": "b",
+        "title": "海",
+        "current_rev_no": 1,
+        "body_etag": "etag-b",
+        "text": "海が広がっていた。波の音だけが聞こえた。",
+        "text_sha256": "eeea973bed99a462bfd243c7c6232ef332a286bb3d1b97495bf01b5fe928722b",
+        "body_available": true
+      }
+    ]
+  },
+  "source_ranges": [
+    {
+      "episode_id": "a",
+      "start": 31,
+      "end": 41,
+      "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+    }
+  ],
+  "selected": {
+    "schema": "manuscript_source.v1",
+    "work_id": "w1",
+    "snapshot_sha256": "972f304cee2602741d4f84b8b6ed6d1cdf440429e1c980535aebdcb8b4b02517",
+    "selections": [
+      {
+        "episode_id": "a",
+        "start": 31,
+        "end": 41,
+        "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71",
+        "text": "Åと🌸🌊。\n末尾 "
+      }
+    ],
+    "episode_stats": [
+      {
+        "episode_id": "a",
+        "selected_chars": 10,
+        "unprocessed_chars": 31,
+        "overlap_chars": 0
+      },
+      {
+        "episode_id": "b",
+        "selected_chars": 0,
+        "unprocessed_chars": 20,
+        "overlap_chars": 0
+      }
+    ]
+  },
+  "codepoint_length": 41,
+  "utf16_code_units": 43,
+  "plan": {
+    "schema": "drawing_plan.v1",
+    "plan_id": "dp1",
+    "title": "出発の作画",
+    "mode": "manga",
+    "render_method": "page_direct",
+    "dialogue_policy": "preserve_all",
+    "source_document": {
+      "schema": "manuscript_source.v1",
+      "work_id": "w1",
+      "snapshot_sha256": "972f304cee2602741d4f84b8b6ed6d1cdf440429e1c980535aebdcb8b4b02517",
+      "passages": [
+        {
+          "episode_id": "a",
+          "title": "出発",
+          "current_rev_no": 3,
+          "body_etag": "etag-a",
+          "text": "朝日が昇る。\n「行こう」と旅人は言った。\n彼は歩き出した。\r\nÅと🌸🌊。\n末尾 ",
+          "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71",
+          "body_available": true
+        },
+        {
+          "episode_id": "b",
+          "title": "海",
+          "current_rev_no": 1,
+          "body_etag": "etag-b",
+          "text": "海が広がっていた。波の音だけが聞こえた。",
+          "text_sha256": "eeea973bed99a462bfd243c7c6232ef332a286bb3d1b97495bf01b5fe928722b",
+          "body_available": true
+        }
+      ]
+    },
+    "source_ranges": [
+      {
+        "episode_id": "a",
+        "start": 0,
+        "end": 41,
+        "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+      }
+    ],
+    "characters": [
+      {
+        "id": "ch1",
+        "name": "旅人",
+        "appearance": "外套を着た旅人",
+        "material_refs": [
+          {
+            "id": "mat1",
+            "revision": 2
+          }
+        ]
+      }
+    ],
+    "utterances": [
+      {
+        "id": "u1",
+        "source_ranges": [
+          {
+            "episode_id": "a",
+            "start": 7,
+            "end": 20,
+            "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+          }
+        ],
+        "kind": "spoken",
+        "speaker_character_id": "ch1"
+      },
+      {
+        "id": "u2",
+        "source_ranges": [
+          {
+            "episode_id": "a",
+            "start": 21,
+            "end": 29,
+            "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+          }
+        ],
+        "kind": "inner",
+        "speaker_character_id": null
+      }
+    ],
+    "pages": [
+      {
+        "id": "pg1",
+        "ordinal": 1,
+        "reading_direction": "rtl",
+        "layout": "layout-2col",
+        "panels": [
+          {
+            "id": "pn1",
+            "reading_order": 1,
+            "purpose": "出発の決意",
+            "instant": "旅人が振り返る",
+            "composition": "見上げる構図",
+            "source_ranges": [
+              {
+                "episode_id": "a",
+                "start": 7,
+                "end": 20,
+                "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+              }
+            ],
+            "appearances": [
+              {
+                "id": "ap1",
+                "character_id": "ch1",
+                "action": "歩く",
+                "expression": "決意",
+                "clothing": "外套",
+                "props": "杖",
+                "placement": "中央",
+                "source_ranges": []
+              }
+            ],
+            "dialogues": [
+              {
+                "id": "d1",
+                "text": "「行こう」",
+                "kind": "spoken",
+                "speaker_character_id": "ch1",
+                "utterance_spans": [
+                  {
+                    "utterance_id": "u1",
+                    "start": 0,
+                    "end": 5
+                  }
+                ],
+                "placement": "上"
+              },
+              {
+                "id": "d2",
+                "text": "と旅人は言った。",
+                "kind": "spoken",
+                "speaker_character_id": "ch1",
+                "utterance_spans": [
+                  {
+                    "utterance_id": "u1",
+                    "start": 5,
+                    "end": 13
+                  }
+                ],
+                "placement": "下"
+              },
+              {
+                "id": "d3",
+                "text": "彼は歩き出した。",
+                "kind": "inner",
+                "speaker_character_id": null,
+                "utterance_spans": [
+                  {
+                    "utterance_id": "u2",
+                    "start": 0,
+                    "end": 8
+                  }
+                ],
+                "placement": "下"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pg2",
+        "ordinal": 2,
+        "reading_direction": "rtl",
+        "layout": "layout-2col",
+        "panels": [
+          {
+            "id": "pn2",
+            "reading_order": 1,
+            "purpose": "静かな海",
+            "instant": "波だけの場面",
+            "composition": "水平線",
+            "source_ranges": [
+              {
+                "episode_id": "b",
+                "start": 0,
+                "end": 20,
+                "text_sha256": "eeea973bed99a462bfd243c7c6232ef332a286bb3d1b97495bf01b5fe928722b"
+              }
+            ],
+            "appearances": [],
+            "dialogues": []
+          }
+        ]
+      }
+    ],
+    "adaptation_decisions": [
+      {
+        "id": "ad1",
+        "action": "preserve",
+        "source_ranges": [],
+        "utterance_ids": [
+          "u1"
+        ],
+        "target_ids": [
+          "pn1"
+        ],
+        "reason": ""
+      }
+    ],
+    "utterance_inventory_status": "confirmed"
+  },
+  "plan_sha256": "2605a0dbc629c8f25e0c6900876af19b4545ffcc4deccc7d11ec8e88192e0df0",
+  "plan_sha256_with_revision_99": "2605a0dbc629c8f25e0c6900876af19b4545ffcc4deccc7d11ec8e88192e0df0",
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "needs_confirmation": [],
+    "utterance_inventory_status": "confirmed",
+    "unconfirmed_utterances": [],
+    "plan_sha256": "61196207e1158753f15322b0d04798cdf213431aa4a6a73bd48c53a51d5e4107",
+    "source_snapshot_sha256": "972f304cee2602741d4f84b8b6ed6d1cdf440429e1c980535aebdcb8b4b02517",
+    "normalized_plan": {
+      "schema": "drawing_plan.v1",
+      "plan_id": "dp1",
+      "title": "出発の作画",
+      "mode": "manga",
+      "render_method": "page_direct",
+      "dialogue_policy": "preserve_all",
+      "source_document": {
+        "schema": "manuscript_source.v1",
+        "work_id": "w1",
+        "snapshot_sha256": "972f304cee2602741d4f84b8b6ed6d1cdf440429e1c980535aebdcb8b4b02517",
+        "passages": [
+          {
+            "episode_id": "a",
+            "title": "出発",
+            "current_rev_no": 3,
+            "body_etag": "etag-a",
+            "text": "朝日が昇る。\n「行こう」と旅人は言った。\n彼は歩き出した。\r\nÅと🌸🌊。\n末尾 ",
+            "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71",
+            "body_available": true
+          },
+          {
+            "episode_id": "b",
+            "title": "海",
+            "current_rev_no": 1,
+            "body_etag": "etag-b",
+            "text": "海が広がっていた。波の音だけが聞こえた。",
+            "text_sha256": "eeea973bed99a462bfd243c7c6232ef332a286bb3d1b97495bf01b5fe928722b",
+            "body_available": true
+          }
+        ]
+      },
+      "source_ranges": [
+        {
+          "episode_id": "a",
+          "start": 0,
+          "end": 41,
+          "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+        }
+      ],
+      "characters": [
+        {
+          "id": "ch1",
+          "name": "旅人",
+          "appearance": "外套を着た旅人",
+          "material_refs": [
+            {
+              "id": "mat1",
+              "revision": 2
+            }
+          ]
+        }
+      ],
+      "utterances": [
+        {
+          "id": "u1",
+          "source_ranges": [
+            {
+              "episode_id": "a",
+              "start": 7,
+              "end": 20,
+              "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+            }
+          ],
+          "kind": "spoken",
+          "speaker_character_id": "ch1"
+        },
+        {
+          "id": "u2",
+          "source_ranges": [
+            {
+              "episode_id": "a",
+              "start": 21,
+              "end": 29,
+              "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+            }
+          ],
+          "kind": "inner",
+          "speaker_character_id": null
+        }
+      ],
+      "pages": [
+        {
+          "id": "pg1",
+          "ordinal": 1,
+          "reading_direction": "rtl",
+          "layout": "layout-2col",
+          "panels": [
+            {
+              "id": "pn1",
+              "reading_order": 1,
+              "purpose": "出発の決意",
+              "instant": "旅人が振り返る",
+              "composition": "見上げる構図",
+              "source_ranges": [
+                {
+                  "episode_id": "a",
+                  "start": 7,
+                  "end": 20,
+                  "text_sha256": "d6a372b9248e68d4d21061ceb0d72ade017a5db2c4bca9768ac1e7d660037c71"
+                }
+              ],
+              "appearances": [
+                {
+                  "id": "ap1",
+                  "character_id": "ch1",
+                  "action": "歩く",
+                  "expression": "決意",
+                  "clothing": "外套",
+                  "props": "杖",
+                  "placement": "中央",
+                  "source_ranges": []
+                }
+              ],
+              "dialogues": [
+                {
+                  "id": "d1",
+                  "text": "「行こう」",
+                  "kind": "spoken",
+                  "speaker_character_id": "ch1",
+                  "utterance_spans": [
+                    {
+                      "utterance_id": "u1",
+                      "start": 0,
+                      "end": 5
+                    }
+                  ],
+                  "placement": "上"
+                },
+                {
+                  "id": "d2",
+                  "text": "と旅人は言った。",
+                  "kind": "spoken",
+                  "speaker_character_id": "ch1",
+                  "utterance_spans": [
+                    {
+                      "utterance_id": "u1",
+                      "start": 5,
+                      "end": 13
+                    }
+                  ],
+                  "placement": "下"
+                },
+                {
+                  "id": "d3",
+                  "text": "彼は歩き出した。",
+                  "kind": "inner",
+                  "speaker_character_id": null,
+                  "utterance_spans": [
+                    {
+                      "utterance_id": "u2",
+                      "start": 0,
+                      "end": 8
+                    }
+                  ],
+                  "placement": "下"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pg2",
+          "ordinal": 2,
+          "reading_direction": "rtl",
+          "layout": "layout-2col",
+          "panels": [
+            {
+              "id": "pn2",
+              "reading_order": 1,
+              "purpose": "静かな海",
+              "instant": "波だけの場面",
+              "composition": "水平線",
+              "source_ranges": [
+                {
+                  "episode_id": "b",
+                  "start": 0,
+                  "end": 20,
+                  "text_sha256": "eeea973bed99a462bfd243c7c6232ef332a286bb3d1b97495bf01b5fe928722b"
+                }
+              ],
+              "appearances": [],
+              "dialogues": []
+            }
+          ]
+        }
+      ],
+      "adaptation_decisions": [
+        {
+          "id": "ad1",
+          "action": "preserve",
+          "source_ranges": [],
+          "utterance_ids": [
+            "u1"
+          ],
+          "target_ids": [
+            "pn1"
+          ],
+          "reason": ""
+        }
+      ],
+      "utterance_inventory_status": "confirmed",
+      "unconfirmed_utterances": []
+    }
+  }
+}

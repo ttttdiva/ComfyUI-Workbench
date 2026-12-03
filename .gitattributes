@@ -1,0 +1,9 @@
+# Workflow files are canonical UTF-8 text with LF line endings.
+/workflows/** text eol=lf
+
+# H3 attestation package hashes cover exact source bytes.
+/packages/generation_studio/h3_turbo_attestation.py text eol=lf
+/packages/generation_studio/h3_official_alias_attestation.py text eol=lf
+/packages/generation_studio/h3_alias_package/*.py text eol=lf
+/packages/generation_studio/h3_turbo_attestation_legacy.py text eol=lf
+/packages/generation_studio/qwen_image21_comfy_api.py text eol=lf
